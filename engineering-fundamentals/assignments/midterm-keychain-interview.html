@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>EF Midterm — Interview Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>
+  /* One-off components for this project packet (shared look with the IED and PoE midterm packets) */
+  .grid { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 14px; }
+  .grid th, .grid td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .grid th {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft); background: var(--paper);
+  }
+  .grid td.lbl { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.45in; background: var(--paper); }
+  .grid td.fill { height: 34px; }
+  .grid td.fill.tall { height: 64px; }
+  .grid td.fill.xtall { height: 92px; }
+  .grid td.box { width: .55in; text-align: center; }
+  .grid tr { break-inside: avoid; page-break-inside: avoid; }
+  .grid .num { font-family: var(--mono); font-size: 8.5pt; }
+  .grid td.blank { min-width: .6in; }
+  .grid tr.class-day td { background: var(--paper); }
+  .rubric td { font-size: 8.6pt; line-height: 1.35; }
+  .rubric td.crit { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.25in; font-size: 9.5pt; }
+  .rubric td.crit .src { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .06em; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; }
+  .rubric td.score { width: .45in; }
+  .big-callout {
+    background: var(--blue); color: var(--white); padding: 14px 17px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .big-callout strong { color: var(--white); }
+  .big-callout .kicker {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--pale-blue); display: block; margin-bottom: 4px;
+  }
+  .big-callout p { margin: 0 0 6px; }
+  .big-callout p:last-child { margin: 0; }
+  .fit-gate {
+    border: 2px solid var(--ink); padding: 12px 15px; margin: 14px 0; background: var(--white);
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .fit-gate .kicker { font-family: var(--display); font-weight: 700; font-size: 12pt; color: var(--ink); display: block; margin-bottom: 4px; }
+  .bonus {
+    border: 1px dashed var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .bonus .kicker { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); display: block; margin-bottom: 4px; }
+  .slides { counter-reset: s; list-style: none; padding-left: 0; }
+  .slides > li {
+    counter-increment: s; position: relative; padding: 8px 12px 8px 46px; margin: 0 0 7px;
+    background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--bright);
+    break-inside: avoid; page-break-inside: avoid; font-size: 9.75pt;
+  }
+  .slides > li::before {
+    content: counter(s); position: absolute; left: 11px; top: 8px;
+    font-family: var(--mono); font-size: 8pt; color: var(--white); background: var(--bright);
+    padding: 2px 7px; border-radius: 2px;
+  }
+  .slides .phase { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
+  .slides .shot { color: var(--navy); font-weight: 600; }
+  .cam { font-family: var(--mono); font-size: 8pt; color: var(--bright); white-space: nowrap; }
+  .lever-fig { margin: 8px 0 12px; break-inside: avoid; page-break-inside: avoid; }
+  .lever-fig svg { display: block; width: 100%; max-width: 6.4in; height: auto; margin: 0 auto; }
+  .lever-fig figcaption { font-size: 8.8pt; color: var(--ink-soft); text-align: center; margin-top: 4px; }
+  .formula { font-family: var(--mono); font-size: 9pt; background: var(--paper); border: 1px solid var(--line); padding: 8px 12px; margin: 8px 0; break-inside: avoid; }
+  .q { margin: 0 0 2px; font-weight: 600; font-size: 9.5pt; }
+  @media (max-width: 640px) {
+    .grid, .rubric { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body.syllabus { font-size: 9.5pt; }
+    .sheet p, .sheet li { font-size: 9.5pt; }
+    .sheet li { margin-bottom: 3px; }
+    .grid td, .grid th { padding: 4px 7px; }
+    .grid td.fill { height: 26px; }
+    .slides > li { padding: 6px 10px 6px 44px; margin-bottom: 5px; }
+    .slides > li::before { top: 6px; }
+    .rubric td { font-size: 8.2pt; line-height: 1.3; }
+    .bonus, .callout, .fit-gate, .big-callout { padding: 10px 13px; margin: 10px 0; }
+  }
+</style>
+<style>
+  /* standalone handout: fit each worksheet on one sheet */
+  @page { margin: 0.5in 0.7in 0.55in; }
+  @media print {
+    .syl-head { margin-bottom: 10px; padding-bottom: 8px; }
+    .ps-name-row { margin-bottom: 12px; }
+    .doclist { display: none; }
+    .grid td.fill.tall { height: 54px; }
+  }
+</style>
+</head>
+<body class="syllabus">
+<div class="syl-actions">
+<a class="primary" href="midterm-keychain-interview.pdf" download>Download PDF</a>
+<a href="midterm-lever-keychain.html">Full midterm packet</a>
+<a href="../">← Engineering Fundamentals</a>
+</div>
+<main class="sheet">
+<header class="syl-head">
+<p class="syl-eyebrow">EF Midterm &middot; Design a Gift Keychain That Works: Bottle-Opener Edition</p>
+<h1>Interview Sheet</h1>
+<p class="syl-year">Interview your recipient over Thanksgiving break. <strong>Due Monday, November 30</strong> (Define the Problem).</p>
+</header>
+
+<div class="ps-name-row">
+<div class="field"><span class="lab">Designer</span><span class="rule"></span></div>
+<div class="field short"><span class="lab">Gift for</span><span class="rule"></span></div>
+</div>
+
+<p>Engineers design for a <strong>client</strong>, and they find out what the client needs by asking, not guessing. Interview your recipient for 10&ndash;15 minutes. Write down their actual words when something sounds important. You can add your own questions.</p>
+<table class="grid">
+<tr><td class="lbl">Recipient</td><td>Name / relationship: ______________________________ &nbsp; Interview date: ____________ &nbsp; &#9744; in person &nbsp; &#9744; call / video</td></tr>
+</table>
+<table class="grid">
+<tr><th style="width:2.6in">Question</th><th>What they said (use their words)</th></tr>
+<tr><td>1. How do you carry your keys? (ring, carabiner, lanyard, in a bag?) How many keys are on it?</td><td class="fill tall"></td></tr>
+<tr><td>2. What's the most annoying thing about your keychain right now? (too bulky, scratches your phone, falls apart?)</td><td class="fill tall"></td></tr>
+<tr><td>3. What bottled drinks do you open, and what do you use to open them now?</td><td class="fill tall"></td></tr>
+<tr><td>4. Is opening a bottle ever hard for you? (grip, hand strength, wet hands, nothing nearby to use)</td><td class="fill tall"></td></tr>
+<tr><td>5. What do you love? (a team, a place, a hobby, an animal, a word, a color)</td><td class="fill tall"></td></tr>
+<tr><td>6. Is there a symbol, initials or a saying that means something to you?</td><td class="fill tall"></td></tr>
+<tr><td>7. Your own question:</td><td class="fill tall"></td></tr>
+</table>
+<h3>From what they said to what you'll design</h3>
+<p style="margin-bottom:4px">Turn three things you learned into design decisions. At least one becomes a <strong>measurable criterion</strong> in your Design Brief.</p>
+<table class="grid">
+<tr><th style="width:2.6in">I learned that&hellip;</th><th>So my design will&hellip; (with a number if you can)</th></tr>
+<tr><td class="fill"></td><td class="fill"></td></tr>
+<tr><td class="fill"></td><td class="fill"></td></tr>
+<tr><td class="fill"></td><td class="fill"></td></tr>
+</table>
+<p style="font-size:9pt;color:var(--ink-soft)">Example: <em>&ldquo;My grandma has arthritis and can't twist things&rdquo;</em> &rarr; <em>&ldquo;IMA of at least 2.5 and a grip at least 25 mm wide, so it takes less force and doesn't dig into her hand.&rdquo;</em> Notice how the interview changed the <strong>engineering</strong>, not just the decoration.</p>
+</main>
+<p class="syl-foot">EF &middot; Midterm Project &middot; Interview Sheet &middot; class.avendano.xyz</p>
+</body>
+</html>

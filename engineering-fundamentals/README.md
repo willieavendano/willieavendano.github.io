@@ -59,6 +59,19 @@ The midterm is a **solo design project**: each student interviews a real person,
 
 [**Project packet**](assignments/midterm-lever-keychain.html) &nbsp;·&nbsp; [**Download PDF**](assignments/midterm-lever-keychain.pdf). The packet holds the interview sheet, design brief, checklist with milestone dates, lever and measurement worksheets, the presentation outline, the written-check format and the 8-criterion rubric.
 
+**Separate handouts** (the same pages as the packet, one document each, for posting or printing one at a time):
+
+| Handout | When students need it | Links |
+|---|---|---|
+| Project overview & calendar | Launch day, Wed Nov 18 | [Page](assignments/midterm-keychain-overview.html) · [PDF](assignments/midterm-keychain-overview.pdf) |
+| Interview sheet | Over Thanksgiving; due Mon Nov 30 | [Page](assignments/midterm-keychain-interview.html) · [PDF](assignments/midterm-keychain-interview.pdf) |
+| Design brief | Due Mon Nov 30 | [Page](assignments/midterm-keychain-design-brief.html) · [PDF](assignments/midterm-keychain-design-brief.pdf) |
+| Project checklist & required evidence | Sign-offs Nov 30 – Dec 11 | [Page](assignments/midterm-keychain-checklist.html) · [PDF](assignments/midterm-keychain-checklist.pdf) |
+| Lever worksheet | Part A Fri Dec 4; Part B Mon Dec 7 & Fri Dec 11 | [Page](assignments/midterm-keychain-lever-worksheet.html) · [PDF](assignments/midterm-keychain-lever-worksheet.pdf) |
+| Measurement worksheet | Nov 18, then Dec 7 & Dec 11 | [Page](assignments/midterm-keychain-measurement-worksheet.html) · [PDF](assignments/midterm-keychain-measurement-worksheet.pdf) |
+| Midterm day: presentation & written check | Thu Dec 17 | [Page](assignments/midterm-keychain-midterm-day.html) · [PDF](assignments/midterm-keychain-midterm-day.pdf) |
+| Midterm rubric | Thu Dec 17 | [Page](assignments/midterm-keychain-rubric.html) · [PDF](assignments/midterm-keychain-rubric.pdf) |
+
 **This week (Nov 18 & 20):** [**Midterm launch & Tinkercad bootcamp**](assignments/midterm-launch-tinkercad-bootcamp.html) &nbsp;·&nbsp; [PDF](assignments/midterm-launch-tinkercad-bootcamp.pdf). Wednesday: calipers, find the lever in a real opener, interview practice. Friday: first Tinkercad model, a name-tag keychain.
 
 ## Assignments

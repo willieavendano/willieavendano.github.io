@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>EF Midterm — Measurement Worksheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>
+  /* One-off components for this project packet (shared look with the IED and PoE midterm packets) */
+  .grid { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 14px; }
+  .grid th, .grid td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .grid th {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft); background: var(--paper);
+  }
+  .grid td.lbl { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.45in; background: var(--paper); }
+  .grid td.fill { height: 34px; }
+  .grid td.fill.tall { height: 64px; }
+  .grid td.fill.xtall { height: 92px; }
+  .grid td.box { width: .55in; text-align: center; }
+  .grid tr { break-inside: avoid; page-break-inside: avoid; }
+  .grid .num { font-family: var(--mono); font-size: 8.5pt; }
+  .grid td.blank { min-width: .6in; }
+  .grid tr.class-day td { background: var(--paper); }
+  .rubric td { font-size: 8.6pt; line-height: 1.35; }
+  .rubric td.crit { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.25in; font-size: 9.5pt; }
+  .rubric td.crit .src { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .06em; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; }
+  .rubric td.score { width: .45in; }
+  .big-callout {
+    background: var(--blue); color: var(--white); padding: 14px 17px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .big-callout strong { color: var(--white); }
+  .big-callout .kicker {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--pale-blue); display: block; margin-bottom: 4px;
+  }
+  .big-callout p { margin: 0 0 6px; }
+  .big-callout p:last-child { margin: 0; }
+  .fit-gate {
+    border: 2px solid var(--ink); padding: 12px 15px; margin: 14px 0; background: var(--white);
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .fit-gate .kicker { font-family: var(--display); font-weight: 700; font-size: 12pt; color: var(--ink); display: block; margin-bottom: 4px; }
+  .bonus {
+    border: 1px dashed var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .bonus .kicker { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); display: block; margin-bottom: 4px; }
+  .slides { counter-reset: s; list-style: none; padding-left: 0; }
+  .slides > li {
+    counter-increment: s; position: relative; padding: 8px 12px 8px 46px; margin: 0 0 7px;
+    background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--bright);
+    break-inside: avoid; page-break-inside: avoid; font-size: 9.75pt;
+  }
+  .slides > li::before {
+    content: counter(s); position: absolute; left: 11px; top: 8px;
+    font-family: var(--mono); font-size: 8pt; color: var(--white); background: var(--bright);
+    padding: 2px 7px; border-radius: 2px;
+  }
+  .slides .phase { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
+  .slides .shot { color: var(--navy); font-weight: 600; }
+  .cam { font-family: var(--mono); font-size: 8pt; color: var(--bright); white-space: nowrap; }
+  .lever-fig { margin: 8px 0 12px; break-inside: avoid; page-break-inside: avoid; }
+  .lever-fig svg { display: block; width: 100%; max-width: 6.4in; height: auto; margin: 0 auto; }
+  .lever-fig figcaption { font-size: 8.8pt; color: var(--ink-soft); text-align: center; margin-top: 4px; }
+  .formula { font-family: var(--mono); font-size: 9pt; background: var(--paper); border: 1px solid var(--line); padding: 8px 12px; margin: 8px 0; break-inside: avoid; }
+  .q { margin: 0 0 2px; font-weight: 600; font-size: 9.5pt; }
+  @media (max-width: 640px) {
+    .grid, .rubric { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body.syllabus { font-size: 9.5pt; }
+    .sheet p, .sheet li { font-size: 9.5pt; }
+    .sheet li { margin-bottom: 3px; }
+    .grid td, .grid th { padding: 4px 7px; }
+    .grid td.fill { height: 26px; }
+    .slides > li { padding: 6px 10px 6px 44px; margin-bottom: 5px; }
+    .slides > li::before { top: 6px; }
+    .rubric td { font-size: 8.2pt; line-height: 1.3; }
+    .bonus, .callout, .fit-gate, .big-callout { padding: 10px 13px; margin: 10px 0; }
+  }
+</style>
+<style>
+  /* standalone handout: fit each worksheet on one sheet */
+  @page { margin: 0.5in 0.7in 0.55in; }
+  @media print {
+    .syl-head { margin-bottom: 10px; padding-bottom: 8px; }
+    .ps-name-row { margin-bottom: 12px; }
+    .doclist { display: none; }
+    
+  }
+</style>
+</head>
+<body class="syllabus">
+<div class="syl-actions">
+<a class="primary" href="midterm-keychain-measurement-worksheet.pdf" download>Download PDF</a>
+<a href="midterm-lever-keychain.html">Full midterm packet</a>
+<a href="../">← Engineering Fundamentals</a>
+</div>
+<main class="sheet">
+<header class="syl-head">
+<p class="syl-eyebrow">EF Midterm &middot; Design a Gift Keychain That Works: Bottle-Opener Edition</p>
+<h1>Measurement Worksheet</h1>
+<p class="syl-year">Rows 1&ndash;2 on <strong>Wednesday, November 18</strong>. Column B as you model; column C on <strong>Monday, December 7</strong> (v1) and <strong>Friday, December 11</strong> (v2).</p>
+</header>
+
+<div class="ps-name-row">
+<div class="field"><span class="lab">Designer</span><span class="rule"></span></div>
+<div class="field short"><span class="lab">Gift for</span><span class="rule"></span></div>
+</div>
+
+<p>A 3D printer does not print exactly what you model. Plastic shrinks, the first layers squish, and holes come out small. Your opener only works if you <strong>measure the real things it must fit, design to those numbers, and then check the print against the model.</strong></p>
+<div class="callout">
+<strong>How to use it.</strong> <strong>A:</strong> measure each real-world feature three times with calipers and record the average (mm). <strong>B:</strong> the value you used in Tinkercad. <strong>C:</strong> measure the same feature on your print. <strong>Error</strong> = C &minus; B. Holes usually print 0.2&ndash;0.4 mm small, so if a hole has to fit something, make it a little bigger on purpose and say so.
+</div>
+<table class="grid">
+<tr><th>Feature</th><th>A &middot; real thing measured (avg, mm)</th><th>B &middot; in Tinkercad (mm)</th><th>C &middot; v1 print (mm)</th><th>Error C&minus;B</th><th>C &middot; v2 print (mm)</th></tr>
+<tr><td>1. Bottle cap diameter</td><td class="fill"></td><td></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td>2. Cap height (how far the tooth must reach under the edge)</td><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3. Key ring wire thickness</td><td class="fill"></td><td></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td>4. Ring hole diameter</td><td>&mdash;</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>5. Overall length (limit 90)</td><td>&mdash;</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>6. Overall width (limit 40)</td><td>&mdash;</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>7. Thickness at the tooth</td><td>&mdash;</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>8. Your recipient's feature (grip width, text height&hellip;)</td><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<table class="grid">
+<tr><td class="lbl">v1 slicer</td><td class="blank">______ g &nbsp;(limit 15 g)</td><td class="blank">______ min &nbsp;(limit 60)</td></tr>
+<tr><td class="lbl">v2 slicer</td><td class="blank">______ g</td><td class="blank">______ min</td></tr>
+<tr><td class="lbl">v1 &rarr; v2: what I changed and why</td><td class="fill tall" colspan="2"></td></tr>
+</table>
+<p style="font-size:9.5pt"><strong>Design tips that save a reprint.</strong> Make the opener at least 4&ndash;5 mm thick; thin PLA bends. Round the corners where the handle meets the tooth, because sharp inside corners are where prints crack. Keep raised or cut-in text at least 0.8 mm deep and 6 mm tall, or the printer can't show it. Put the ring hole at the end of the handle, where it won't be in the way of your fingers.</p>
+</main>
+<p class="syl-foot">EF &middot; Midterm Project &middot; Measurement Worksheet &middot; class.avendano.xyz</p>
+</body>
+</html>

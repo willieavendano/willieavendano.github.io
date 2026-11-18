@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>EF Midterm — Project Checklist & Required Evidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>
+  /* One-off components for this project packet (shared look with the IED and PoE midterm packets) */
+  .grid { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 14px; }
+  .grid th, .grid td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .grid th {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft); background: var(--paper);
+  }
+  .grid td.lbl { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.45in; background: var(--paper); }
+  .grid td.fill { height: 34px; }
+  .grid td.fill.tall { height: 64px; }
+  .grid td.fill.xtall { height: 92px; }
+  .grid td.box { width: .55in; text-align: center; }
+  .grid tr { break-inside: avoid; page-break-inside: avoid; }
+  .grid .num { font-family: var(--mono); font-size: 8.5pt; }
+  .grid td.blank { min-width: .6in; }
+  .grid tr.class-day td { background: var(--paper); }
+  .rubric td { font-size: 8.6pt; line-height: 1.35; }
+  .rubric td.crit { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.25in; font-size: 9.5pt; }
+  .rubric td.crit .src { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .06em; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; }
+  .rubric td.score { width: .45in; }
+  .big-callout {
+    background: var(--blue); color: var(--white); padding: 14px 17px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .big-callout strong { color: var(--white); }
+  .big-callout .kicker {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--pale-blue); display: block; margin-bottom: 4px;
+  }
+  .big-callout p { margin: 0 0 6px; }
+  .big-callout p:last-child { margin: 0; }
+  .fit-gate {
+    border: 2px solid var(--ink); padding: 12px 15px; margin: 14px 0; background: var(--white);
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .fit-gate .kicker { font-family: var(--display); font-weight: 700; font-size: 12pt; color: var(--ink); display: block; margin-bottom: 4px; }
+  .bonus {
+    border: 1px dashed var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .bonus .kicker { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); display: block; margin-bottom: 4px; }
+  .slides { counter-reset: s; list-style: none; padding-left: 0; }
+  .slides > li {
+    counter-increment: s; position: relative; padding: 8px 12px 8px 46px; margin: 0 0 7px;
+    background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--bright);
+    break-inside: avoid; page-break-inside: avoid; font-size: 9.75pt;
+  }
+  .slides > li::before {
+    content: counter(s); position: absolute; left: 11px; top: 8px;
+    font-family: var(--mono); font-size: 8pt; color: var(--white); background: var(--bright);
+    padding: 2px 7px; border-radius: 2px;
+  }
+  .slides .phase { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
+  .slides .shot { color: var(--navy); font-weight: 600; }
+  .cam { font-family: var(--mono); font-size: 8pt; color: var(--bright); white-space: nowrap; }
+  .lever-fig { margin: 8px 0 12px; break-inside: avoid; page-break-inside: avoid; }
+  .lever-fig svg { display: block; width: 100%; max-width: 6.4in; height: auto; margin: 0 auto; }
+  .lever-fig figcaption { font-size: 8.8pt; color: var(--ink-soft); text-align: center; margin-top: 4px; }
+  .formula { font-family: var(--mono); font-size: 9pt; background: var(--paper); border: 1px solid var(--line); padding: 8px 12px; margin: 8px 0; break-inside: avoid; }
+  .q { margin: 0 0 2px; font-weight: 600; font-size: 9.5pt; }
+  @media (max-width: 640px) {
+    .grid, .rubric { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body.syllabus { font-size: 9.5pt; }
+    .sheet p, .sheet li { font-size: 9.5pt; }
+    .sheet li { margin-bottom: 3px; }
+    .grid td, .grid th { padding: 4px 7px; }
+    .grid td.fill { height: 26px; }
+    .slides > li { padding: 6px 10px 6px 44px; margin-bottom: 5px; }
+    .slides > li::before { top: 6px; }
+    .rubric td { font-size: 8.2pt; line-height: 1.3; }
+    .bonus, .callout, .fit-gate, .big-callout { padding: 10px 13px; margin: 10px 0; }
+  }
+</style>
+<style>
+  /* standalone handout: fit each worksheet on one sheet */
+  @page { margin: 0.5in 0.7in 0.55in; }
+  @media print {
+    .syl-head { margin-bottom: 10px; padding-bottom: 8px; }
+    .ps-name-row { margin-bottom: 12px; }
+    .doclist { display: none; }
+    
+  }
+</style>
+</head>
+<body class="syllabus">
+<div class="syl-actions">
+<a class="primary" href="midterm-keychain-checklist.pdf" download>Download PDF</a>
+<a href="midterm-lever-keychain.html">Full midterm packet</a>
+<a href="../">← Engineering Fundamentals</a>
+</div>
+<main class="sheet">
+<header class="syl-head">
+<p class="syl-eyebrow">EF Midterm &middot; Design a Gift Keychain That Works: Bottle-Opener Edition</p>
+<h1>Project Checklist & Required Evidence</h1>
+<p class="syl-year">One row signed off per milestone, <strong>Monday, November 30 through Friday, December 11</strong>.</p>
+</header>
+
+<div class="ps-name-row">
+<div class="field"><span class="lab">Designer</span><span class="rule"></span></div>
+<div class="field short"><span class="lab">Gift for</span><span class="rule"></span></div>
+</div>
+
+<p>Each row is <strong>one section of your presentation</strong> and <strong>one rubric criterion</strong>. Have a reviewer (a teacher or a classmate) comment on and approve each row before its due date.</p>
+<div class="ps-name-row">
+<div class="field"><span class="lab">Reviewer</span><span class="rule"></span></div>
+<div class="field short"><span class="lab">Date</span><span class="rule"></span></div>
+</div>
+<table class="grid">
+<tr><th style="width:1.35in">Project phase</th><th>Contents (evidence you will show)</th><th style="width:1.6in">Reviewer comments</th><th class="box">Approved</th></tr>
+<tr><td class="lbl">Define the Problem</td><td>Interview Sheet with the recipient's own words &middot; the &ldquo;I learned &rarr; so my design will&rdquo; table &middot; completed Design Brief with your added measurable criteria</td><td></td><td class="box">&#9744;</td></tr>
+<tr><td class="lbl">Generate Concepts</td><td><span class="cam">[photos]</span> Three or more concept sketches with dimensions &middot; <span class="cam">[image]</span> a weighted decision matrix using criteria from your brief &middot; justification for the design you chose</td><td></td><td class="box">&#9744;</td></tr>
+<tr><td class="lbl">Develop Solution</td><td><span class="cam">[screenshots]</span> Tinkercad model v1 from the top and the side, with the Ruler showing key dimensions &middot; <strong>Lever Worksheet Part A</strong>: fulcrum, load and effort labeled, arms measured, IMA calculated</td><td></td><td class="box">&#9744;</td></tr>
+<tr><td class="lbl">Build &amp; Test</td><td><span class="cam">[photos]</span> v1 and v2 prints &middot; slicer mass and time &middot; Measurement Worksheet (model vs. print) &middot; <strong>Lever Worksheet Part B</strong>: cap test and bench test for both versions &middot; what you changed from v1 to v2 and why</td><td></td><td class="box">&#9744;</td></tr>
+<tr><td class="lbl">Evaluate Solution</td><td><span class="cam">[photo + live demo]</span> Proof of concept statement: <strong>does it ACTUALLY open a bottle?</strong> &middot; which criteria you met and which you didn't, with evidence &middot; what v3 would change &middot; reflection</td><td></td><td class="box">&#9744;</td></tr>
+</table>
+
+<h3>Required evidence: no image, no credit for that row</h3>
+<p style="margin-bottom:4px">Take the photos as you work, not the night before. Each one also belongs in your engineering notebook.</p>
+<ol style="margin-top:0">
+<li><strong>Interview:</strong> a photo of your filled-in Interview Sheet (and of their key ring, if you got one).</li>
+<li><strong>Sketches:</strong> a clear photo of every concept sketch (at least three), with dimensions visible.</li>
+<li><strong>Decision matrix:</strong> the completed, weighted matrix, as a notebook photo or a table on a slide.</li>
+<li><strong>Tinkercad:</strong> screenshots of v1 and v2 from the top and the side, with the Ruler showing the length, the thickness and both lever arms.</li>
+<li><strong>Slicer:</strong> a screenshot or written record of grams and print time for each version.</li>
+<li><strong>The prints:</strong> v1 and v2 side by side, and a close-up of whatever failed on v1.</li>
+<li><strong>Testing:</strong> a photo or short clip of the cap test and a photo of the spring scale reading on the bench test.</li>
+<li><strong>The live demo:</strong> on Dec 17 you open a bottle in front of the class. Photos and video don't replace it.</li>
+</ol>
+</main>
+<p class="syl-foot">EF &middot; Midterm Project &middot; Project Checklist & Required Evidence &middot; class.avendano.xyz</p>
+</body>
+</html>

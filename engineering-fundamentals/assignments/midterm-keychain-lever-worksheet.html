@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>EF Midterm — Lever Worksheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>
+  /* One-off components for this project packet (shared look with the IED and PoE midterm packets) */
+  .grid { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 14px; }
+  .grid th, .grid td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .grid th {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft); background: var(--paper);
+  }
+  .grid td.lbl { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.45in; background: var(--paper); }
+  .grid td.fill { height: 34px; }
+  .grid td.fill.tall { height: 64px; }
+  .grid td.fill.xtall { height: 92px; }
+  .grid td.box { width: .55in; text-align: center; }
+  .grid tr { break-inside: avoid; page-break-inside: avoid; }
+  .grid .num { font-family: var(--mono); font-size: 8.5pt; }
+  .grid td.blank { min-width: .6in; }
+  .grid tr.class-day td { background: var(--paper); }
+  .rubric td { font-size: 8.6pt; line-height: 1.35; }
+  .rubric td.crit { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.25in; font-size: 9.5pt; }
+  .rubric td.crit .src { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .06em; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; }
+  .rubric td.score { width: .45in; }
+  .big-callout {
+    background: var(--blue); color: var(--white); padding: 14px 17px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .big-callout strong { color: var(--white); }
+  .big-callout .kicker {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--pale-blue); display: block; margin-bottom: 4px;
+  }
+  .big-callout p { margin: 0 0 6px; }
+  .big-callout p:last-child { margin: 0; }
+  .fit-gate {
+    border: 2px solid var(--ink); padding: 12px 15px; margin: 14px 0; background: var(--white);
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .fit-gate .kicker { font-family: var(--display); font-weight: 700; font-size: 12pt; color: var(--ink); display: block; margin-bottom: 4px; }
+  .bonus {
+    border: 1px dashed var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .bonus .kicker { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); display: block; margin-bottom: 4px; }
+  .slides { counter-reset: s; list-style: none; padding-left: 0; }
+  .slides > li {
+    counter-increment: s; position: relative; padding: 8px 12px 8px 46px; margin: 0 0 7px;
+    background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--bright);
+    break-inside: avoid; page-break-inside: avoid; font-size: 9.75pt;
+  }
+  .slides > li::before {
+    content: counter(s); position: absolute; left: 11px; top: 8px;
+    font-family: var(--mono); font-size: 8pt; color: var(--white); background: var(--bright);
+    padding: 2px 7px; border-radius: 2px;
+  }
+  .slides .phase { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
+  .slides .shot { color: var(--navy); font-weight: 600; }
+  .cam { font-family: var(--mono); font-size: 8pt; color: var(--bright); white-space: nowrap; }
+  .lever-fig { margin: 8px 0 12px; break-inside: avoid; page-break-inside: avoid; }
+  .lever-fig svg { display: block; width: 100%; max-width: 6.4in; height: auto; margin: 0 auto; }
+  .lever-fig figcaption { font-size: 8.8pt; color: var(--ink-soft); text-align: center; margin-top: 4px; }
+  .formula { font-family: var(--mono); font-size: 9pt; background: var(--paper); border: 1px solid var(--line); padding: 8px 12px; margin: 8px 0; break-inside: avoid; }
+  .q { margin: 0 0 2px; font-weight: 600; font-size: 9.5pt; }
+  @media (max-width: 640px) {
+    .grid, .rubric { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body.syllabus { font-size: 9.5pt; }
+    .sheet p, .sheet li { font-size: 9.5pt; }
+    .sheet li { margin-bottom: 3px; }
+    .grid td, .grid th { padding: 4px 7px; }
+    .grid td.fill { height: 26px; }
+    .slides > li { padding: 6px 10px 6px 44px; margin-bottom: 5px; }
+    .slides > li::before { top: 6px; }
+    .rubric td { font-size: 8.2pt; line-height: 1.3; }
+    .bonus, .callout, .fit-gate, .big-callout { padding: 10px 13px; margin: 10px 0; }
+  }
+</style>
+<style>
+  /* standalone handout: fit each worksheet on one sheet */
+  @page { margin: 0.5in 0.7in 0.55in; }
+  @media print {
+    .syl-head { margin-bottom: 10px; padding-bottom: 8px; }
+    .ps-name-row { margin-bottom: 12px; }
+    .doclist { display: none; }
+    
+  }
+</style>
+</head>
+<body class="syllabus">
+<div class="syl-actions">
+<a class="primary" href="midterm-keychain-lever-worksheet.pdf" download>Download PDF</a>
+<a href="midterm-lever-keychain.html">Full midterm packet</a>
+<a href="../">← Engineering Fundamentals</a>
+</div>
+<main class="sheet">
+<header class="syl-head">
+<p class="syl-eyebrow">EF Midterm &middot; Design a Gift Keychain That Works: Bottle-Opener Edition</p>
+<h1>Lever Worksheet</h1>
+<p class="syl-year">Part A <strong>due Friday, December 4</strong> with model v1. Part B on <strong>Monday, December 7</strong> (v1) and <strong>Friday, December 11</strong> (v2).</p>
+</header>
+
+<div class="ps-name-row">
+<div class="field"><span class="lab">Designer</span><span class="rule"></span></div>
+<div class="field short"><span class="lab">Gift for</span><span class="rule"></span></div>
+</div>
+
+<h2>How a Bottle Opener Works: It's a Lever</h2>
+<p>When you lift the handle of a bottle opener, the opener <strong>pivots on the top of the cap</strong> (the far side, away from your hand). The <strong>tooth</strong> hooks under the near edge of the cap and pulls it up. Your hand is the effort, at the end of the handle.</p>
+<figure class="lever-fig">
+<svg viewBox="0 50 520 210" role="img" aria-label="Side view of a bottle opener on a capped bottle. The fulcrum is the contact point on top of the cap at its far side. The tooth hooks under the near edge of the cap; that is the load. The effort is an upward force at the handle. The load arm runs from the fulcrum to the tooth; the effort arm runs from the fulcrum to the effort point.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f4e79"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+  </defs>
+  <!-- bottle neck -->
+  <path d="M126,182 L126,250 M202,182 L202,250" stroke="#6b7a86" stroke-width="2.5" fill="none"/>
+  <text x="164" y="240" font-family="sans-serif" font-size="12" fill="#6b7a86" text-anchor="middle">bottle neck</text>
+  <!-- cap -->
+  <rect x="100" y="152" width="128" height="30" rx="3" fill="#d9dee3" stroke="#6b7a86" stroke-width="2"/>
+  <text x="164" y="172" font-family="sans-serif" font-size="12" fill="#3d4a55" text-anchor="middle">cap</text>
+  <!-- opener bar resting on cap top, with tooth hooking under the near (right) edge -->
+  <path d="M84,140 L470,140 Q484,140 484,150 L484,152 Q484,160 470,160 L246,160 L246,190 L212,190 L212,183 L236,183 L236,152 L84,152 Z" fill="#7fb3d5" stroke="#1f4e79" stroke-width="2"/>
+  <!-- key ring hole -->
+  <circle cx="462" cy="150" r="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+  <!-- fulcrum marker -->
+  <polygon points="108,152 100,166 116,166" fill="#1f4e79"/>
+  <text x="70" y="186" font-family="sans-serif" font-size="13" font-weight="700" fill="#1f4e79">F</text>
+  <text x="44" y="201" font-family="sans-serif" font-size="11" fill="#1f4e79">fulcrum</text>
+  <!-- load arrow at tooth -->
+  <line x1="221" y1="214" x2="221" y2="194" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrR)"/>
+  <text x="232" y="212" font-family="sans-serif" font-size="13" font-weight="700" fill="#c0392b">L</text>
+  <text x="246" y="212" font-family="sans-serif" font-size="11" fill="#c0392b">load: tooth lifts the cap edge</text>
+  <!-- effort arrow -->
+  <line x1="420" y1="196" x2="420" y2="166" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrR)"/>
+  <text x="430" y="196" font-family="sans-serif" font-size="13" font-weight="700" fill="#c0392b">E</text>
+  <text x="430" y="210" font-family="sans-serif" font-size="11" fill="#c0392b">effort: your hand</text>
+  <!-- dimension lines -->
+  <line x1="108" y1="152" x2="108" y2="64" stroke="#1f4e79" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="221" y1="140" x2="221" y2="96" stroke="#1f4e79" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="420" y1="140" x2="420" y2="64" stroke="#1f4e79" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="110" y1="104" x2="219" y2="104" stroke="#1f4e79" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="164" y="98" font-family="sans-serif" font-size="12" fill="#1f4e79" text-anchor="middle">load arm</text>
+  <line x1="110" y1="72" x2="418" y2="72" stroke="#1f4e79" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="264" y="66" font-family="sans-serif" font-size="12" fill="#1f4e79" text-anchor="middle">effort arm</text>
+</svg>
+<figcaption>Side view (not to scale). The load sits <em>between</em> the fulcrum and the effort, so a bottle opener is a <strong>second-class lever</strong>, like a wheelbarrow.</figcaption>
+</figure>
+<div class="formula">
+IMA = effort arm &divide; load arm &nbsp;&nbsp;(both measured from the fulcrum, in mm)<br>
+AMA = load force &divide; effort force &nbsp;&nbsp;(both in N)<br>
+efficiency = AMA &divide; IMA &times; 100%
+</div>
+<p><strong>What this means for your design.</strong> The load arm is set by the cap: it's roughly the distance across the cap, so you <em>can't</em> make it much shorter. To raise IMA you make the effort arm longer, but criterion 3 caps the length at 90 mm. That tradeoff between size and mechanical advantage is the heart of your design. A longer handle also bends more, so thickness matters too.</p>
+<p style="font-size:9.5pt"><strong>In Tinkercad:</strong> drop the <strong>Ruler</strong> on the workplane at your fulcrum point. Read the distance to the tip of the tooth (load arm) and to the middle of where your thumb or fingers push (effort arm). Screenshot it.</p>
+
+<h3 class="page-break">Lever Worksheet &middot; Part A: from your model (due Fri Dec 4)</h3>
+<table class="grid">
+<tr><td class="lbl">Sketch</td><td class="fill xtall"><em>Side-view sketch of <strong>your</strong> opener on a cap. Label F, L and E, and draw both arms.</em></td></tr>
+</table>
+<table class="grid">
+<tr><th></th><th>v1</th><th>v2</th></tr>
+<tr><td class="lbl">Load arm (mm)</td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td class="lbl">Effort arm (mm)</td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td class="lbl">IMA (show the division)</td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td class="lbl">Meets IMA &ge; 2.0?</td><td>&#9744; yes &nbsp; &#9744; no</td><td>&#9744; yes &nbsp; &#9744; no</td></tr>
+</table>
+
+<h3>Lever Worksheet &middot; Part B: testing the print (Mon Dec 7 and Fri Dec 11)</h3>
+<p style="margin-bottom:4px"><strong>Cap test:</strong> at the test station, try to open a capped bottle. Record each try. <strong>Bench test:</strong> rest the opener's fulcrum point on the test rig's pivot, hang the <strong>500 g mass (4.9 N)</strong> from the tooth, and pull straight up on the effort point with the spring scale until the mass just lifts. That reading is your effort force.</p>
+<table class="grid">
+<tr><th></th><th>v1</th><th>v2</th></tr>
+<tr><td class="lbl">Cap test: try 1 / 2 / 3</td><td>&#9744; opened &nbsp; &#9744; slipped &nbsp; &#9744; bent &nbsp; &#9744; broke<br>notes:</td><td>&#9744; opened &nbsp; &#9744; slipped &nbsp; &#9744; bent &nbsp; &#9744; broke<br>notes:</td></tr>
+<tr><td class="lbl">Bench: load force (N)</td><td>4.9</td><td>4.9</td></tr>
+<tr><td class="lbl">Bench: effort force, 3 trials (N)</td><td class="fill">___ &nbsp; ___ &nbsp; ___ &nbsp; avg ___</td><td class="fill">___ &nbsp; ___ &nbsp; ___ &nbsp; avg ___</td></tr>
+<tr><td class="lbl">AMA = 4.9 &divide; avg effort</td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td class="lbl">Efficiency = AMA &divide; IMA &times; 100%</td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td class="lbl">Why isn't AMA equal to IMA?</td><td class="fill tall" colspan="2"><em>Name at least two real causes you saw (the handle bending, where you actually pulled, the string sliding, friction at the pivot&hellip;).</em></td></tr>
+</table>
+</main>
+<p class="syl-foot">EF &middot; Midterm Project &middot; Lever Worksheet &middot; class.avendano.xyz</p>
+</body>
+</html>
