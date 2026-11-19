@@ -17,6 +17,11 @@
 <style>
   /* One-off components for this exemplar (deck.css stays frozen) */
   .reveal .slides section { height: 100%; box-sizing: border-box; }
+  /* PDF export (?print-pdf): reveal offsets each slide inside a taller page, so pin the slide
+     height or the bottom-anchored coach boxes fall off the page */
+  html.print-pdf .reveal .slides section, html.reveal-print .reveal .slides section { height: 720px !important; }
+  html.print-pdf .reveal .slides section.cover, html.reveal-print .reveal .slides section.cover,
+  html.print-pdf .reveal .slides section.divider, html.reveal-print .reveal .slides section.divider { display: flex !important; }
   .coach {
     position: absolute; left: 8px; bottom: 6px; width: 380px;
     background: #FFF4E5; border: 1px solid #F2B266; border-left: 5px solid #E07B00;
@@ -453,6 +458,7 @@
 <script src="/assets/vendor/reveal.js/dist/reveal.js"></script>
 <script src="/assets/vendor/reveal.js/plugin/notes/notes.js"></script>
 <script>
+  if (new URLSearchParams(location.search).get('coach') === '0') document.body.classList.add('no-coach');
   Reveal.initialize({
     hash: true,
     slideNumber: true,

@@ -72,6 +72,8 @@ The midterm is a **solo design project**: each student interviews a real person,
 | Midterm day: presentation & written check | Thu Dec 17 | [Page](assignments/midterm-keychain-midterm-day.html) · [PDF](assignments/midterm-keychain-midterm-day.pdf) |
 | Midterm rubric | Thu Dec 17 | [Page](assignments/midterm-keychain-rubric.html) · [PDF](assignments/midterm-keychain-rubric.pdf) |
 
+**Exemplar:** [**the exemplar presentation**](slides/u2-midterm-exemplar-keychain-opener.html) shows what a Level-4 midterm talk looks like, slide by slide, for a made-up client (a grandmother with arthritis), with coach notes tied to the rubric (press **C** to hide them). PDFs: [with coach notes](slides/u2-midterm-exemplar-keychain-opener.pdf) · [presentation only](slides/u2-midterm-exemplar-keychain-opener-clean.pdf). Its model is real and printable: [v1 STL](resources/keychain-opener-exemplar/opener_v1.stl) · [v2 STL](resources/keychain-opener-exemplar/opener_v2.stl) (flat, no supports; about 36 and 52 minutes on an A1).
+
 **This week (Nov 18 & 20):** [**Midterm launch & Tinkercad bootcamp**](assignments/midterm-launch-tinkercad-bootcamp.html) &nbsp;·&nbsp; [PDF](assignments/midterm-launch-tinkercad-bootcamp.pdf). Wednesday: calipers, find the lever in a real opener, interview practice. Friday: first Tinkercad model, a name-tag keychain.
 
 ## Assignments

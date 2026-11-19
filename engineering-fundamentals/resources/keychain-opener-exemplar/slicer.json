@@ -1,0 +1,10 @@
+{
+  "slicer": "Bambu Studio (CLI), stock profiles",
+  "printer": "Bambu Lab A1, 0.4 mm nozzle",
+  "process": "0.20mm Standard @BBL A1 (20% sparse infill, no supports)",
+  "filament": "Bambu PLA Basic",
+  "orientation": "flat on the bed, text up, as modeled",
+  "v1": {"part": "opener_v1.stl", "estimated_time": "36m 29s", "filament_volume_cm3": 4.03, "filament_length_m": 1.68, "filament_mass_g_at_1.24_g_per_cm3": 5.0},
+  "v2": {"part": "opener_v2.stl", "estimated_time": "52m 14s", "filament_volume_cm3": 5.69, "filament_length_m": 2.36, "filament_mass_g_at_1.24_g_per_cm3": 7.0},
+  "limits_from_brief": {"mass_g": 15, "time_min": 60}
+}

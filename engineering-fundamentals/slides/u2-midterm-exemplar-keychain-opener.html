@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>EF Midterm Exemplar — The Abuela Opener</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/vendor/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="/assets/slides/deck.css">
+<style>
+  /* One-off components for this exemplar (deck.css stays frozen) */
+  .reveal .slides section { height: 100%; box-sizing: border-box; }
+  /* PDF export (?print-pdf): reveal offsets each slide inside a taller page, so pin the slide
+     height or the bottom-anchored coach boxes fall off the page */
+  html.print-pdf .reveal .slides section, html.reveal-print .reveal .slides section { height: 720px !important; }
+  html.print-pdf .reveal .slides section.cover, html.reveal-print .reveal .slides section.cover,
+  html.print-pdf .reveal .slides section.divider, html.reveal-print .reveal .slides section.divider { display: flex !important; }
+  .coach {
+    position: absolute; left: 8px; bottom: 6px; width: 380px;
+    background: #FFF4E5; border: 1px solid #F2B266; border-left: 5px solid #E07B00;
+    border-radius: 6px; padding: 0.45em 0.7em; font-size: 0.42em; line-height: 1.4; color: var(--ink);
+  }
+  .coach b { font-family: var(--mono); font-weight: 400; font-size: 0.85em; letter-spacing: .08em;
+    text-transform: uppercase; color: #B35F00; display: block; margin-bottom: 0.15em; }
+  body.no-coach .coach { display: none; }
+  .ex-badge {
+    display: inline-block; font-family: var(--mono); font-size: 0.36em; letter-spacing: .1em;
+    text-transform: uppercase; color: #fff; background: #B3261E; padding: 0.25em 0.6em; border-radius: 3px;
+    vertical-align: middle; margin-left: 0.5em;
+  }
+  .render-tag {
+    display: inline-block; font-family: var(--mono); font-size: 0.34em; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--line); background: var(--white);
+    padding: 0.2em 0.5em; border-radius: 3px;
+  }
+  .cap-line .render-tag { font-size: 0.85em; margin-left: 0.4em; }
+  .fig { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  .frame { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: 0.3em; }
+  .cap-line { font-family: var(--mono); font-size: 0.38em; letter-spacing: .05em; color: var(--ink-soft);
+    text-transform: uppercase; margin-top: 0.3em; text-align: center; }
+  .reveal table.tight { font-size: 0.5em; }
+  .reveal table.tight td, .reveal table.tight th { padding: 0.32em 0.55em; }
+  .reveal td.num, .reveal th.num { font-family: var(--mono); text-align: right; }
+  .reveal td.win { background: #E3F0FA !important; font-weight: 700; }
+  .reveal .hl { background: #FFF1B8; padding: 0 0.15em; }
+  .reveal .ok { color: #1B7F3B; font-weight: 700; }
+  .reveal .part { color: #B35F00; font-weight: 700; }
+  .reveal .no { color: #B3261E; font-weight: 700; }
+  .reveal .small { font-size: 0.62em; }
+  .reveal .smaller { font-size: 0.52em; }
+  .reveal .lead { font-size: 0.75em; color: var(--ink-soft); margin: -0.6em 0 0.6em; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; align-items: start; }
+  .grid-6040 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0.8em; align-items: start; }
+  .steps { counter-reset: st; list-style: none; padding: 0; margin: 0; font-size: 0.62em; }
+  .steps li { counter-increment: st; position: relative; padding-left: 2.1em; margin-bottom: 0.55em; }
+  .steps li::before { content: counter(st); position: absolute; left: 0; top: 0.05em; font-family: var(--mono);
+    font-size: 0.85em; background: var(--bright); color: #fff; border-radius: 3px; padding: 0.05em 0.45em; }
+  .placeholder { border: 2px dashed var(--light-blue); border-radius: 6px; background: var(--white);
+    color: var(--ink-soft); font-size: 0.5em; padding: 0.8em; text-align: center; }
+  .placeholder b { font-family: var(--mono); font-weight: 400; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--bright); display: block; margin-bottom: 0.3em; font-size: 0.9em; }
+  .reveal .tile .use { font-size: 0.5em; }
+  .reveal table.brief td { vertical-align: top; }
+  .reveal td.hl-cell { background: #FFF8D6 !important; }
+  .reveal th .hl { color: var(--ink); }
+  .math-line { color: var(--blue); font-size: 1.15em; margin: 0.25em 0 0.4em; }
+  .katex { white-space: nowrap; }
+  .reveal .mono { font-family: var(--mono); }
+  .quote-box { border: 2px dashed var(--light-blue); border-radius: 6px; background: var(--white); padding: 0.45em 0.7em; margin-bottom: 0.5em; }
+  .quote-box b { font-family: var(--mono); font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--bright); font-size: 0.8em; }
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1: Cover -->
+    <section class="cover">
+      <p class="eyebrow">EF Midterm &middot; Gift Keychain Bottle Opener &middot; Exemplar Presentation</p>
+      <h1>The Abuela Opener</h1>
+      <p class="kicker-line">A keychain bottle opener for my grandmother&rsquo;s hands</p>
+      <div class="rule"></div>
+      <img src="/engineering-fundamentals/resources/keychain-opener-exemplar/img/opener_v2_34.png" alt="Render of the turquoise v2 opener: a flat plate with a cap opening, the word ABUELA raised on the handle and a key-ring hole" style="max-height:250px;margin:0.2em auto 0;display:block">
+      <p class="meta-line">Exemplar Student &middot; gift for: my grandmother &middot; Thu Dec 17, 2026</p>
+      <aside class="notes">
+        This is the exemplar for the Dec 17 EF midterm presentation. It follows the 8-slide outline in the
+        project packet, in checklist order, and splits three of those slides in two so students can see the
+        evidence clearly. Orange "coach" boxes name the rubric criterion each slide earns and why it reads as
+        a 4. Press C to hide them, which shows what the real presentation looks like. The client is a made-up
+        grandmother, and every interview answer and test number is example data. The model itself is real:
+        build_opener.py in the resources folder builds v1 and v2, the STLs print flat with no supports, and
+        the grams and minutes on slide 10 come from Bambu Studio.
+      </aside>
+    </section>
+
+    <!-- 2: How to read this exemplar -->
+    <section>
+      <p class="eyebrow">Before you start &middot; How to use this exemplar</p>
+      <h2>What this is, and what yours needs that this doesn't</h2>
+      <div class="tile-grid" style="--cols:3">
+        <div class="tile"><div class="symbol">C</div><div class="name">Coach boxes</div><div class="use">The orange boxes name the rubric criterion each slide earns, and why it scores a 4. Press <b>C</b> to hide them.</div></div>
+        <div class="tile"><div class="symbol">&#9635;</div><div class="name">Renders vs. photos</div><div class="use">The model pictures are renders and the sketches are drawn stand-ins. <b>Yours are Tinkercad screenshots</b> with the Ruler showing, and <b>real photos</b> of your notebook, your prints and your tests.</div></div>
+        <div class="tile"><div class="symbol">!</div><div class="name">Example data</div><div class="use">Slides with an <span class="ex-badge" style="font-size:0.9em;margin:0">example</span> badge use made-up numbers. <b>Yours must be numbers you measured.</b></div></div>
+      </div>
+      <p class="small" style="margin-top:0.9em">Same order as your <strong>checklist</strong>: Define &rarr; Generate &rarr; Develop &rarr; Build &amp; Test &rarr; Evaluate. You have <strong>4 minutes for 8&ndash;9 slides</strong>. This exemplar splits three slides in two (sketches / matrix, measuring / testing, scorecard / reflection) so you can read them. Merge them in yours.</p>
+      <aside class="notes">
+        Make the three tiles explicit. The two most common misuses: a student copies the drawn-sketch style
+        and turns in no notebook photos, which fails the image requirement; or a student copies example
+        numbers. Bench-test data that looks too clean, or an AMA higher than the IMA, deserves a question on
+        Dec 17. The timing matters too: 4 minutes is tight, so the merged slides in a student deck should
+        carry one table each, not two.
+      </aside>
+    </section>
+
+    <!-- 3: Meet the client -->
+    <section>
+      <p class="eyebrow">1 &middot; Define the Problem &middot; Meet the client</p>
+      <h2>What Abuela told me, and what it changed <span class="ex-badge">example</span></h2>
+      <table class="tight">
+        <tr><th style="width:44%">She said (her words)</th><th>So my design will&hellip;</th></tr>
+        <tr><td>&ldquo;My hands hurt now. Twisting and pulling, that&rsquo;s the worst.&rdquo; (arthritis)</td><td>Have an <span class="hl">IMA of at least 2.5</span> and a grip <span class="hl">at least 30 mm wide</span>, so it takes less force and doesn&rsquo;t dig into her hand.</td></tr>
+        <tr><td>&ldquo;Malta at Sunday lunch, glass bottles. I use the opener on the fridge, or I ask your t&iacute;o.&rdquo;</td><td>Open a standard crown cap by itself, in 3 tries or fewer, so she doesn&rsquo;t have to ask anyone.</td></tr>
+        <tr><td>&ldquo;I can never find my keys in my purse. They&rsquo;re in there with my glasses.&rdquo;</td><td>Be <span class="hl">turquoise</span> (her kitchen color) and big enough to feel, with <span class="hl">all outside corners rounded &ge; 5 mm</span> so it can&rsquo;t scratch her glasses.</td></tr>
+        <tr><td>&ldquo;Everybody calls me Abuela. Even the neighbors.&rdquo;</td><td>Say <b>ABUELA</b> in raised letters <span class="hl">at least 6 mm tall and 0.8 mm high</span>, so the printer can show them.</td></tr>
+      </table>
+      <p class="smaller">Interviewed in person, Thanksgiving Day, 12 minutes. Her key ring wire: <span class="mono">2.0 mm</span> (calipers).</p>
+      <div class="coach"><b>Rubric 1 &middot; Define the Problem</b>Her actual words, and every one turns into a decision with a number. The arthritis answer changed the <i>engineering</i> (IMA, grip), not just the decoration.</div>
+      <aside class="notes">
+        This is the packet's "I learned &rarr; so my design will" table, presented. The Advanced row of
+        criterion 1 asks that at least one added criterion change the engineering. Point out that only the
+        last row is decoration; the first three are performance. Students who interviewed someone with no
+        constraint can still find one: hand size, how they carry keys, where it lives.
+      </aside>
+    </section>
+
+    <!-- 4: Design brief -->
+    <section>
+      <p class="eyebrow">1 &middot; Define the Problem &middot; Design brief</p>
+      <h2>My design brief</h2>
+      <table class="tight brief">
+        <tr><td style="width:17%"><b>Problem</b></td><td colspan="2">My grandmother opens glass bottles every Sunday, but arthritis makes pulling a cap hurt, and she has no opener with her when she&rsquo;s away from her kitchen.</td></tr>
+        <tr><td><b>Design</b></td><td colspan="2" class="hl-cell">A 3D-printed turquoise keychain bottle opener for Abuela that opens a cap with less than half the force, fits on her key ring and says ABUELA.</td></tr>
+        <tr><th>#</th><th>Criterion &middot; <span style="font-weight:400">1&ndash;5 given; <span class="hl">6&ndash;8 mine, from the interview</span></span></th><th class="num">Wt</th></tr>
+        <tr><td>1</td><td>Opens a crown-capped bottle in &le; 3 tries without breaking or permanently bending</td><td class="num">3</td></tr>
+        <tr><td>2</td><td>IMA &ge; 2.0 from the Tinkercad model</td><td class="num">3</td></tr>
+        <tr><td>3</td><td>Ring hole &ge; 5 mm with &ge; 3 mm of plastic around it; &le; 90 &times; 40 mm overall</td><td class="num">2</td></tr>
+        <tr><td>4</td><td>Safe to carry: no sharp points or edges</td><td class="num">2</td></tr>
+        <tr><td>5</td><td>One feature from the interview you can point to</td><td class="num">2</td></tr>
+        <tr><td>6</td><td><span class="hl">IMA &ge; 2.5 for her hands</span></td><td class="num">3</td></tr>
+        <tr><td>7</td><td><span class="hl">Grip &ge; 30 mm wide, turquoise, outside corners r &ge; 5 mm</span></td><td class="num">1</td></tr>
+        <tr><td>8</td><td><span class="hl">Raised text &ge; 6 mm tall and &ge; 0.8 mm high, measured on the print</span></td><td class="num">1</td></tr>
+      </table>
+      <p class="smaller"><b>Constraints:</b> v1 queued Fri Dec 4 &middot; v2 by Wed Dec 9 &middot; &le; 15 g PLA and &le; 60 min per version &middot; flat, no supports &middot; test only at the station, with safety glasses.</p>
+      <div class="coach"><b>Rubric 1 &middot; Measurable criteria</b>Every added criterion has a number you can check on the print. All are weighted 1&ndash;3, and the same weights feed the decision matrix.</div>
+    </section>
+
+    <!-- 5: Sketches -->
+    <section>
+      <p class="eyebrow">2 &middot; Generate Concepts &middot; Sketches</p>
+      <h2>Three different ways to be a lever</h2>
+      <div class="grid3">
+        <div><img class="fig frame" src="/engineering-fundamentals/resources/keychain-opener-exemplar/img/sketch_concept_a.png" alt="Sketch of concept A: a rectangular paddle with a cap opening near the tip, F, L and E marked"><p class="cap-line">A &middot; Slot paddle</p></div>
+        <div><img class="fig frame" src="/engineering-fundamentals/resources/keychain-opener-exemplar/img/sketch_concept_b.png" alt="Sketch of concept B: a long bar with a hook cut into one edge near the tip"><p class="cap-line">B &middot; Hook tip</p></div>
+        <div><img class="fig frame" src="/engineering-fundamentals/resources/keychain-opener-exemplar/img/sketch_concept_c.png" alt="Sketch of concept C: a round 40 mm medallion with a slot and a big initial"><p class="cap-line">C &middot; Medallion</p></div>
+      </div>
+      <p class="smaller" style="margin-top:0.5em">Each sketch marks <b>F</b>, <b>L</b> and <b>E</b> and estimates the IMA. C looked the most like a gift, but with no handle its IMA is only about 1.3.</p>
+      <div class="coach"><b>Rubric 2 &middot; Concepts</b>Three really different ideas, dimensioned, each with the lever marked. <i>Yours: photos of your notebook pages.</i></div>
+      <aside class="notes">
+        These are drawn stand-ins for notebook photos. Push on "really different": three rectangles with
+        different lettering are one concept. Here each sketch changes where the tooth is and how long the
+        effort arm can be, which is what makes the decision matrix mean something. Marking F, L and E on
+        every sketch is a habit worth requiring; it is also practice for the written check.
+      </aside>
+    </section>
+
+    <!-- 6: Decision matrix -->
+    <section>
+      <p class="eyebrow">2 &middot; Generate Concepts &middot; Decision matrix</p>
+      <h2>Concept A wins on what Abuela needs most</h2>
+      <table class="tight">
+        <tr><th>Criterion (from my brief)</th><th class="num">Weight</th><th class="num">A &middot; Slot paddle</th><th class="num">B &middot; Hook tip</th><th class="num">C &middot; Medallion</th></tr>
+        <tr><td>Opens a cap reliably</td><td class="num">3</td><td class="num">4 &rarr; 12</td><td class="num">4 &rarr; 12</td><td class="num">3 &rarr; 9</td></tr>
+        <tr><td>IMA &ge; 2.5 for her hands</td><td class="num">3</td><td class="num">3 &rarr; 9</td><td class="num">5 &rarr; 15</td><td class="num">1 &rarr; 3</td></tr>
+        <tr><td>Safe in her purse, nothing to snag</td><td class="num">2</td><td class="num">5 &rarr; 10</td><td class="num">2 &rarr; 4</td><td class="num">5 &rarr; 10</td></tr>
+        <tr><td>Prints flat, strong, no supports</td><td class="num">2</td><td class="num">5 &rarr; 10</td><td class="num">3 &rarr; 6</td><td class="num">5 &rarr; 10</td></tr>
+        <tr><td>Room for ABUELA</td><td class="num">2</td><td class="num">4 &rarr; 8</td><td class="num">3 &rarr; 6</td><td class="num">5 &rarr; 10</td></tr>
+        <tr><td>Grip &ge; 30 mm</td><td class="num">1</td><td class="num">4 &rarr; 4</td><td class="num">3 &rarr; 3</td><td class="num">2 &rarr; 2</td></tr>
+        <tr><td><b>Weighted total</b> (max 65)</td><td></td><td class="num win">53</td><td class="num">46</td><td class="num">44</td></tr>
+      </table>
+      <p class="smaller"><strong>Justification:</strong> B has the best IMA, but its 4 mm hook neck could snap and the hook snags a purse lining. A loses to B on IMA, so I planned to lengthen A&rsquo;s handle if v1 came in under 2.5. It did.</p>
+      <div class="coach"><b>Rubric 2 &middot; Decision</b>The criteria and weights come straight from the brief. The justification admits where the winner loses, and plans for it.</div>
+    </section>
+
+    <!-- 7: Tinkercad model -->
+    <section>
+      <p class="eyebrow">3 &middot; Develop Solution &middot; The Tinkercad model</p>
+      <h2>Five shapes, one group</h2>
+      <div class="grid-6040">
+        <div>
+          <img class="fig frame" src="/engineering-fundamentals/resources/keychain-opener-exemplar/img/opener_v2_top.png" alt="Top view of the v2 opener: cap opening with a tooth lip at the left, ABUELA in the middle, key-ring hole at the right" style="max-height:200px">
+          <p class="cap-line">v2, top view <span class="render-tag">render: yours is a Tinkercad screenshot with the Ruler on</span></p>
+          <table class="tight" style="margin-top:0.4em">
+            <tr><th>Ruler reading (mm)</th><th class="num">v1</th><th class="num">v2</th></tr>
+            <tr><td>Length &times; width</td><td class="num">82 &times; 30</td><td class="num">88 &times; 32</td></tr>
+            <tr><td>Thickness</td><td class="num">3.5</td><td class="num">5.0</td></tr>
+            <tr><td>Ring hole &middot; plastic around it</td><td class="num">6.0 &middot; 3.0</td><td class="num">6.4 &middot; 3.3</td></tr>
+          </table>
+        </div>
+        <ol class="steps">
+          <li><b>Box</b> 88 &times; 32 &times; 5, Radius 8 (rounded corners for her purse).</li>
+          <li><b>Box &rarr; Hole</b> 26 &times; 22, Radius 3, 4 mm from the tip: the cap opening.</li>
+          <li><b>Box</b> 12 wide, sticking 1.2 mm into the opening from its handle edge: the <b>tooth lip</b>.</li>
+          <li><b>Cylinder &rarr; Hole</b> &Oslash;6.4 at x = 81.5.</li>
+          <li><b>Text</b> ABUELA, 6 mm tall, 1 mm high, on top (Black cone height 5).</li>
+          <li><b>Align</b> (L) on the center line, then <b>Group</b> (Ctrl+G). Export .STL.</li>
+        </ol>
+      </div>
+      <div class="coach"><b>Rubric 3 &middot; Tinkercad</b>Precise dimensions read off the Ruler for both versions, clean geometry (aligned, grouped, holes used), flat on the bed with no supports.</div>
+      <aside class="notes">
+        The renders come from STLs built by build_opener.py. Students can import opener_v2.stl into Tinkercad
+        (Import, top right) to see how it was built, but they must build their own from shapes. The build
+        steps match Friday's bootcamp: Box Radius, Hole, Ruler, Align, Group, the black cone for elevation.
+        The table is the evidence the rubric's Advanced row asks for: Ruler numbers for both versions.
+      </aside>
+    </section>
+
+    <!-- 8: The lever -->
+    <section>
+      <p class="eyebrow">3 &middot; Develop Solution &middot; The lever</p>
+      <h2>A second-class lever, like a wheelbarrow</h2>
+      <div class="grid-6040">
+        <figure style="margin:0">
+          <svg viewBox="0 30 520 230" role="img" aria-label="Side view of the opener on a cap. Fulcrum at the tip, on top of the cap's far side. Tooth under the near edge of the cap is the load. Effort is the thumb on the handle. Load arm 25.8 mm, effort arm 71.0 mm." style="width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f4e79"/></marker>
+              <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+            </defs>
+            <path d="M126,182 L126,250 M202,182 L202,250" stroke="#6b7a86" stroke-width="2.5" fill="none"/>
+            <text x="164" y="240" font-family="sans-serif" font-size="12" fill="#6b7a86" text-anchor="middle">bottle neck</text>
+            <rect x="100" y="152" width="128" height="30" rx="3" fill="#d9dee3" stroke="#6b7a86" stroke-width="2"/>
+            <text x="164" y="172" font-family="sans-serif" font-size="12" fill="#3d4a55" text-anchor="middle">cap</text>
+            <path d="M84,140 L470,140 Q484,140 484,150 L484,152 Q484,160 470,160 L246,160 L246,190 L212,190 L212,183 L236,183 L236,152 L84,152 Z" fill="#5fb7b8" stroke="#0b5f60" stroke-width="2"/>
+            <circle cx="462" cy="150" r="5" fill="#ffffff" stroke="#0b5f60" stroke-width="1.5"/>
+            <polygon points="108,152 100,166 116,166" fill="#1f4e79"/>
+            <text x="70" y="186" font-family="sans-serif" font-size="14" font-weight="700" fill="#1f4e79">F</text>
+            <text x="44" y="201" font-family="sans-serif" font-size="12" fill="#1f4e79">fulcrum</text>
+            <line x1="221" y1="214" x2="221" y2="194" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrR)"/>
+            <text x="232" y="212" font-family="sans-serif" font-size="14" font-weight="700" fill="#c0392b">L</text>
+            <text x="246" y="212" font-family="sans-serif" font-size="12" fill="#c0392b">tooth lifts the cap</text>
+            <line x1="410" y1="196" x2="410" y2="166" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrR)"/>
+            <text x="420" y="196" font-family="sans-serif" font-size="14" font-weight="700" fill="#c0392b">E</text>
+            <text x="420" y="211" font-family="sans-serif" font-size="12" fill="#c0392b">her thumb</text>
+            <line x1="108" y1="152" x2="108" y2="44" stroke="#1f4e79" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="221" y1="140" x2="221" y2="96" stroke="#1f4e79" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="410" y1="140" x2="410" y2="44" stroke="#1f4e79" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="110" y1="104" x2="219" y2="104" stroke="#1f4e79" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+            <text x="164" y="97" font-family="sans-serif" font-size="13" fill="#1f4e79" text-anchor="middle">load arm 25.8 mm</text>
+            <line x1="110" y1="60" x2="408" y2="60" stroke="#1f4e79" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+            <text x="259" y="53" font-family="sans-serif" font-size="13" fill="#1f4e79" text-anchor="middle">effort arm 71.0 mm</text>
+          </svg>
+          <p class="cap-line">v2 on a cap, side view, not to scale</p>
+        </figure>
+        <div class="small">
+          <p style="margin-top:0">Measured in Tinkercad with the Ruler&rsquo;s origin on the fulcrum:</p>
+          <p class="math-line">\( \text{IMA} = \dfrac{\text{effort arm}}{\text{load arm}} \)</p>
+          <p>v1: \( \dfrac{64.0\ \text{mm}}{27.0\ \text{mm}} \approx 2.37 \) &nbsp;<span class="no">below my 2.5</span></p>
+          <p>v2: \( \dfrac{71.0\ \text{mm}}{25.8\ \text{mm}} \approx 2.75 \) &nbsp;<span class="ok">meets 2.0 and 2.5</span></p>
+          <p>The load sits <b>between</b> the fulcrum and the effort: second class. The cap fixes the load arm, so the only way up was a longer handle (+6 mm) and the 1.2 mm lip, which moved the tooth 1.2 mm closer to the fulcrum.</p>
+        </div>
+      </div>
+      <div class="coach"><b>Rubric 4 &middot; Lever analysis</b>F, L, E and both arms labeled with real numbers, the class named and justified, IMA for both versions with units that cancel.</div>
+      <aside class="notes">
+        The diagram is the packet's diagram with this student's numbers on it, which is exactly what we want
+        students to do. Watch for the common error of measuring the effort arm from the tip of the opener
+        instead of from the fulcrum, and for students who call it first class because "the fulcrum is in the
+        middle." Ask them to point to which part does not move. IMA has no units: mm over mm.
+      </aside>
+    </section>
+
+    <!-- 9: v1 -> v2 -->
+    <section>
+      <p class="eyebrow">4 &middot; Build &amp; Test &middot; v1 &rarr; v2</p>
+      <h2>What v1 taught me <span class="ex-badge">example</span></h2>
+      <div class="grid2">
+        <div>
+          <img class="fig frame" src="/engineering-fundamentals/resources/keychain-opener-exemplar/img/compare_34.png" alt="v1 in white and v2 in turquoise side by side; v2 is longer, wider and thicker, with a lip in the cap opening" style="max-height:240px">
+          <p class="cap-line">v1 (white) and v2 (turquoise) <span class="render-tag">yours: photo of both prints</span></p>
+          <img class="fig frame" src="/engineering-fundamentals/resources/keychain-opener-exemplar/img/compare_edge.png" alt="Edge view: v1 is 3.5 mm thick, v2 is 5.0 mm thick" style="max-height:80px;margin-top:0.3em">
+          <p class="cap-line">Edge on: 3.5 mm vs 5.0 mm</p>
+        </div>
+        <table class="tight">
+          <tr><th>v1 problem (what I saw)</th><th>v2 change</th></tr>
+          <tr><td>Slipped off the cap twice: the square slot edge rode up over the crimp.</td><td>A <b>1.2 mm tooth lip</b> that hooks under the crimp.</td></tr>
+          <tr><td>Handle <b class="no">bent 2 mm and stayed bent</b> on try 3 (fails criterion 1).</td><td>Thickness <b>3.5 &rarr; 5.0 mm</b>.</td></tr>
+          <tr><td>Cracks started at the sharp inside corners of the slot.</td><td>Inside corners <b>r 1 &rarr; r 3</b>.</td></tr>
+          <tr><td>IMA 2.37, under my 2.5.</td><td>Handle <b>+6 mm</b> (82 &rarr; 88): IMA 2.75.</td></tr>
+          <tr><td>Letters 5 mm tall, 0.6 high: blurry.</td><td>6 mm tall, 1.0 mm high.</td></tr>
+        </table>
+      </div>
+      <div class="coach"><b>Rubric 5 &middot; Iteration</b>Every v2 change points back to something v1 did on the test, with a number. That's the most important evidence in the whole talk.</div>
+      <aside class="notes">
+        The packet calls the change from v1 to v2 the most important evidence in the presentation, and this
+        is the slide that shows it. Each row is cause and fix. A student who writes "made it better" or
+        "made it stronger" without the number has not shown iteration. If a student's v1 worked perfectly,
+        their v2 should still change something measurable (IMA, mass, print time, a client request).
+      </aside>
+    </section>
+
+    <!-- 10: Measurement -->
+    <section>
+      <p class="eyebrow">4 &middot; Build &amp; Test &middot; Model vs. print</p>
+      <h2>Measured, modeled, printed <span class="ex-badge">example data</span></h2>
+      <div class="grid-6040">
+        <table class="tight">
+          <tr><th>Feature (mm)</th><th class="num">A real</th><th class="num">B v1 model</th><th class="num">C v1 print</th><th class="num">C&minus;B</th><th class="num">v2 B &rarr; C</th></tr>
+          <tr><td>Cap diameter</td><td class="num">32.1</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+          <tr><td>Cap height</td><td class="num">6.0</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+          <tr><td>Key ring wire</td><td class="num">2.0</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+          <tr><td>Ring hole &Oslash;</td><td class="num">&mdash;</td><td class="num">6.0</td><td class="num">5.7</td><td class="num">&minus;0.3</td><td class="num">6.4 &rarr; 6.1</td></tr>
+          <tr><td>Length (limit 90)</td><td class="num">&mdash;</td><td class="num">82.0</td><td class="num">81.8</td><td class="num">&minus;0.2</td><td class="num">88.0 &rarr; 87.9</td></tr>
+          <tr><td>Width (limit 40)</td><td class="num">&mdash;</td><td class="num">30.0</td><td class="num">29.9</td><td class="num">&minus;0.1</td><td class="num">32.0 &rarr; 31.9</td></tr>
+          <tr><td>Thickness at tooth</td><td class="num">&mdash;</td><td class="num">3.5</td><td class="num">3.6</td><td class="num">+0.1</td><td class="num">5.0 &rarr; 5.1</td></tr>
+          <tr><td>Letter height</td><td class="num">&mdash;</td><td class="num">5.0</td><td class="num">4.7</td><td class="num">&minus;0.3</td><td class="num">6.0 &rarr; 5.8</td></tr>
+        </table>
+        <div>
+          <table class="tight">
+            <tr><th>Bambu Studio</th><th class="num">v1</th><th class="num">v2</th><th class="num">Limit</th></tr>
+            <tr><td>PLA</td><td class="num">5.0 g</td><td class="num">7.0 g</td><td class="num">15 g <span class="ok">&#10003;</span></td></tr>
+            <tr><td>Print time</td><td class="num">36 min</td><td class="num">52 min</td><td class="num">60 min <span class="ok">&#10003;</span></td></tr>
+            <tr><td>Supports</td><td class="num">none</td><td class="num">none</td><td class="num"><span class="ok">&#10003;</span></td></tr>
+          </table>
+          <p class="smaller" style="margin-top:0.4em"><b>Why C &ne; B:</b> holes and letters print small (the plastic line squishes inward), and the first layer squishes out, so the thickness grew. I made the v2 ring hole 6.4 on purpose so it still fits 2 mm wire easily after shrinking.</p>
+        </div>
+      </div>
+      <div class="coach"><b>Rubric 5 &middot; Measurement</b>Real-world sizes, the model and the print side by side, the error for each, and a physical reason for the error.</div>
+      <aside class="notes">
+        The slicer numbers are real: the v1 and v2 STLs sliced in Bambu Studio for the A1 with the stock 0.20 mm
+        Standard profile and PLA Basic (resources/keychain-opener-exemplar/slicer.json). The caliper numbers are
+        illustrative but follow the usual FDM pattern: holes and small features undersize by 0.2 to 0.4 mm,
+        Z slightly oversize from first-layer squish. If a student's C column equals B exactly, they didn't measure.
+      </aside>
+    </section>
+
+    <!-- 11: Testing -->
+    <section>
+      <p class="eyebrow">4 &middot; Build &amp; Test &middot; Cap test and bench test</p>
+      <h2>Testing the lever <span class="ex-badge">example data</span></h2>
+      <div class="grid2">
+        <div>
+          <table class="tight">
+            <tr><th>Cap test</th><th>v1</th><th>v2</th></tr>
+            <tr><td>Try 1</td><td class="no">slipped</td><td class="ok">opened</td></tr>
+            <tr><td>Try 2</td><td class="no">slipped</td><td class="ok">opened (2nd bottle)</td></tr>
+            <tr><td>Try 3</td><td class="part">opened, bent 2 mm</td><td class="ok">opened (3rd bottle)</td></tr>
+          </table>
+          <p class="smaller" style="margin-top:0.5em"><b>Bench test:</b> fulcrum on the rig&rsquo;s pivot, 500 g mass from the tooth, spring scale pulled straight up at the thumb point until the mass just lifted. Three trials each.</p>
+          <div class="placeholder" style="padding:0.5em"><b>Your slide: test photos</b>The cap test and the spring-scale reading on the bench rig.</div>
+        </div>
+        <div>
+          <table class="tight">
+            <tr><th>Bench test</th><th class="num">v1</th><th class="num">v2</th></tr>
+            <tr><td>Load force</td><td class="num">4.9 N</td><td class="num">4.9 N</td></tr>
+            <tr><td>Effort, 3 trials</td><td class="num">2.6 &middot; 2.8 &middot; 2.7 N</td><td class="num">2.1 &middot; 2.0 &middot; 2.0 N</td></tr>
+            <tr><td>Average effort</td><td class="num">2.70 N</td><td class="num">2.03 N</td></tr>
+            <tr><td>AMA = 4.9 N &divide; effort</td><td class="num">&asymp; 1.81</td><td class="num">&asymp; 2.41</td></tr>
+            <tr><td>IMA (from the model)</td><td class="num">2.37</td><td class="num">2.75</td></tr>
+            <tr><td><b>Efficiency</b> = AMA &divide; IMA</td><td class="num">&asymp; 77%</td><td class="num"><b>&asymp; 88%</b></td></tr>
+          </table>
+          <p class="smaller" style="margin-top:0.4em"><b>Why AMA &lt; IMA:</b> v1&rsquo;s handle bent, so my pull moved toward the fulcrum; the string slid on the tooth; friction at the pivot. Stiffer v2 lost less.</p>
+        </div>
+      </div>
+      <div class="coach"><b>Rubric 4 + 5 &middot; Testing</b>Repeated trials with an average, AMA and efficiency with units, and the gap between AMA and IMA explained by things the student actually saw.</div>
+      <aside class="notes">
+        Check the arithmetic live with the class: 4.9 &divide; 2.7 &asymp; 1.81 and 1.81 &divide; 2.37 &asymp; 0.77. AMA can never
+        be above IMA in an honest test; if a student reports that, ask where they measured the arms or how they
+        read the scale. The interesting physics is the efficiency jump: the same lever geometry family, but the
+        stiffer plate wastes less of the effort bending itself.
+      </aside>
+    </section>
+
+    <!-- 12: Scorecard -->
+    <section>
+      <p class="eyebrow">5 &middot; Evaluate &middot; Proof of concept</p>
+      <h2>Does it ACTUALLY open a bottle?</h2>
+      <table class="tight">
+        <tr><th>#</th><th>Criterion</th><th>v2 evidence</th><th>Result</th></tr>
+        <tr><td>1</td><td>Opens in &le; 3 tries, no break or bend</td><td>3 bottles, each on the first try; no bend</td><td class="ok">Met</td></tr>
+        <tr><td>2</td><td>IMA &ge; 2.0</td><td>71.0 &divide; 25.8 &asymp; 2.75</td><td class="ok">Met</td></tr>
+        <tr><td>3</td><td>Ring &ge; 5 mm, 3 mm wall; &le; 90 &times; 40</td><td>&Oslash;6.1 printed, 3.3 mm wall; 87.9 &times; 31.9</td><td class="ok">Met</td></tr>
+        <tr><td>4</td><td>Safe to carry</td><td>Outside corners r 8; a week in my pocket, no snags</td><td class="ok">Met</td></tr>
+        <tr><td>5</td><td>Feature from the interview</td><td>ABUELA, turquoise, the grip width</td><td class="ok">Met</td></tr>
+        <tr><td>6</td><td>IMA &ge; 2.5</td><td>2.75 (v1 was 2.37)</td><td class="ok">Met in v2</td></tr>
+        <tr><td>7</td><td>Grip &ge; 30, turquoise, r &ge; 5</td><td>31.9 mm, turquoise PLA, r 8</td><td class="ok">Met</td></tr>
+        <tr><td>8</td><td>Letters &ge; 6 mm tall, &ge; 0.8 high, on the print</td><td>Modeled 6.0, <b>printed 5.8</b>; 1.0 high</td><td class="no">Not met</td></tr>
+      </table>
+      <p class="smaller"><strong>Proof of concept:</strong> v2 opens a bottle on the first try with about 2 N of effort and meets 7 of 8 criteria. Print time (52 of 60 min) is the tightest margin.</p>
+      <div class="placeholder" style="padding:0.4em;margin-top:0.3em"><b>Then live, right now</b>Safety glasses on, bottle on the table, three tries.</div>
+      <div class="coach"><b>Rubric 6 &middot; Evaluate</b>Every criterion checked against the print, not the model. The honest "not met" on row 8 scores higher than a vague "it worked."</div>
+    </section>
+
+    <!-- 13: Next version + reflection -->
+    <section>
+      <p class="eyebrow">5 &middot; Evaluate &middot; v3, reflection and the recipient test</p>
+      <h2>What Abuela said, and what v3 changes</h2>
+      <div class="grid2">
+        <div class="small">
+          <div class="quote-box"><b>Recipient test (bonus)</b> <span class="ex-badge" style="font-size:0.6em">example</span><br>&ldquo;Ay, it&rsquo;s so light! It opened the Malta right away. The letters scratch my thumb a little, though.&rdquo;<br><i>Yours: her photo or text message on this slide.</i></div>
+          <p><strong>v3 changes:</strong></p>
+          <ul>
+            <li><b>Cut the letters in</b> 0.8 mm instead of raising them, so nothing presses her thumb (her feedback).</li>
+            <li>Model letters <b>6.4 mm</b> so they print at least 6 (criterion 8).</li>
+            <li>Plate 5.0 &rarr; 4.5 mm to buy back print time, then re-run the bench test to check it doesn&rsquo;t bend.</li>
+          </ul>
+        </div>
+        <div class="small">
+          <p><strong>What I learned:</strong> I thought the hard part would be the lever math. It was the plastic: v1&rsquo;s geometry was fine, but it bent, and bending ate a quarter of my effort.</p>
+          <p><strong>About the client:</strong> I designed for &ldquo;opens a bottle.&rdquo; She cared most about something I never asked: how it feels to hold.</p>
+          <img class="fig frame" src="/engineering-fundamentals/resources/keychain-opener-exemplar/img/opener_v2_34.png" alt="Render of the v2 opener" style="max-height:140px;margin-top:0.3em">
+        </div>
+      </div>
+      <div class="coach"><b>Rubric 6 &middot; Reflection + bonus</b>A specific, testable fix for each weakness, and a reflection about the client as well as the object. The recipient test earns +0.5.</div>
+      <aside class="notes">
+        The recipient-test bonus is the strongest reflection prompt in the project: the client's reaction almost
+        always surfaces a criterion the student never wrote down. Here it is comfort. Note that v3 trades one
+        criterion against another (thinner plate, less time, maybe more bending) and the student plans a test
+        for it instead of assuming.
+      </aside>
+    </section>
+
+    <!-- 14: Closer -->
+    <section class="cover">
+      <p class="eyebrow">EF Midterm &middot; Thursday, December 17</p>
+      <h1>Questions?</h1>
+      <p class="kicker-line">Then: the live bottle test</p>
+      <div class="rule"></div>
+      <p class="meta-line">Bring: slides &middot; v1 and v2 &middot; Interview, Measurement and Lever worksheets &middot; notebook &middot; calculator</p>
+      <aside class="notes">
+        Model files for this exemplar are in /engineering-fundamentals/resources/keychain-opener-exemplar/:
+        opener_v1.stl and opener_v2.stl (print flat, no supports; about 36 and 52 minutes on an A1), the build
+        script, the render and sketch scripts, and slicer.json. Printing both versions gives the class a real
+        v1 and v2 to cap-test and bench-test before their own prints come off the bed.
+      </aside>
+    </section>
+
+  </div>
+</div>
+
+<script src="/assets/vendor/reveal.js/dist/reveal.js"></script>
+<script src="/assets/vendor/reveal.js/plugin/notes/notes.js"></script>
+<script src="/assets/vendor/reveal.js/plugin/math/math.js"></script>
+<script>
+  if (new URLSearchParams(location.search).get('coach') === '0') document.body.classList.add('no-coach');
+  Reveal.initialize({
+    katex: { local: '/assets/vendor/katex' },
+    hash: true,
+    slideNumber: true,
+    controls: true,
+    progress: true,
+    center: false,
+    width: 1280,
+    height: 720,
+    margin: 0.06,
+    plugins: [ RevealNotes, RevealMath.KaTeX ],
+    keyboard: { 67: function () { document.body.classList.toggle('no-coach'); } }
+  });
+</script>
+</body>
+</html>

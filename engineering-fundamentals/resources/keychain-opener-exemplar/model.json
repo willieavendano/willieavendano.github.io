@@ -1,0 +1,62 @@
+{
+  "v1": {
+    "L": 82.0,
+    "W": 30.0,
+    "r_out": 6.0,
+    "T": 3.5,
+    "hole_x0": 4.0,
+    "hole_x1": 30.0,
+    "hole_w": 22.0,
+    "r_in": 1.0,
+    "lip": 0.0,
+    "ring_x": 76.0,
+    "ring_d": 6.0,
+    "text": "ABUELA",
+    "text_h": 5.0,
+    "text_z": 0.6,
+    "text_cx": 47.5,
+    "fulcrum_x": 3.0,
+    "effort_x": 67.0,
+    "text_length_mm": 27.6,
+    "text_span_x": [
+      33.7,
+      61.3
+    ],
+    "load_arm_mm": 27.0,
+    "effort_arm_mm": 64.0,
+    "IMA": 2.37,
+    "ring_wall_mm": 3.0,
+    "solid_volume_cm3": 6.44,
+    "solid_mass_g_PLA_1.24": 8.0
+  },
+  "v2": {
+    "L": 88.0,
+    "W": 32.0,
+    "r_out": 8.0,
+    "T": 5.0,
+    "hole_x0": 4.0,
+    "hole_x1": 30.0,
+    "hole_w": 22.0,
+    "r_in": 3.0,
+    "lip": 1.2,
+    "ring_x": 81.5,
+    "ring_d": 6.4,
+    "text": "ABUELA",
+    "text_h": 6.0,
+    "text_z": 1.0,
+    "text_cx": 51.0,
+    "fulcrum_x": 3.0,
+    "effort_x": 74.0,
+    "text_length_mm": 33.1,
+    "text_span_x": [
+      34.5,
+      67.5
+    ],
+    "load_arm_mm": 25.8,
+    "effort_arm_mm": 71.0,
+    "IMA": 2.75,
+    "ring_wall_mm": 3.3,
+    "solid_volume_cm3": 10.98,
+    "solid_mass_g_PLA_1.24": 13.6
+  }
+}
