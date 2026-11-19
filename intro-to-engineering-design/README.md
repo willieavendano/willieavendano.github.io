@@ -60,6 +60,17 @@ The midterm is PLTW Project 1.3.7, adapted as a **solo project**: each student d
 
 [**Project packet**](assignments/midterm-protective-case.html) &nbsp;·&nbsp; [**Download PDF**](assignments/midterm-protective-case.pdf). The packet holds the design brief, the checklist with milestone dates, a tolerance worksheet, the presentation outline and the 4-level rubric.
 
+**Separate handouts** (the same pages as the packet, one document each, with larger writing space on the worksheets):
+
+| Handout | When students need it | Links |
+|---|---|---|
+| Project overview & calendar | Read first | [Page](assignments/midterm-case-overview.html) · [PDF](assignments/midterm-case-overview.pdf) |
+| Design brief (2 pp, front and back) | Due Mon Nov 30 | [Page](assignments/midterm-case-design-brief.html) · [PDF](assignments/midterm-case-design-brief.pdf) |
+| Project checklist & required evidence | Sign-offs Nov 30 – Dec 14 | [Page](assignments/midterm-case-checklist.html) · [PDF](assignments/midterm-case-checklist.pdf) |
+| Tolerance worksheet | Col. A Nov 30 · B–C Dec 4 · D Dec 9 | [Page](assignments/midterm-case-tolerance-worksheet.html) · [PDF](assignments/midterm-case-tolerance-worksheet.pdf) |
+| The presentation (with the iPhone Duo bonus) | Wed Dec 16 | [Page](assignments/midterm-case-presentation.html) · [PDF](assignments/midterm-case-presentation.pdf) |
+| Midterm rubric | Wed Dec 16 | [Page](assignments/midterm-case-rubric.html) · [PDF](assignments/midterm-case-rubric.pdf) |
+
 **Exemplar:** [**the exemplar presentation**](slides/u1-midterm-exemplar-protective-case.html) shows what a Level-4 midterm presentation looks like, slide by slide, with coach notes tied to the rubric (press **C** to hide them). It opens with the student's [**completed Design Brief**](assignments/midterm-exemplar-design-brief.html) ([PDF](assignments/midterm-exemplar-design-brief.pdf)): the packet's brief, with the blanks filled and the student's own criteria added. Its model was built natively in Fusion and is printable: [Fusion archive (.f3d)](resources/protective-case-exemplar/protective_case_exemplar.f3d) · [STEP](resources/protective-case-exemplar/protective_case_exemplar.step) · [shell STL](resources/protective-case-exemplar/case_shell.stl) · [cap STL](resources/protective-case-exemplar/case_cap.stl) · [Demo Phone dummy STL](resources/protective-case-exemplar/demo_phone_dummy.stl) · [sliced 3MF (Bambu A1)](resources/protective-case-exemplar/protective_case_exemplar_A1.3mf).
 
 ## Assignments

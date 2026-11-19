@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>IED Midterm — Midterm Rubric</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>
+  /* One-off components for this project packet */
+  .grid { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 14px; }
+  .grid th, .grid td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .grid th {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft); background: var(--paper);
+  }
+  .grid td.lbl { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.45in; background: var(--paper); }
+  .grid td.fill { height: 34px; }
+  .grid td.fill.tall { height: 64px; }
+  .grid td.box { width: .55in; text-align: center; }
+  .grid tr { break-inside: avoid; page-break-inside: avoid; }
+  .grid .num { font-family: var(--mono); font-size: 8.5pt; }
+  .grid td.blank { min-width: .6in; }
+  .grid .tag {
+    font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--white); background: var(--bright); padding: 1px 5px; border-radius: 2px; white-space: nowrap;
+  }
+  .rubric td { font-size: 8.6pt; line-height: 1.35; }
+  .rubric td.crit { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.25in; font-size: 9.5pt; }
+  .rubric td.crit .src { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .06em; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; }
+  .rubric td.score { width: .45in; }
+  .big-callout {
+    background: var(--blue); color: var(--white); padding: 14px 17px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .big-callout strong { color: var(--white); }
+  .big-callout .kicker {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--pale-blue); display: block; margin-bottom: 4px;
+  }
+  .big-callout p { margin: 0 0 6px; }
+  .big-callout p:last-child { margin: 0; }
+  .fit-gate {
+    border: 2px solid var(--ink); padding: 12px 15px; margin: 14px 0; background: var(--white);
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .fit-gate .kicker { font-family: var(--display); font-weight: 700; font-size: 12pt; color: var(--ink); display: block; margin-bottom: 4px; }
+  .bonus {
+    border: 1px dashed var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .bonus .kicker { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); display: block; margin-bottom: 4px; }
+  .slides { counter-reset: s; list-style: none; padding-left: 0; }
+  .slides > li {
+    counter-increment: s; position: relative; padding: 8px 12px 8px 46px; margin: 0 0 7px;
+    background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--bright);
+    break-inside: avoid; page-break-inside: avoid; font-size: 9.75pt;
+  }
+  .slides > li::before {
+    content: counter(s); position: absolute; left: 11px; top: 8px;
+    font-family: var(--mono); font-size: 8pt; color: var(--white); background: var(--bright);
+    padding: 2px 7px; border-radius: 2px;
+  }
+  .slides .phase { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
+  .slides .shot { color: var(--navy); font-weight: 600; }
+  .slides ul { margin: 4px 0 0; padding-left: 1.1em; }
+  .slides ul li { margin-bottom: 2px; font-size: 9.25pt; }
+  .cam { font-family: var(--mono); font-size: 8pt; color: var(--bright); white-space: nowrap; }
+  @media (max-width: 640px) {
+    .grid, .rubric { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body.syllabus { font-size: 9.5pt; }
+    .sheet p, .sheet li { font-size: 9.5pt; }
+    .sheet li { margin-bottom: 3px; }
+    .grid td, .grid th { padding: 4px 7px; }
+    .grid td.fill { height: 26px; }
+    .slides > li { padding: 6px 10px 6px 44px; margin-bottom: 5px; }
+    .slides > li::before { top: 6px; }
+    .rubric td { font-size: 8.2pt; line-height: 1.3; }
+    .bonus, .callout, .fit-gate, .big-callout { padding: 10px 13px; margin: 10px 0; }
+    .sheet ol.evidence li { font-size: 9pt; line-height: 1.28; margin-bottom: 1px; }
+  }
+</style>
+<style>
+  /* standalone handout: one worksheet per sheet, with room to write */
+  @page { margin: 0.5in 0.7in 0.55in; }
+  @media print {
+    .syl-head { margin-bottom: 10px; padding-bottom: 8px; }
+    .ps-name-row { margin-bottom: 12px; }
+    .doclist { display: none; }
+    
+  }
+</style>
+</head>
+<body class="syllabus">
+<div class="syl-actions">
+<a class="primary" href="midterm-case-rubric.pdf" download>Download PDF</a>
+<a href="midterm-protective-case.html">Full midterm packet</a>
+<a href="../">← Intro to Engineering Design</a>
+</div>
+<main class="sheet">
+<header class="syl-head">
+<p class="syl-eyebrow">IED Midterm &middot; Project 1.3.7 Design a Protective Case: Phone Edition</p>
+<h1>Midterm Rubric</h1>
+<p class="syl-year">Scored on <strong>Wednesday, December 16</strong>. Read it before you build your slides.</p>
+</header>
+
+<div class="ps-name-row">
+<div class="field"><span class="lab">Designer</span><span class="rule"></span></div>
+<div class="field short"><span class="lab">Device</span><span class="rule"></span></div>
+</div>
+
+<p>Each criterion is scored on the house 4-level scale: <strong>4 Advanced &middot; 3 Proficient</strong> (the expected standard) <strong>&middot; 2 Developing &middot; 1 Beginning</strong>. Half levels are allowed. <strong>Your midterm score is the average of the seven criteria</strong>, to one decimal, plus any bonus. The criteria follow the checklist and are adapted from the PLTW 1.3.7 rubric (domains D2 Design Process, D9 Engineering Design, D13 Modeling, D8 Communication, D1 Engineering Mindset).</p>
+<table class="grid rubric">
+<tr><th>Criterion</th><th>4 &middot; Advanced</th><th>3 &middot; Proficient</th><th>2 &middot; Developing</th><th>1 &middot; Beginning</th><th>Score</th></tr>
+<tr><td class="crit">1. Define the Problem<span class="src">Design brief &middot; D2</span></td>
+<td>Every criterion is specific and measurable, including a size criterion. Criteria are ranked or weighted by importance. The design statement is precise. Phone dimensions are measured carefully.</td>
+<td>The brief is complete. The added criteria are mostly measurable and cover the important parts of the problem. The phone is measured.</td>
+<td>The brief is partly complete. Several criteria are vague (&ldquo;strong,&rdquo; &ldquo;looks good&rdquo;) or missing.</td>
+<td>The given brief is unchanged, or there are no added criteria.</td><td class="score"></td></tr>
+<tr><td class="crit">2. Generate Concepts<span class="src">Sketches &middot; decision matrix &middot; D2 &middot; D13</span></td>
+<td>Three or more clearly different, dimensioned sketches are shown as images. The decision matrix uses weighted criteria from the brief. The justification is supported by evidence and explains how Occam's Razor was applied.</td>
+<td>Three or more sketches are shown as images. A decision matrix uses criteria from the brief. The solution path is selected and justified.</td>
+<td>Fewer than three sketches, or the sketches are nearly identical. The matrix is superficial or used incorrectly.</td>
+<td>The sketches are missing or not shown. There is no justification.</td><td class="score"></td></tr>
+<tr><td class="crit">3. CAD Model &amp; Drawings<span class="src">Fusion &middot; multiview &middot; D13</span></td>
+<td>Both components are fully constrained, efficient models built to precise dimensions. They assemble correctly in Fusion. Each multiview drawing is accurate and fully dimensioned to drawing standards.</td>
+<td>Both components and the assembly are modeled with enough detail to show design intent. The multiview drawings have few inaccuracies.</td>
+<td>The models are incomplete or not constrained, or a drawing is missing or has many inaccuracies.</td>
+<td>One component or less is modeled. There are no drawings.</td><td class="score"></td></tr>
+<tr><td class="crit">4. Tolerances &amp; Manufacturability<span class="src">Worksheet &middot; slicer &middot; D9 &middot; D13</span></td>
+<td>The worksheet is complete (A&ndash;D plus error), clearance choices are justified, and the error is explained by printing behavior. The design is within the 50 g / 5 h limits. A fit ring or other test was used to reduce risk.</td>
+<td>Measured &rarr; clearance &rarr; CAD &rarr; printed values are recorded for the key features. The slicer data is shown and within the limits.</td>
+<td>Some tolerances are recorded, but clearance was guessed or the printed part wasn't measured. The slicer data is missing.</td>
+<td>No tolerance evidence.</td><td class="score"></td></tr>
+<tr><td class="crit">5. Does It ACTUALLY Fit?<span class="src">Prototype &amp; test &middot; D2</span></td>
+<td>The real phone goes in live in 7 seconds or less. It is snug with no rattle, and all openings line up. Photos show every side, and the fit video is on the slides. If a reprint was needed, it is documented and the fix is shown to have worked.</td>
+<td>The phone fits and is usable, with only a minor misalignment or a slightly slow insertion. Photos of the print and the fit, and a fit video, are shown.</td>
+<td>The phone doesn't fit, but the student measured exactly why and shows a corrected model. Or the phone wasn't present and there is no fit video, only photos.</td>
+<td>No print, or no fit test. Or a claimed fit is not supported by evidence.</td><td class="score"></td></tr>
+<tr><td class="crit">6. Evaluate &amp; Reflect<span class="src">Proof of concept &middot; D2 &middot; D1</span></td>
+<td>The proof of concept statement checks every criterion with evidence. Specific improvements are planned for each criterion not met. The student reflects on their decisions and their use of feedback.</td>
+<td>The statement addresses most criteria with evidence, and improvements are recommended for the important ones.</td>
+<td>The statement is general (&ldquo;it worked&rdquo;) with little evidence. Improvements are vague.</td>
+<td>No proof of concept statement or reflection.</td><td class="score"></td></tr>
+<tr><td class="crit">7. Presentation<span class="src">D8 Communication</span></td>
+<td>Clear and concise. Every claim is backed by an image, a table, the video or the live demo. The student explains the technical work in their own words and handles questions confidently. The presentation finishes on time.</td>
+<td>Organized in checklist order, all required images and the fit video are present, and it is close to 6 minutes.</td>
+<td>Some required images or the video are missing, or the slides are read aloud, or it runs well over or under time.</td>
+<td>Disorganized, or most of the required evidence is missing.</td><td class="score"></td></tr>
+</table>
+<table class="grid" style="width:auto">
+<tr><td class="lbl">Average (1&ndash;7)</td><td class="blank" style="width:1in"></td><td class="lbl">iPhone Duo bonus</td><td class="blank" style="width:.8in">+ ____</td><td class="lbl">Midterm score</td><td class="blank" style="width:1in"></td></tr>
+</table>
+<p style="font-size:9pt;color:var(--ink-soft)">Adapted from PLTW Introduction to Engineering Design, Project 1.3.7 Design a Protective Case (design brief, checklist and rubric). The full PLTW rubric and resources are in myPLTW.</p>
+</main>
+<p class="syl-foot">IED &middot; Midterm Project &middot; Midterm Rubric &middot; class.avendano.xyz</p>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>IED Midterm — Project Overview & Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>
+  /* One-off components for this project packet */
+  .grid { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 14px; }
+  .grid th, .grid td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .grid th {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft); background: var(--paper);
+  }
+  .grid td.lbl { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.45in; background: var(--paper); }
+  .grid td.fill { height: 34px; }
+  .grid td.fill.tall { height: 64px; }
+  .grid td.box { width: .55in; text-align: center; }
+  .grid tr { break-inside: avoid; page-break-inside: avoid; }
+  .grid .num { font-family: var(--mono); font-size: 8.5pt; }
+  .grid td.blank { min-width: .6in; }
+  .grid .tag {
+    font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--white); background: var(--bright); padding: 1px 5px; border-radius: 2px; white-space: nowrap;
+  }
+  .rubric td { font-size: 8.6pt; line-height: 1.35; }
+  .rubric td.crit { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.25in; font-size: 9.5pt; }
+  .rubric td.crit .src { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .06em; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; }
+  .rubric td.score { width: .45in; }
+  .big-callout {
+    background: var(--blue); color: var(--white); padding: 14px 17px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .big-callout strong { color: var(--white); }
+  .big-callout .kicker {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--pale-blue); display: block; margin-bottom: 4px;
+  }
+  .big-callout p { margin: 0 0 6px; }
+  .big-callout p:last-child { margin: 0; }
+  .fit-gate {
+    border: 2px solid var(--ink); padding: 12px 15px; margin: 14px 0; background: var(--white);
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .fit-gate .kicker { font-family: var(--display); font-weight: 700; font-size: 12pt; color: var(--ink); display: block; margin-bottom: 4px; }
+  .bonus {
+    border: 1px dashed var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .bonus .kicker { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); display: block; margin-bottom: 4px; }
+  .slides { counter-reset: s; list-style: none; padding-left: 0; }
+  .slides > li {
+    counter-increment: s; position: relative; padding: 8px 12px 8px 46px; margin: 0 0 7px;
+    background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--bright);
+    break-inside: avoid; page-break-inside: avoid; font-size: 9.75pt;
+  }
+  .slides > li::before {
+    content: counter(s); position: absolute; left: 11px; top: 8px;
+    font-family: var(--mono); font-size: 8pt; color: var(--white); background: var(--bright);
+    padding: 2px 7px; border-radius: 2px;
+  }
+  .slides .phase { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
+  .slides .shot { color: var(--navy); font-weight: 600; }
+  .slides ul { margin: 4px 0 0; padding-left: 1.1em; }
+  .slides ul li { margin-bottom: 2px; font-size: 9.25pt; }
+  .cam { font-family: var(--mono); font-size: 8pt; color: var(--bright); white-space: nowrap; }
+  @media (max-width: 640px) {
+    .grid, .rubric { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body.syllabus { font-size: 9.5pt; }
+    .sheet p, .sheet li { font-size: 9.5pt; }
+    .sheet li { margin-bottom: 3px; }
+    .grid td, .grid th { padding: 4px 7px; }
+    .grid td.fill { height: 26px; }
+    .slides > li { padding: 6px 10px 6px 44px; margin-bottom: 5px; }
+    .slides > li::before { top: 6px; }
+    .rubric td { font-size: 8.2pt; line-height: 1.3; }
+    .bonus, .callout, .fit-gate, .big-callout { padding: 10px 13px; margin: 10px 0; }
+    .sheet ol.evidence li { font-size: 9pt; line-height: 1.28; margin-bottom: 1px; }
+  }
+</style>
+<style>
+  /* standalone handout: one worksheet per sheet, with room to write */
+  @page { margin: 0.5in 0.7in 0.55in; }
+  @media print {
+    .syl-head { margin-bottom: 10px; padding-bottom: 8px; }
+    .ps-name-row { margin-bottom: 12px; }
+    .doclist { display: none; }
+    
+  }
+</style>
+</head>
+<body class="syllabus">
+<div class="syl-actions">
+<a class="primary" href="midterm-case-overview.pdf" download>Download PDF</a>
+<a href="midterm-protective-case.html">Full midterm packet</a>
+<a href="../">← Intro to Engineering Design</a>
+</div>
+<main class="sheet">
+<header class="syl-head">
+<p class="syl-eyebrow">IED Midterm &middot; Project 1.3.7 Design a Protective Case: Phone Edition</p>
+<h1>Project Overview & Calendar</h1>
+<p class="syl-year">Read it first. Keep it in the front of your engineering notebook.</p>
+</header>
+
+<div class="ps-name-row">
+<div class="field"><span class="lab">Designer</span><span class="rule"></span></div>
+<div class="field short"><span class="lab">Device</span><span class="rule"></span></div>
+</div>
+
+<p>PLTW Project 1.3.7 asks you to design a 3D-printed protective case for a pair of earbuds. For your midterm, the device is <strong>your phone</strong>. Your midterm is a final presentation on <strong>Wednesday, December 16</strong>. Bring the printed case and the phone it was designed for, and show that one fits the other.</p>
+
+<div class="big-callout">
+<span class="kicker">Read this first</span>
+<p><strong>The Design Brief and the Project Checklist are the framework for this midterm.</strong> They determine what goes in your presentation and what the rubric scores.</p>
+<p>Each section of the checklist (Define &rarr; Generate &rarr; Develop &rarr; Construct &amp; Test &rarr; Evaluate) becomes a section of your slides, and each rubric criterion matches one of those sections. If your design brief and checklist are complete and signed off, your presentation already has an outline.</p>
+</div>
+
+<h2>The Challenge</h2>
+<p>Phones cost hundreds of dollars and live in pockets, backpacks and the bottom of bags. A cracked screen, scratched camera lens or bent charging port is the most common way a phone gets damaged. Use the design process to design a protective case for one real phone. Model it in Fusion and 3D-print it. Then show <em>proof of concept</em>: evidence that your design works and meets the criteria in your design brief.</p>
+<ul>
+<li><strong>Solo project:</strong> you design, model, print and present your own case. The target phone is usually your own, and it must be in class on presentation day. If a classmate has the same phone, your sketches, models and data must still be your own.</li>
+<li><strong>Two components:</strong> the case has two parts that join together (hinge, snap or slide). <strong>You model both components</strong> in Fusion, and the two parts must fit together.</li>
+<li><strong>Official resources:</strong> use the PLTW 1.3.7 activity in myPLTW for the competitor multiview drawings, Decision Matrix, Decision Matrix Rubric and 3D Printing Process resources. This packet adapts that project to a phone and to our calendar.</li>
+</ul>
+
+<div class="fit-gate">
+<span class="kicker">The real test: does it ACTUALLY fit the device?</span>
+On December 16 you will put the phone into your case <strong>live, in front of the class, against a 7-second timer</strong>. A good-looking case that the phone can't go into does not count as a working solution. If your first print doesn't fit, that's engineering. Measure exactly why, fix the model, and reprint before the deadline. Before Dec 16, also record a short <strong>fit video</strong> of the phone going in: it goes on your slides, and it's your backup if the live demo goes wrong. If you still can't get a fit, present the evidence: what you measured, what you changed and what you would change next. That earns real credit. Pretending it fits earns none.
+</div>
+
+<h2 class="page-break">Calendar &amp; Milestones</h2>
+<p>A teacher signs each checklist row once it's done. No signature means that work isn't finished yet.</p>
+<table class="grid">
+<tr><th>Due</th><th>Checklist milestone</th><th>Bring for sign-off</th></tr>
+<tr><td class="num">Mon Nov 30</td><td>1 &middot; Define the Problem</td><td>Design brief completed with your own measurable criteria. Phone measured with calipers (tolerance worksheet, column A).</td></tr>
+<tr><td class="num">Wed Dec 2</td><td>2 &middot; Generate Concepts</td><td>Three or more concept sketches with different overall dimensions or features. Decision matrix and a written justification for your solution path.</td></tr>
+<tr><td class="num">Fri Dec 4</td><td>3 &middot; Develop Solution (critical design review)</td><td>Fusion models of both components plus the assembly. Multiview drawing of each component. Tolerance worksheet columns A&ndash;C.</td></tr>
+<tr><td class="num">Mon Dec 7</td><td>4 &middot; Construct</td><td>STL files sent to the print queue, with the slicer's material volume and print time recorded.</td></tr>
+<tr><td class="num">Wed Dec 9</td><td>4 &middot; Test</td><td>First fit test with the real phone: photos of every side and a fit video. Worksheet column D completed. Decide whether you need to reprint.</td></tr>
+<tr><td class="num">Fri Dec 11</td><td>Reprint deadline</td><td>A corrected STL in the queue, if you need one. This is the last print slot before midterms.</td></tr>
+<tr><td class="num">Mon Dec 14</td><td>5 &middot; Evaluate</td><td>Proof of concept statement, finished slides (with the fit video) and a timed dry run.</td></tr>
+<tr><td class="num"><strong>Wed Dec 16</strong></td><td><strong>MIDTERM: final presentation</strong></td><td>Slides, printed case, the phone, and your engineering notebook.</td></tr>
+</table>
+
+<div class="doclist">
+<h2 id="documents">Your Documents</h2>
+<p>Every part of this project is also a separate handout. The <a href="midterm-protective-case.html">full packet</a> has all of them in one file.</p>
+<table class="grid">
+<tr><th style="width:2.3in">Document</th><th>When you need it</th></tr>
+<tr><td><a href="midterm-case-design-brief.html">Design Brief</a></td><td><strong>Due Monday, November 30</strong> (Define the Problem).</td></tr>
+<tr><td><a href="midterm-case-checklist.html">Project Checklist & Required Evidence</a></td><td>One row signed off per milestone, <strong>Monday, November 30 through Monday, December 14</strong>.</td></tr>
+<tr><td><a href="midterm-case-tolerance-worksheet.html">Tolerance Worksheet</a></td><td>Column A by <strong>Mon Nov 30</strong> &middot; B&ndash;C by <strong>Fri Dec 4</strong> &middot; D by <strong>Wed Dec 9</strong></td></tr>
+<tr><td><a href="midterm-case-presentation.html">The Presentation: Wednesday, December 16</a></td><td><strong>Wednesday, December 16</strong>, Block 6. Slides shared with Mr. Avendano by 8:00 a.m.</td></tr>
+<tr><td><a href="midterm-case-rubric.html">Midterm Rubric</a></td><td>Scored on <strong>Wednesday, December 16</strong>. Read it before you build your slides.</td></tr>
+<tr><td><a href="midterm-exemplar-design-brief.html">Exemplar: completed Design Brief</a></td><td>A filled-in brief for a made-up &ldquo;Demo Phone.&rdquo; Use it for structure, not content.</td></tr>
+<tr><td><a href="../slides/u1-midterm-exemplar-protective-case.html">Exemplar: Level-4 presentation</a></td><td>A complete presentation with coach notes tying each slide to the rubric.</td></tr>
+</table>
+</div>
+</main>
+<p class="syl-foot">IED &middot; Midterm Project &middot; Project Overview & Calendar &middot; class.avendano.xyz</p>
+</body>
+</html>

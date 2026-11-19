@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>IED Midterm — The Presentation: Wednesday, December 16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>
+  /* One-off components for this project packet */
+  .grid { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 14px; }
+  .grid th, .grid td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .grid th {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft); background: var(--paper);
+  }
+  .grid td.lbl { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.45in; background: var(--paper); }
+  .grid td.fill { height: 34px; }
+  .grid td.fill.tall { height: 64px; }
+  .grid td.box { width: .55in; text-align: center; }
+  .grid tr { break-inside: avoid; page-break-inside: avoid; }
+  .grid .num { font-family: var(--mono); font-size: 8.5pt; }
+  .grid td.blank { min-width: .6in; }
+  .grid .tag {
+    font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--white); background: var(--bright); padding: 1px 5px; border-radius: 2px; white-space: nowrap;
+  }
+  .rubric td { font-size: 8.6pt; line-height: 1.35; }
+  .rubric td.crit { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.25in; font-size: 9.5pt; }
+  .rubric td.crit .src { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .06em; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; }
+  .rubric td.score { width: .45in; }
+  .big-callout {
+    background: var(--blue); color: var(--white); padding: 14px 17px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .big-callout strong { color: var(--white); }
+  .big-callout .kicker {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--pale-blue); display: block; margin-bottom: 4px;
+  }
+  .big-callout p { margin: 0 0 6px; }
+  .big-callout p:last-child { margin: 0; }
+  .fit-gate {
+    border: 2px solid var(--ink); padding: 12px 15px; margin: 14px 0; background: var(--white);
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .fit-gate .kicker { font-family: var(--display); font-weight: 700; font-size: 12pt; color: var(--ink); display: block; margin-bottom: 4px; }
+  .bonus {
+    border: 1px dashed var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .bonus .kicker { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); display: block; margin-bottom: 4px; }
+  .slides { counter-reset: s; list-style: none; padding-left: 0; }
+  .slides > li {
+    counter-increment: s; position: relative; padding: 8px 12px 8px 46px; margin: 0 0 7px;
+    background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--bright);
+    break-inside: avoid; page-break-inside: avoid; font-size: 9.75pt;
+  }
+  .slides > li::before {
+    content: counter(s); position: absolute; left: 11px; top: 8px;
+    font-family: var(--mono); font-size: 8pt; color: var(--white); background: var(--bright);
+    padding: 2px 7px; border-radius: 2px;
+  }
+  .slides .phase { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
+  .slides .shot { color: var(--navy); font-weight: 600; }
+  .slides ul { margin: 4px 0 0; padding-left: 1.1em; }
+  .slides ul li { margin-bottom: 2px; font-size: 9.25pt; }
+  .cam { font-family: var(--mono); font-size: 8pt; color: var(--bright); white-space: nowrap; }
+  @media (max-width: 640px) {
+    .grid, .rubric { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body.syllabus { font-size: 9.5pt; }
+    .sheet p, .sheet li { font-size: 9.5pt; }
+    .sheet li { margin-bottom: 3px; }
+    .grid td, .grid th { padding: 4px 7px; }
+    .grid td.fill { height: 26px; }
+    .slides > li { padding: 6px 10px 6px 44px; margin-bottom: 5px; }
+    .slides > li::before { top: 6px; }
+    .rubric td { font-size: 8.2pt; line-height: 1.3; }
+    .bonus, .callout, .fit-gate, .big-callout { padding: 10px 13px; margin: 10px 0; }
+    .sheet ol.evidence li { font-size: 9pt; line-height: 1.28; margin-bottom: 1px; }
+  }
+</style>
+<style>
+  /* standalone handout: one worksheet per sheet, with room to write */
+  @page { margin: 0.5in 0.7in 0.55in; }
+  @media print {
+    .syl-head { margin-bottom: 10px; padding-bottom: 8px; }
+    .ps-name-row { margin-bottom: 12px; }
+    .doclist { display: none; }
+    
+  }
+</style>
+</head>
+<body class="syllabus">
+<div class="syl-actions">
+<a class="primary" href="midterm-case-presentation.pdf" download>Download PDF</a>
+<a href="midterm-protective-case.html">Full midterm packet</a>
+<a href="../">← Intro to Engineering Design</a>
+</div>
+<main class="sheet">
+<header class="syl-head">
+<p class="syl-eyebrow">IED Midterm &middot; Project 1.3.7 Design a Protective Case: Phone Edition</p>
+<h1>The Presentation: Wednesday, December 16</h1>
+<p class="syl-year"><strong>Wednesday, December 16</strong>, Block 6. Slides shared with Mr. Avendano by 8:00 a.m.</p>
+</header>
+
+<p><strong>6 minutes plus 2 minutes of questions</strong> per student. You present the whole thing yourself. Plan on 11&ndash;13 slides. The slides follow the design brief and checklist <strong>in order</strong>, because the rubric is scored in that order.</p>
+<ol class="slides">
+<li><strong>Title</strong><span class="phase">open</span> Your name, the device (make and model), and one photo of the finished case on the phone.</li>
+<li><strong>The Design Brief</strong><span class="phase">Define the Problem</span> Problem statement in your own words, your design statement, and your criteria and constraints, with <em>your added measurable criteria</em> highlighted.</li>
+<li><strong>Measuring the device</strong><span class="phase">Define the Problem</span> <span class="shot">Photo:</span> calipers on the phone. Key dimensions, with the three trials and their average.</li>
+<li><strong>Preliminary sketches</strong><span class="phase">Generate Concepts</span> <span class="shot">Photos</span> of all three or more concept sketches. Say what is different about each one and where you used Occam's Razor.</li>
+<li><strong>Decision matrix &amp; solution path</strong><span class="phase">Generate Concepts</span> Your weighted decision matrix and a one-sentence justification tied to your criteria.</li>
+<li><strong>The Fusion model</strong><span class="phase">Develop Solution</span> <span class="shot">Fusion screenshots:</span> each component, the assembly, the joint, and your parameters or timeline.</li>
+<li><strong>Technical drawings</strong><span class="phase">Develop Solution</span> One dimensioned multiview drawing per component.</li>
+<li><strong>Tolerances</strong><span class="phase">Develop Solution</span> The tolerance table: measured &rarr; clearance &rarr; CAD &rarr; printed &rarr; error. Explain where the error came from.</li>
+<li><strong>The print</strong><span class="phase">Construct &amp; Test</span> <span class="shot">Photo</span> of the resulting print, plus slicer material and time against the 50 g / 5 h limits. Show the fit ring, if you printed one.</li>
+<li><strong>Does it ACTUALLY fit?</strong><span class="phase">Test &amp; Evaluate</span> <span class="shot">Photos</span> of the phone in the case and your <span class="shot">fit video</span>, then a <strong>live 7-second insertion</strong> in front of the class. Show the buttons, port and camera.</li>
+<li><strong>Proof of concept &amp; next iteration</strong><span class="phase">Evaluate</span> Criteria met and not met (a table works well), your proof of concept statement, what you'd change in version 2, and one thing you learned.</li>
+</ol>
+<div class="callout"><strong>See an exemplar:</strong> <a href="../slides/u1-midterm-exemplar-protective-case.html">class.avendano.xyz/intro-to-engineering-design/slides/u1-midterm-exemplar-protective-case.html</a> is a complete Level-4 presentation of a case for a made-up &ldquo;Demo Phone,&rdquo; with coach notes that tie each slide to the rubric. Its <a href="midterm-exemplar-design-brief.html">completed Design Brief</a> shows this packet&rsquo;s brief filled in. Use both for structure, not content: your photos, measurements and data must be your own.</div>
+<div class="callout"><strong>Bring on Dec 16:</strong> the slides (shared with Mr. Avendano by 8:00 a.m.), the printed case, <strong>the phone it was designed for</strong>, and your engineering notebook. If you present without the phone, the fit can't be verified live: with your fit video, rubric criterion 5 is capped at 3; with photos alone, at 2.</div>
+
+<div class="bonus">
+<span class="kicker">Bonus &middot; the iPhone Duo challenge</span>
+<p style="margin:0 0 6px">Instead of your own phone, design the case for <strong>Mr. Avendano's future iPhone Duo</strong>, Apple's first foldable iPhone. If you choose this, your client is Mr. Avendano and the bonus is <strong>+0.5 on your midterm score</strong>.</p>
+<ul style="margin:0 0 6px">
+<li><strong>The hinge criterion becomes the whole problem.</strong> The Duo folds like a book, so your two components are the two halves of the case. They must hinge <em>with</em> the phone and allow it to open flat and close fully.</li>
+<li><strong>You can't put calipers on a phone you don't have.</strong> Work from Apple's published dimensions. Find them yourself on apple.com, cite the page, and check them against Apple's <em>Accessory Design Guidelines</em>. Reported figures are about 117.8 &times; 84.1 &times; 11.3 mm folded and 117.8 &times; 164.6 &times; 5.2 mm open. Sources disagree on the open length, so <strong>confirm every number</strong>.</li>
+<li><strong>Proof of fit:</strong> build or print a full-size dummy of the Duo from the published dimensions and fit-test your case on it, folded and open. Your tolerance worksheet column A becomes &ldquo;published dimension&rdquo; and needs a source.</li>
+<li>Talk to Mr. Avendano by <strong>Wed, Dec 2</strong> if you're taking this on. If his Duo has arrived by December 16, your case also gets a live fit test on the real device.</li>
+</ul>
+</div>
+</main>
+<p class="syl-foot">IED &middot; Midterm Project &middot; The Presentation: Wednesday, December 16 &middot; class.avendano.xyz</p>
+</body>
+</html>

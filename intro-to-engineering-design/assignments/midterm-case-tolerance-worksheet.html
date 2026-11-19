@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>IED Midterm — Tolerance Worksheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>
+  /* One-off components for this project packet */
+  .grid { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 14px; }
+  .grid th, .grid td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .grid th {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft); background: var(--paper);
+  }
+  .grid td.lbl { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.45in; background: var(--paper); }
+  .grid td.fill { height: 34px; }
+  .grid td.fill.tall { height: 64px; }
+  .grid td.box { width: .55in; text-align: center; }
+  .grid tr { break-inside: avoid; page-break-inside: avoid; }
+  .grid .num { font-family: var(--mono); font-size: 8.5pt; }
+  .grid td.blank { min-width: .6in; }
+  .grid .tag {
+    font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--white); background: var(--bright); padding: 1px 5px; border-radius: 2px; white-space: nowrap;
+  }
+  .rubric td { font-size: 8.6pt; line-height: 1.35; }
+  .rubric td.crit { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.25in; font-size: 9.5pt; }
+  .rubric td.crit .src { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .06em; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; }
+  .rubric td.score { width: .45in; }
+  .big-callout {
+    background: var(--blue); color: var(--white); padding: 14px 17px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .big-callout strong { color: var(--white); }
+  .big-callout .kicker {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--pale-blue); display: block; margin-bottom: 4px;
+  }
+  .big-callout p { margin: 0 0 6px; }
+  .big-callout p:last-child { margin: 0; }
+  .fit-gate {
+    border: 2px solid var(--ink); padding: 12px 15px; margin: 14px 0; background: var(--white);
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .fit-gate .kicker { font-family: var(--display); font-weight: 700; font-size: 12pt; color: var(--ink); display: block; margin-bottom: 4px; }
+  .bonus {
+    border: 1px dashed var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .bonus .kicker { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); display: block; margin-bottom: 4px; }
+  .slides { counter-reset: s; list-style: none; padding-left: 0; }
+  .slides > li {
+    counter-increment: s; position: relative; padding: 8px 12px 8px 46px; margin: 0 0 7px;
+    background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--bright);
+    break-inside: avoid; page-break-inside: avoid; font-size: 9.75pt;
+  }
+  .slides > li::before {
+    content: counter(s); position: absolute; left: 11px; top: 8px;
+    font-family: var(--mono); font-size: 8pt; color: var(--white); background: var(--bright);
+    padding: 2px 7px; border-radius: 2px;
+  }
+  .slides .phase { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
+  .slides .shot { color: var(--navy); font-weight: 600; }
+  .slides ul { margin: 4px 0 0; padding-left: 1.1em; }
+  .slides ul li { margin-bottom: 2px; font-size: 9.25pt; }
+  .cam { font-family: var(--mono); font-size: 8pt; color: var(--bright); white-space: nowrap; }
+  @media (max-width: 640px) {
+    .grid, .rubric { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body.syllabus { font-size: 9.5pt; }
+    .sheet p, .sheet li { font-size: 9.5pt; }
+    .sheet li { margin-bottom: 3px; }
+    .grid td, .grid th { padding: 4px 7px; }
+    .grid td.fill { height: 26px; }
+    .slides > li { padding: 6px 10px 6px 44px; margin-bottom: 5px; }
+    .slides > li::before { top: 6px; }
+    .rubric td { font-size: 8.2pt; line-height: 1.3; }
+    .bonus, .callout, .fit-gate, .big-callout { padding: 10px 13px; margin: 10px 0; }
+    .sheet ol.evidence li { font-size: 9pt; line-height: 1.28; margin-bottom: 1px; }
+  }
+</style>
+<style>
+  /* standalone handout: one worksheet per sheet, with room to write */
+  @page { margin: 0.5in 0.7in 0.55in; }
+  @media print {
+    .syl-head { margin-bottom: 10px; padding-bottom: 8px; }
+    .ps-name-row { margin-bottom: 12px; }
+    .doclist { display: none; }
+    .grid td.fill { height: 34px; } .grid td.blank { white-space: nowrap; } .callout { margin: 8px 0; }
+  }
+</style>
+</head>
+<body class="syllabus">
+<div class="syl-actions">
+<a class="primary" href="midterm-case-tolerance-worksheet.pdf" download>Download PDF</a>
+<a href="midterm-protective-case.html">Full midterm packet</a>
+<a href="../">← Intro to Engineering Design</a>
+</div>
+<main class="sheet">
+<header class="syl-head">
+<p class="syl-eyebrow">IED Midterm &middot; Project 1.3.7 Design a Protective Case: Phone Edition</p>
+<h1>Tolerance Worksheet</h1>
+<p class="syl-year">Column A by <strong>Mon Nov 30</strong> &middot; B&ndash;C by <strong>Fri Dec 4</strong> &middot; D by <strong>Wed Dec 9</strong></p>
+</header>
+
+<div class="ps-name-row">
+<div class="field"><span class="lab">Designer</span><span class="rule"></span></div>
+<div class="field short"><span class="lab">Device</span><span class="rule"></span></div>
+</div>
+
+<p>A 3D printer does not print exactly what you model. Plastic shrinks, the nozzle squishes the first layers, and holes come out small. Your case only fits if you <strong>measure the phone, design in clearance on purpose, and check the print against the model.</strong></p>
+<div class="callout">
+<strong>How to use it.</strong> <strong>A:</strong> measure each phone feature three times with calipers and record the average (mm). <strong>B:</strong> choose a clearance per side; 0.3&ndash;0.5 mm is a typical starting point for PLA. <strong>C:</strong> CAD interior = A + 2&times;B for widths and lengths (one clearance on each side). <strong>D:</strong> after printing, measure the same feature on the print. <strong>Error</strong> = D &minus; C. Explain on a slide why the print differs from the model.<br><br>
+<strong>Save plastic with a fit ring.</strong> Before printing the full case, print just a 4&ndash;5 mm tall slice of the case wall (about 20 minutes) and test it on the phone. If the ring fits, the case will fit. This is Occam's Razor applied to testing.
+</div>
+<table class="grid">
+<tr><th>Feature</th><th>A &middot; phone measured (avg, mm)</th><th>B &middot; clearance per side (mm)</th><th>C &middot; CAD interior (mm)</th><th>D &middot; print measured (mm)</th><th>Error D&minus;C (mm)</th></tr>
+<tr><td>Length</td><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Width</td><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Thickness</td><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Corner radius</td><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Camera bump: size &amp; position from edges</td><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Buttons: position &amp; length</td><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Charging port: position &amp; size</td><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Joint between components (hinge pin, snap, slide)</td><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<table class="grid">
+<tr><td class="lbl">Slicer: material</td><td class="blank">______ g &nbsp;/ ______ cm&sup3; &nbsp;(limit 50 g)</td><td class="lbl">Slicer: print time</td><td class="blank">______ h ______ min &nbsp;(limit 5 h)</td></tr>
+<tr><td class="lbl">Fit test, print 1</td><td class="blank">&#9744; fits &nbsp; &#9744; too tight &nbsp; &#9744; too loose</td><td class="lbl">Insertion time</td><td class="blank">______ s &nbsp;(goal &le; 7 s)</td></tr>
+<tr><td class="lbl">Fit test, print 2</td><td class="blank">&#9744; fits &nbsp; &#9744; too tight &nbsp; &#9744; too loose &nbsp; &#9744; n/a</td><td class="lbl">Insertion time</td><td class="blank">______ s</td></tr>
+</table>
+<p style="font-size:9.5pt"><strong>Why two components?</strong> PLA is stiff and doesn't stretch. A one-piece rigid shell that wraps over the screen edge usually can't get the phone in at all. A second component that hinges, snaps or slides on is how your design gets the phone in <em>and</em> keeps it in. Explain your joint in your presentation.</p>
+</main>
+<p class="syl-foot">IED &middot; Midterm Project &middot; Tolerance Worksheet &middot; class.avendano.xyz</p>
+</body>
+</html>
