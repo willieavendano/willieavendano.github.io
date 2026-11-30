@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>PoE Midterm Milestone 5 — Control, Code - Inference: How Will It Decide?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>
+  /* One-off components for this project packet */
+  .grid { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 14px; }
+  .grid th, .grid td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .grid th {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft); background: var(--paper);
+  }
+  .grid td.lbl { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.45in; background: var(--paper); }
+  .grid td.fill { height: 34px; }
+  .grid td.fill.tall { height: 64px; }
+  .grid td.box { width: .55in; text-align: center; }
+  .grid tr { break-inside: avoid; page-break-inside: avoid; }
+  .grid .num { font-family: var(--mono); font-size: 8.5pt; }
+  .grid td.blank { min-width: .6in; }
+  .grid .tag {
+    font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--white); background: var(--bright); padding: 1px 5px; border-radius: 2px; white-space: nowrap;
+  }
+  .rubric td { font-size: 8.6pt; line-height: 1.35; }
+  .rubric td.crit { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.25in; font-size: 9.5pt; }
+  .rubric td.crit .src { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .06em; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; }
+  .rubric td.score { width: .45in; }
+  .big-callout {
+    background: var(--blue); color: var(--white); padding: 14px 17px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .big-callout strong { color: var(--white); }
+  .big-callout .kicker {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--pale-blue); display: block; margin-bottom: 4px;
+  }
+  .big-callout p { margin: 0 0 6px; }
+  .big-callout p:last-child { margin: 0; }
+  .fit-gate {
+    border: 2px solid var(--ink); padding: 12px 15px; margin: 14px 0; background: var(--white);
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .fit-gate .kicker { font-family: var(--display); font-weight: 700; font-size: 12pt; color: var(--ink); display: block; margin-bottom: 4px; }
+  .bonus {
+    border: 1px dashed var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .bonus .kicker { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); display: block; margin-bottom: 4px; }
+  .slides { counter-reset: s; list-style: none; padding-left: 0; }
+  .slides > li {
+    counter-increment: s; position: relative; padding: 8px 12px 8px 46px; margin: 0 0 7px;
+    background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--bright);
+    break-inside: avoid; page-break-inside: avoid; font-size: 9.75pt;
+  }
+  .slides > li::before {
+    content: counter(s); position: absolute; left: 11px; top: 8px;
+    font-family: var(--mono); font-size: 8pt; color: var(--white); background: var(--bright);
+    padding: 2px 7px; border-radius: 2px;
+  }
+  .slides .phase { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
+  .slides .shot { color: var(--navy); font-weight: 600; }
+  .slides ul { margin: 4px 0 0; padding-left: 1.1em; }
+  .slides ul li { margin-bottom: 2px; font-size: 9.25pt; }
+  .cam { font-family: var(--mono); font-size: 8pt; color: var(--bright); white-space: nowrap; }
+  .grid.compact td, .grid.compact th { padding: 3px 7px; font-size: 8.8pt; line-height: 1.3; }
+  @media (max-width: 640px) {
+    .grid, .rubric { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body.syllabus { font-size: 9.5pt; }
+    .sheet p, .sheet li { font-size: 9.5pt; }
+    .sheet li { margin-bottom: 3px; }
+    .grid td, .grid th { padding: 4px 7px; }
+    .grid td.fill { height: 26px; }
+    .slides > li { padding: 6px 10px 6px 44px; margin-bottom: 5px; }
+    .slides > li::before { top: 6px; }
+    .rubric td { font-size: 8.2pt; line-height: 1.3; }
+    .bonus, .callout, .fit-gate, .big-callout { padding: 10px 13px; margin: 10px 0; }
+    .sheet ol.evidence li { font-size: 9pt; line-height: 1.28; margin-bottom: 1px; }
+    .slides > li { padding: 3px 10px 3px 44px; margin-bottom: 3px; font-size: 9pt; }
+    .slides > li::before { top: 3px; }
+    .sheet ol.qs li { font-size: 9pt; margin-bottom: 1px; }
+    .grid td.fill.sw { height: 22px; }
+  }
+  .oss {
+    border: 3px solid var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .oss .kicker { font-family: var(--display); font-weight: 700; font-size: 13pt; color: var(--bright); display: block; margin-bottom: 4px; }
+  .oss p { margin: 0 0 6px; }
+  .oss ul { margin: 4px 0 6px; }
+  .oss p:last-child { margin: 0; }
+  .levels td:first-child { font-family: var(--mono); font-size: 8.5pt; white-space: nowrap; }
+  .draw { border: 1.5px solid var(--line); background: var(--white); margin: 6px 0 12px; position: relative; break-inside: avoid; page-break-inside: avoid; }
+  .draw .lab { position: absolute; top: 5px; left: 8px; font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  .sketches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .checks { list-style: none; padding-left: 0; }
+  .checks li::before { content: "\2610"; margin-right: 7px; color: var(--bright); }
+  .see { font-size: 9.5pt; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 14px; }
+</style>
+</head>
+<body class="syllabus">
+<div class="syl-actions">
+<a class="primary" href="midterm-m5-control-code-inference.pdf" download>Download PDF</a>
+<a href="midterm-robotic-arm-pitch.html">← Project packet</a>
+</div>
+<main class="sheet">
+<header class="syl-head">
+<p class="syl-eyebrow">Midterm Milestone 5 of 6 &middot; Control &middot; Rubric criterion 5</p>
+<h1>Control, Code &amp; Inference: How Will It Decide?</h1>
+<p class="syl-year">Principles of Engineering 2026&ndash;27 &middot; Pitch Your Robotic Arm &middot; due <strong>Tuesday, December 8</strong></p>
+</header>
+
+<div class="ps-name-row">
+<div class="field"><span class="lab">Designer</span><span class="rule"></span></div>
+<div class="field short"><span class="lab">Arm name</span><span class="rule"></span></div>
+</div>
+
+<p>This milestone designs the arm's nervous system: how power and signals reach every part, what the program does step by step, and whether the arm needs to run a trained model. You won't wire or code anything yet. You'll know exactly what you're going to wire and code, and why.</p>
+
+<div class="big-callout">
+<span class="kicker">Why this matters for your build</span>
+<p>Wiring mistakes are the fastest way to destroy a Pi or a servo. A correct block diagram and power budget, checked by a teacher before any power is connected, prevent that. The software plan and inference decision become the coding half of your spring roadmap.</p>
+</div>
+
+<h3>Know your controller: Raspberry Pi 3 rules</h3>
+<ul>
+<li><strong>What it is:</strong> a small Linux computer with a 4-core ARM Cortex-A53 processor, 1 GB of RAM, Wi-Fi, four USB ports, a camera (CSI) connector and 40 GPIO pins. It has no machine-learning accelerator.</li>
+<li><strong>3.3 V logic.</strong> The GPIO pins are 3.3 V and are <strong>not 5 V tolerant</strong>. Never connect a 5 V signal to a GPIO pin.</li>
+<li><strong>Never power servos from the Pi.</strong> Servos get their own 5&ndash;6 V supply, sized from your power budget. Connect that supply's ground to the Pi's ground (a common ground), or the control signals won't work. Some open-source arms skip this with tiny servos. Check whether yours can.</li>
+<li><strong>Use a servo driver.</strong> The Pi makes jittery software PWM, and it only has two hardware PWM channels. A PCA9685 16-channel driver board talks to the Pi over I<sup>2</sup>C (GPIO2 = SDA, GPIO3 = SCL) and gives every servo a steady signal.</li>
+<li><strong>Power budget:</strong> add up the stall current of every servo that can be loaded at once. Choose a supply rated at least 25% above that total. The Pi itself uses its own 5.1 V, 2.5 A supply.</li>
+<li><strong>Software:</strong> Python 3 with the <span class="cam">gpiozero</span> library for buttons and switches, and <span class="cam">adafruit-circuitpython-servokit</span> for a PCA9685.</li>
+</ul>
+
+<h2>Steps</h2>
+<ol>
+<li><strong>Draw the block diagram:</strong> inputs &rarr; Pi 3 &rarr; driver &rarr; actuators, with both power paths, the common ground and the E-stop.</li>
+<li><strong>Write the pin map</strong> and the <strong>power budget</strong>.</li>
+<li><strong>Draw the flowchart</strong> for one full task cycle, including what happens when the sensor reads something unexpected.</li>
+<li><strong>Write the software plan:</strong> the modules, one job each.</li>
+<li><strong>Make the inference decision</strong> and answer the five questions.</li>
+</ol>
+
+<h2 class="page-break">Block Diagram</h2>
+<div class="draw" style="height:2.9in"><span class="lab">Inputs &rarr; Pi 3 &rarr; driver &rarr; actuators &middot; both power paths &middot; common ground &middot; E-stop</span></div>
+<ul class="checks" style="font-size:9.5pt">
+<li>Actuators have their own supply, not the Pi's pins</li>
+<li>One common ground: actuator supply, driver and Pi</li>
+<li>E-stop on actuator power only; the Pi stays on</li>
+<li>Every sensor shows its pin or I&#178;C address</li>
+</ul>
+<div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div>
+<h3>Pin map</h3>
+<table class="grid">
+<tr><th style="width:.9in">Pi pin</th><th style="width:.8in">GPIO</th><th>Connects to</th></tr>
+<tr><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td></tr>
+</table>
+</div>
+<div>
+<h3>Power budget</h3>
+<table class="grid">
+<tr><th>Actuator</th><th>Stall current (A)</th><th>Source</th></tr>
+<tr><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl">Total, all stalled</td><td></td><td></td></tr>
+<tr><td class="lbl">+ 25% margin</td><td></td><td></td></tr>
+<tr><td class="lbl">Chosen supply</td><td colspan="2"></td></tr>
+</table>
+</div>
+</div>
+
+<h2 class="page-break">Flowchart</h2>
+<div class="draw" style="height:3.1in"><span class="lab">One full task cycle &middot; HOME &rarr; wait &rarr; sense &rarr; decide &rarr; act &rarr; HOME</span></div>
+<ul class="checks" style="font-size:9.5pt">
+<li>Starts and ends at HOME</li>
+<li>A decision diamond where the sensor changes what happens</li>
+<li>A branch for the unexpected reading (nothing there, wrong color, a hand)</li>
+<li>Every box matches a module in your software plan</li>
+</ul>
+
+<h2 class="page-break">Software Plan</h2>
+<p>You won't write the program until spring, but you need to know what it has to do. Break it into modules, one job each. For each module, name the library and the open-source code you'll learn from. A typical arm needs about five: <strong>setup and calibration</strong> (servo pulse limits, home pose), <strong>motion</strong> (move a joint at a capped speed), <strong>sensing</strong> (read and clean up the sensor), <strong>decision</strong> (turn a reading into an action), and the <strong>main loop</strong> (the flowchart, plus starting on power-up).</p>
+<table class="grid">
+<tr><th style="width:1.3in">Module</th><th>Its job</th><th style="width:1.4in">Library</th><th style="width:1.6in">Learned or borrowed from</th></tr>
+<tr><td class="fill sw"></td><td></td><td></td><td></td></tr>
+<tr><td class="fill sw"></td><td></td><td></td><td></td></tr>
+<tr><td class="fill sw"></td><td></td><td></td><td></td></tr>
+<tr><td class="fill sw"></td><td></td><td></td><td></td></tr>
+<tr><td class="fill sw"></td><td></td><td></td><td></td></tr>
+</table>
+
+<h3>Inference decision</h3>
+<p><strong>Inference</strong> means running a trained model on new data to make a decision, like a camera image going in and &ldquo;red brick, top left&rdquo; coming out. Many good arms don't need it. <strong>Climb only as high as your criteria require</strong>, and say why you stopped there.</p>
+<table class="grid compact levels">
+<tr><th>Level</th><th>What makes the decision</th><th>Examples</th><th>What it costs on a Pi 3</th></tr>
+<tr><td>0 &middot; None</td><td>A fixed sequence, or a person pressing buttons</td><td>Play back taught poses; joystick control</td><td>Nothing. But criterion 2 needs a sensor, so you can't stop here.</td></tr>
+<tr><td>1 &middot; Sensor rules</td><td>If/else on a sensor reading</td><td>Color sensor thresholds, limit switch, distance sensor</td><td>Almost no computing. You set the thresholds from your own samples.</td></tr>
+<tr><td>2 &middot; Classic vision</td><td>Hand-written rules on camera images</td><td>OpenCV color masks and contours; ArUco markers to find positions</td><td>A camera module. Runs live at low resolution. Sensitive to lighting. No training data.</td></tr>
+<tr><td>3 &middot; ML on the Pi</td><td>A trained model, running on the Pi</td><td>A TensorFlow Lite image classifier or object detector; hand tracking</td><td>Published benchmarks put small, quantized object detectors at about <strong>1&ndash;4 frames per second</strong> on a Pi 3. The arm has to stop, look, then move. You need a pretrained model or your own labeled images.</td></tr>
+<tr><td>4 &middot; Offload</td><td>A model running on a laptop or server</td><td>Pi streams the camera and a laptop sends back commands; learned policies like LeRobot's</td><td>Fast models, but the arm only works when the other computer and the network are there.</td></tr>
+</table>
+<p style="margin-bottom:4px"><strong>Answer on your inference slide:</strong></p>
+<ol class="qs" style="margin-top:0">
+<li>What decision does your arm make, and what input does it need to make it?</li>
+<li>What is the lowest level that meets your criteria? Why not one level lower?</li>
+<li>Level 2 or higher: what camera, what resolution, how many decisions per second you need, and how many the Pi 3 can deliver (cite a benchmark or measure it). How will you handle lighting?</li>
+<li>Level 3 or higher: which model, where it comes from, what images it needs, and how you'll test its accuracy.</li>
+<li>What is your stretch level for later in the year, and what would it add to the BOM?</li>
+</ol>
+
+<table class="grid">
+<tr><td class="lbl">Version 1 level</td><td class="fill">____ &middot; because</td></tr>
+<tr><td class="lbl">Why not one level lower?</td><td class="fill"></td></tr>
+<tr><td class="lbl">Stretch level</td><td class="fill">____ &middot; adds $______ and these parts to the BOM:</td></tr>
+</table>
+
+
+<h2 style="break-after:avoid;page-break-after:avoid">Sign-off: due Tuesday, December 8</h2>
+<p style="margin-bottom:4px">Bring this sheet and your notebook. A reviewer (a teacher or your classmate) checks each item, comments and signs. No signature means this milestone isn't finished yet.</p>
+<ul class="checks">
+<li>A block diagram that passes all four checks</li><li>A pin map using real Pi 3 pin and GPIO numbers</li><li>A power budget with a 25% margin and a chosen supply</li><li>A flowchart that passes all four checks</li><li>A software plan: every module with its job, library and source</li><li>An inference decision with the five questions answered</li>
+</ul>
+<table class="grid">
+<tr><td class="lbl">Reviewer comments</td><td class="fill tall"></td></tr>
+<tr><td class="lbl">Approved by &middot; date</td><td class="fill"></td></tr>
+</table>
+
+<div style="break-inside:avoid;page-break-inside:avoid">
+<h3>How it's scored: rubric criterion 5</h3>
+<table class="grid rubric">
+<tr><th>Criterion</th><th>4 &middot; Advanced</th><th>3 &middot; Proficient</th><th>2 &middot; Developing</th><th>1 &middot; Beginning</th><th>Score</th></tr>
+<tr><td class="crit">5. Control, Code &amp; Inference<span class="src">Wiring &middot; power &middot; software &middot; 2.1 &middot; 2.2</span></td>
+<td>The block diagram is correct: separate actuator power, common ground, driver, E-stop on actuator power, and a correct Pi 3 pin map. The power budget sizes the supply with margin. The flowchart covers a full cycle and the unexpected reading. The software plan names every module, library and source. The inference decision picks the lowest level that meets the criteria and backs it with numbers.</td>
+<td>The block diagram and power budget are mostly correct. The flowchart shows the sensor changing the arm's behavior. The software plan lists the main modules. An inference level is chosen with a reason.</td>
+<td>The diagram is missing power paths, or servos are powered from the Pi. The software plan is vague (&ldquo;code to move the arm&rdquo;), or the inference choice has no reasons.</td>
+<td>No control design, software plan or inference decision.</td><td class="score"></td></tr>
+</table>
+</div>
+<p class="see"><strong>Where it goes in your pitch:</strong> slides 12&ndash;15 of the pitch outline in the <a href="midterm-robotic-arm-pitch.html">project packet</a>. <strong>See it done:</strong> <a href="../slides/u2-midterm-exemplar-robotic-arm-pitch.html#/17">exemplar slides 18&ndash;22</a> (<a href="../slides/u2-midterm-exemplar-robotic-arm-pitch.pdf">PDF</a>). Use the exemplar for structure, not content.</p>
+</main>
+<p class="syl-foot">PoE &middot; Midterm Milestone 5 &middot; Control, Code &amp; Inference: How Will It Decide? &middot; class.avendano.xyz</p>
+</body>
+</html>

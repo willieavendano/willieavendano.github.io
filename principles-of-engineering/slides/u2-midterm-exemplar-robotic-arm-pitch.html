@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>PoE Midterm Exemplar — ChromaSort Robotic Arm Pitch</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/vendor/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="/assets/slides/deck.css">
+<style>
+  /* One-off components for this exemplar (deck.css stays frozen) */
+  .reveal .slides section { height: 100%; box-sizing: border-box; }
+  .coach {
+    position: absolute; left: 8px; bottom: 6px; width: 380px;
+    background: #FFF4E5; border: 1px solid #F2B266; border-left: 5px solid #E07B00;
+    border-radius: 6px; padding: 0.45em 0.7em; font-size: 0.42em; line-height: 1.4; color: var(--ink);
+  }
+  .coach b { font-family: var(--mono); font-weight: 400; font-size: 0.85em; letter-spacing: .08em;
+    text-transform: uppercase; color: #B35F00; display: block; margin-bottom: 0.15em; }
+  body.no-coach .coach { display: none; }
+  /* PDF export (?print-pdf): lift coach boxes clear of the page edge */
+  html.print-pdf .coach { bottom: 30px !important; }
+  .ex-badge {
+    display: inline-block; font-family: var(--mono); font-size: 0.36em; letter-spacing: .1em;
+    text-transform: uppercase; color: #fff; background: #B3261E; padding: 0.25em 0.6em; border-radius: 3px;
+    vertical-align: middle; margin-left: 0.5em;
+  }
+  .fig { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  .frame { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: 0.3em; }
+  .cap-line { font-family: var(--mono); font-size: 0.38em; letter-spacing: .05em; color: var(--ink-soft);
+    text-transform: uppercase; margin-top: 0.3em; text-align: center; }
+  .reveal table.tight { font-size: 0.5em; }
+  .reveal table.tight td, .reveal table.tight th { padding: 0.32em 0.55em; }
+  .reveal table.tighter { font-size: 0.44em; }
+  .reveal table.tighter td, .reveal table.tighter th { padding: 0.26em 0.5em; }
+  .reveal td.num, .reveal th.num { font-family: var(--mono); text-align: right; }
+  .reveal td.win { background: #E3F0FA !important; font-weight: 700; }
+  .reveal .hl { background: #FFF1B8; padding: 0 0.15em; }
+  .reveal .ok { color: #1B7F3B; font-weight: 700; }
+  .reveal .part { color: #B35F00; font-weight: 700; }
+  .reveal .no { color: #B3261E; font-weight: 700; }
+  .reveal .small { font-size: 0.62em; }
+  .reveal .smaller { font-size: 0.52em; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; align-items: start; }
+  .grid-6040 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0.8em; align-items: start; }
+  .grid-4060 { display: grid; grid-template-columns: 1fr 1.35fr; gap: 0.8em; align-items: start; }
+  .placeholder { border: 2px dashed var(--light-blue); border-radius: 6px; background: var(--white);
+    color: var(--ink-soft); font-size: 0.5em; padding: 0.8em; text-align: center; }
+  .placeholder b { font-family: var(--mono); font-weight: 400; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--bright); display: block; margin-bottom: 0.3em; font-size: 0.9em; }
+  .reveal .tile .use { font-size: 0.5em; }
+  .reveal table.brief td { vertical-align: top; }
+  .reveal td.hl-cell { background: #FFF8D6 !important; }
+  .reveal th .hl { color: var(--ink); }
+  .reveal td.bar { background: var(--bright) !important; }
+  .reveal td.bar.risk { background: #E07B00 !important; }
+  .reveal table.gantt td:not(:first-child), .reveal table.gantt th:not(:first-child) { width: 8%; text-align: center; }
+  .svgtxt { font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+  .svgmono { font-family: 'Fragment Mono', monospace; }
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1: Cover -->
+    <section class="cover">
+      <p class="eyebrow">PoE Midterm &middot; Robotic Arm Pitch &middot; Exemplar Presentation</p>
+      <h1>ChromaSort</h1>
+      <p class="kicker-line">A 4-axis desk arm that sorts my color cubes, run by my Raspberry Pi 3</p>
+      <div class="rule"></div>
+      <svg viewBox="0 0 420 210" style="max-height:220px;display:block;margin:0.2em auto 0" role="img" aria-label="Line drawing of the ChromaSort arm on its base, reaching toward a cube above three bins">
+        <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="20" y1="195" x2="400" y2="195"/>
+          <rect x="60" y="150" width="70" height="45" rx="4"/>
+          <rect x="55" y="140" width="80" height="10" rx="3"/>
+          <rect x="85" y="120" width="20" height="20"/>
+          <circle cx="95" cy="120" r="9"/>
+          <line x1="95" y1="120" x2="190" y2="50" stroke-width="12" stroke-opacity="0.35"/>
+          <line x1="95" y1="120" x2="190" y2="50"/>
+          <circle cx="190" cy="50" r="8"/>
+          <line x1="190" y1="50" x2="285" y2="95" stroke-width="10" stroke-opacity="0.35"/>
+          <line x1="190" y1="50" x2="285" y2="95"/>
+          <rect x="280" y="88" width="30" height="16" rx="3"/>
+          <path d="M310 90 L328 96 M310 102 L328 108"/>
+          <rect x="315" y="96" width="14" height="14" fill="#FFFFFF"/>
+          <rect x="250" y="165" width="34" height="30"/>
+          <rect x="300" y="165" width="34" height="30"/>
+          <rect x="350" y="165" width="34" height="30"/>
+        </g>
+      </svg>
+      <p class="meta-line">Exemplar Student &middot; Tue Dec 15, 2026</p>
+      <aside class="notes">
+        This is the exemplar for the Dec 15 midterm pitch. It follows the 19-slide outline in the project
+        packet, in checklist order, with dividers and a few extra slides where a strong presenter adds evidence.
+        Orange "coach" boxes name the rubric criterion each slide earns. Press C to hide them, which shows students
+        what a real pitch looks like. ChromaSort and its designer are made up so nobody can copy this task. The open-source projects on slides 7 and 8 are real and were checked in November 2026. The analysis is
+        real and checked: torque, gear ratio, PCA9685 resolution, power budget and stack-up all follow from the stated
+        inputs. Masses, prices and material data carry an "example" badge because nobody built this exact arm.
+      </aside>
+    </section>
+
+    <!-- 2: How to read this exemplar -->
+    <section>
+      <p class="eyebrow">Before you start &middot; How to use this exemplar</p>
+      <h2>What this is, and what yours needs that this doesn't</h2>
+      <div class="tile-grid" style="--cols:3">
+        <div class="tile"><div class="symbol">C</div><div class="name">Coach boxes</div><div class="use">The orange boxes name the rubric criterion each slide earns, and why it scores a 4. Press <b>C</b> to hide them.</div></div>
+        <div class="tile"><div class="symbol">&#9635;</div><div class="name">Diagrams vs. photos</div><div class="use">The diagrams here are drawn for the exemplar. <b>Yours need real images</b>: your notebook sketches, your interview notes, screenshots of the open-source projects you studied.</div></div>
+        <div class="tile"><div class="symbol">!</div><div class="name">Example data</div><div class="use">Slides with an <span class="ex-badge" style="font-size:0.9em;margin:0">example</span> badge use made-up masses, prices or measurements. <b>Yours must come from a scale, a datasheet, a store page or your calipers.</b></div></div>
+      </div>
+      <p class="small" style="margin-top:0.9em">Same order as your <strong>design brief + checklist</strong>: Define &rarr; Open-Source Research &rarr; Concept &amp; Subsystems &rarr; Mechanical Analysis &rarr; Control, Code &amp; Inference &rarr; Build Plan. Solo pitch: 10 minutes, then 5 minutes of questions.</p>
+      <aside class="notes">
+        The two most common misuses: (1) copying the ChromaSort task with a different color scheme. The interview
+        is what makes a task the student's own, so ask to see the notebook page. (2) Copying the servo choices
+        without redoing the torque worksheet. The Q&amp;A catches this: ask a "what if" and have the student work
+        it out loud from their own table.
+      </aside>
+    </section>
+
+    <!-- 3: Design brief 1 of 2 -->
+    <section>
+      <p class="eyebrow">1 &middot; Define: You as the Client &middot; Design Brief 1 of 2</p>
+      <h2>My design brief</h2>
+      <table class="tight brief">
+        <tr><th style="width:18%">Brief field</th><th>What I wrote</th></tr>
+        <tr><td><b>Client</b></td><td>Me. My classmate interviewed me (next slide). <i>The designer is made up for this exemplar.</i></td></tr>
+        <tr><td><b>The task</b></td><td>I drop a 25 mm color cube in a cradle. The arm reads its color, picks it up and places it in the red, yellow or blue bin.</td></tr>
+        <tr><td><b>Problem statement</b></td><td><b>What:</b> I want to learn how a robot senses, decides and acts, by building one I keep. <b>Where:</b> my desk at home, 60 cm deep, next to my monitor, with my little brother around. <b>Why it matters to me:</b> I want to study robotics, and a sorter is the first step toward computer vision. Desk arms that do this cost hundreds of dollars.</td></tr>
+        <tr><td><b>Design statement</b></td><td class="hl-cell">By Dec 15, deliver a proposal for ChromaSort, a 4-axis arm controlled by my Pi 3 that sorts cubes by color, with research and analysis showing it meets criteria 1&ndash;8. <b>Version 1</b> (by May) sorts cubes from the cradle using a color sensor. <b>Stretch:</b> a camera finds cubes anywhere on the mat (slide 22).</td></tr>
+      </table>
+      <div class="coach"><b>Rubric 1 &middot; Define</b>Every field from the packet, in order. The problem statement says what, where and why it matters to the designer. The design statement separates the proposal, version 1 and the stretch.</div>
+      <aside class="notes">
+        Students are their own client, so push for specifics: "my desk" needs a size, "learn robotics" needs a named
+        skill, and "people around it" sets the safety criterion. The interview by the classmate is what turns a wish
+        list into criteria.
+      </aside>
+    </section>
+
+    <!-- 4: Design brief 2 of 2 -->
+    <section>
+      <p class="eyebrow">1 &middot; Define: You as the Client &middot; Design Brief 2 of 2</p>
+      <h2>Criteria and constraints</h2>
+      <table class="tight">
+        <tr><th>#</th><th>Criterion &middot; <span style="font-weight:400">given 1&ndash;5 with my numbers <span class="hl">highlighted</span>; 6&ndash;8 are mine</span></th><th class="num">Wt</th></tr>
+        <tr><td>1</td><td>Pi 3 running my Python program; starts on power-up, no laptop</td><td class="num">2</td></tr>
+        <tr><td>2</td><td>3 DOF (base, shoulder, elbow) + gripper; <span class="hl">color sensor decides the bin</span></td><td class="num">3</td></tr>
+        <tr><td>3</td><td>Payload <span class="hl">20 g</span> at <span class="hl">260 mm</span> reach; safety factor &ge; 2 at every loaded joint</td><td class="num">3</td></tr>
+        <tr><td>4</td><td>Places the cube within <span class="hl">&plusmn;10 mm</span> of bin center in <span class="hl">9</span> of 10 trials</td><td class="num">2</td></tr>
+        <tr><td>5</td><td>E-stop cuts servo power in &lt; 1 s, Pi stays on; servo speed capped at <span class="hl">60&deg;/s</span></td><td class="num">3</td></tr>
+        <tr><td>6</td><td><span class="hl">Sorts 3 colors: at least 27 of 30 cubes in the right bin</span></td><td class="num">3</td></tr>
+        <tr><td>7</td><td><span class="hl">One cube cycle &le; 10 s</span> (from my interview: &ldquo;longer and I stop watching&rdquo;)</td><td class="num">2</td></tr>
+        <tr><td>8</td><td><span class="hl">&le; $90 parts beyond my Pi &middot; &le; 250 g PLA, &le; 14 h, no part &gt; 4 h</span></td><td class="num">2</td></tr>
+      </table>
+      <p class="smaller"><b>Constraints:</b> design review Tue Dec 8 &middot; slides due Mon Dec 14 &middot; &le; $100 parts beyond my Pi 3 &middot; &le; 300 g / 16 h print &middot; base &le; 250 &times; 250 mm &middot; payload &le; 100 g &middot; enclosed commercial power supplies only.</p>
+      <div class="coach"><b>Rubric 1 &middot; Measurable criteria</b>Every blank has a number, each added criterion is tied to my interview, and the weights here are the same weights used in the decision matrix.</div>
+    </section>
+
+    <!-- 5: Interview -->
+    <section>
+      <p class="eyebrow">1 &middot; Define: You as the Client &middot; Interview</p>
+      <h2>My classmate interviewed me. Here's what it changed.</h2>
+      <table class="tight">
+        <tr><th style="width:28%">They asked</th><th style="width:34%">I said</th><th>So I set</th></tr>
+        <tr><td>What should it do on day one?</td><td>&ldquo;Sort something, so I can watch it decide.&rdquo;</td><td>Criterion 2: a <b>sensor</b> picks the bin. Taught motions alone won't do.</td></tr>
+        <tr><td>How long will you watch one cycle?</td><td>&ldquo;Ten seconds, tops.&rdquo;</td><td>Criterion 7: cycle &le; 10 s, which sets the servo speed budget.</td></tr>
+        <tr><td>Where will it live? Who's around it?</td><td>&ldquo;My desk. My little brother pokes at everything.&rdquo;</td><td>Criterion 5: E-stop in reach, 60&deg;/s speed cap. Base &le; 250 mm.</td></tr>
+        <tr><td>What will it pick up?</td><td>&ldquo;Cubes I print: 25 mm, solid PLA, three colors.&rdquo;</td><td>Criterion 3: 15.6 cm&sup3; &times; 1.24 g/cm&sup3; &asymp; 19 g, so the design payload is <b>20 g</b>.</td></tr>
+        <tr><td>What do you want to learn?</td><td>&ldquo;Python on the Pi. Later, computer vision.&rdquo;</td><td>Software plan in Python (slide 21). Camera vision is my stretch level (slide 22).</td></tr>
+      </table>
+      <div class="placeholder" style="margin-top:0.5em"><b>Your slide: a photo of your interview notes</b>The notebook page, with your classmate's name and the date.</div>
+      <div class="coach"><b>Rubric 1 &middot; You as the client</b>Each answer changed a specific criterion. Being your own client still needs evidence, which is why someone else asks the questions.</div>
+      <aside class="notes">
+        This is the 0.4 "Designing a Shoe for You" lesson with the student as the user: user needs become criteria.
+        The "so I set" column is the evidence. A list of questions without that column reads as a 3 at best.
+      </aside>
+    </section>
+
+    <!-- 6: Divider -->
+    <section class="divider">
+      <p class="eyebrow">2 + 3 &middot; Open-Source Research &middot; Concept &amp; Subsystems</p>
+      <h2>Who has built this, three ideas, one decision</h2>
+      <p>Study what other people have published first. Then concepts that differ in how they move, not just how they look.</p>
+    </section>
+
+    <!-- 7: Open-source research -->
+    <section>
+      <p class="eyebrow">2 &middot; Open-Source Research &middot; Three published arms</p>
+      <h2>Three open-source arms, read with robot anatomy</h2>
+      <table class="tighter">
+        <tr><th style="width:15%">Anatomy</th><th>EEZYbotArm MK2</th><th>MeArm Pi</th><th>SO-ARM100 / SO-101</th></tr>
+        <tr><td><b>Where</b></td><td>Thingiverse, by daGHIZmo</td><td>MeArm Robotics: the Raspberry Pi edition of the MeArm</td><td>GitHub, TheRobotStudio; used with Hugging Face LeRobot</td></tr>
+        <tr><td><b>License</b></td><td>As listed on its Thingiverse page (copied into my notes, with the date)</td><td>CC BY-SA</td><td>Apache-2.0 (the repo's LICENSE file)</td></tr>
+        <tr><td><b>DOF</b></td><td>3 + gripper</td><td>3 + gripper</td><td>5 + gripper</td></tr>
+        <tr><td><b>Actuators</b></td><td>Hobby servos: three standard size, one micro</td><td>Four metal-gear micro servos</td><td>Feetech STS3215 serial bus servos, which report their own position</td></tr>
+        <tr><td><b>Controller</b></td><td>Builder's choice, often an Arduino</td><td><b>A Raspberry Pi</b> with a joystick board on top; servos driven straight from GPIO pins</td><td>A computer, over USB through a bus-servo adapter</td></tr>
+        <tr><td><b>Sensing and inference</b></td><td>None: it plays back moves</td><td>Joysticks: a person decides</td><td><b>Cameras and learned policies</b> that run on a computer, trained by moving a matching &ldquo;leader&rdquo; arm by hand</td></tr>
+        <tr><td><b>Structure</b></td><td>3D-printed, with linkages that keep the heavy servos at the base</td><td>Laser-cut acrylic</td><td>3D-printed</td></tr>
+      </table>
+      <div class="placeholder" style="margin-top:0.4em;padding:0.5em"><b>Your slide: an image of each arm, with its link and license</b></div>
+      <div class="coach"><b>Rubric 2 &middot; Research</b>Three real projects: one on a Pi, one with vision and ML. The 2.1 anatomy vocabulary is used correctly, and each license is recorded.</div>
+      <aside class="notes">
+        These facts were checked in November 2026: the MeArm Pi drives its servos from the Pi's GPIO and powers the arm
+        and the Pi from one supply; MeArm files are shared under CC BY-SA; the SO-ARM100 repository is Apache-2.0.
+        Students should do the same: copy each license exactly and date it, since pages change.
+      </aside>
+    </section>
+
+    <!-- 7b: Borrow and change -->
+    <section>
+      <p class="eyebrow">2 &middot; Open-Source Research &middot; What I borrow, what I change</p>
+      <h2>Borrow with credit, change with a reason</h2>
+      <table class="tight">
+        <tr><th style="width:17%">Project</th><th style="width:36%">I'll borrow</th><th>I'll change, and why</th></tr>
+        <tr><td><b>EEZYbotArm MK2</b></td><td>Its gripper idea: two meshed gears close both jaws together, so one micro servo is enough.</td><td>Its linkages move the shoulder load to the base. I chose direct drive (fewer parts, easier to explain) and checked my elbow torque instead (slide 15).</td></tr>
+        <tr><td><b>MeArm Pi</b></td><td>The whole approach: a Pi, Python, and a calibration step that finds each servo's real limits before anything else.</td><td>It powers its micro servos from the Pi's supply. My MG996Rs stall at 2.5 A each, so I need a separate 5 V 8 A supply and a PCA9685 driver (slide 18).</td></tr>
+        <tr><td><b>SO-ARM100</b></td><td>How it splits the job: a camera senses, a model decides, servos move. My stretch version uses the same split.</td><td>Six bus servos plus a computer to run the model don't fit my $90 or my Pi 3. My colors don't need a learned model (slide 22).</td></tr>
+      </table>
+      <p class="small" style="margin-top:0.6em"><b>Credit line</b> (on this slide and at the top of my code): <i>Gripper concept from EEZYbotArm MK2 by daGHIZmo. Calibration approach from MeArm Pi (MeArm Robotics, CC BY-SA).</i></p>
+      <div class="coach"><b>Rubric 2 &middot; Borrow and change</b>Specific things borrowed, each credited. Every change has a reason from this pitch's own criteria or numbers, with the slide where it's checked.</div>
+      <aside class="notes">
+        The MeArm Pi row is the best teaching moment in the deck: a published, working design does something that is
+        fine for its tiny servos and wrong for this arm. Open-source projects are starting points, not proof.
+        Remixed STLs must follow the original license; non-commercial terms matter if a student ever sells one.
+      </aside>
+    </section>
+
+    <!-- 8: Concepts -->
+    <section>
+      <p class="eyebrow">3 &middot; Concept &amp; Subsystems &middot; Preliminary sketches</p>
+      <h2>Three ways to move a cube</h2>
+      <div class="grid3">
+        <div>
+          <svg class="fig frame" viewBox="0 0 220 160" role="img" aria-label="Concept A sketch: articulated arm with base, shoulder, elbow and claw">
+            <g fill="none" stroke="#141412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="10" y1="145" x2="210" y2="145"/>
+              <rect x="25" y="115" width="50" height="30"/><circle cx="50" cy="105" r="7"/>
+              <line x1="50" y1="105" x2="110" y2="45"/><circle cx="110" cy="45" r="6"/>
+              <line x1="110" y1="45" x2="170" y2="80"/><path d="M170 80 l15 -6 M170 80 l15 6"/>
+            </g>
+            <g class="svgmono" font-size="9" fill="#0071CE"><text x="62" y="70">120</text><text x="140" y="56">140</text><text x="20" y="158">base 120 sq.</text></g>
+          </svg>
+          <p class="cap-line">A &middot; Articulated: 3 rotary joints + claw</p>
+        </div>
+        <div>
+          <svg class="fig frame" viewBox="0 0 220 160" role="img" aria-label="Concept B sketch: SCARA arm with a vertical column, two horizontal links and a vertical lift">
+            <g fill="none" stroke="#141412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="10" y1="145" x2="210" y2="145"/>
+              <rect x="30" y="40" width="20" height="105"/>
+              <line x1="40" y1="50" x2="115" y2="50"/><circle cx="115" cy="50" r="6"/>
+              <line x1="115" y1="50" x2="180" y2="50"/><line x1="180" y1="50" x2="180" y2="105"/>
+              <path d="M180 105 l-6 12 M180 105 l6 12"/>
+            </g>
+            <g class="svgmono" font-size="9" fill="#0071CE"><text x="65" y="44">130</text><text x="140" y="44">120</text><text x="173" y="100" text-anchor="end">lead screw</text></g>
+          </svg>
+          <p class="cap-line">B &middot; SCARA: 2 horizontal joints + lift</p>
+        </div>
+        <div>
+          <svg class="fig frame" viewBox="0 0 220 160" role="img" aria-label="Concept C sketch: Cartesian gantry with X and Y rails and a Z axis">
+            <g fill="none" stroke="#141412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="10" y1="145" x2="210" y2="145"/>
+              <line x1="25" y1="145" x2="25" y2="30"/><line x1="195" y1="145" x2="195" y2="30"/>
+              <line x1="25" y1="30" x2="195" y2="30"/><line x1="25" y1="40" x2="195" y2="40"/>
+              <rect x="100" y="26" width="24" height="18"/><line x1="112" y1="44" x2="112" y2="100"/>
+              <path d="M112 100 l-6 12 M112 100 l6 12"/>
+            </g>
+            <g class="svgmono" font-size="9" fill="#0071CE"><text x="70" y="22">X 300</text><text x="118" y="80">Z 120</text><text x="30" y="158">2 steppers + rails</text></g>
+          </svg>
+          <p class="cap-line">C &middot; Cartesian gantry: X, Y, Z slides</p>
+        </div>
+      </div>
+      <p class="smaller" style="margin-top:0.5em"><strong>Occam's Razor:</strong> B and C need lead screws, rails and stepper drivers just to move in straight lines. Sorting only needs four taught poses, so straight-line motion is a feature the task doesn't use.</p>
+      <div class="coach"><b>Rubric 3 &middot; Concepts</b>Three different configurations (rotary, mixed, linear), each with dimensions. <i>Yours: photos of your notebook pages.</i></div>
+      <aside class="notes">
+        "Really different" means different kinematics or end effectors. Three articulated arms with different
+        link lengths are one concept. These three are the standard industrial families students meet in 2.1,
+        so this slide also checks robot anatomy vocabulary.
+      </aside>
+    </section>
+
+    <!-- 9: Decision matrix -->
+    <section>
+      <p class="eyebrow">3 &middot; Concept &amp; Subsystems &middot; Decision matrix</p>
+      <h2>Concept A wins on the criteria I weighted most</h2>
+      <table class="tight">
+        <tr><th>Criterion (from brief)</th><th class="num">Weight</th><th class="num">A &middot; Articulated</th><th class="num">B &middot; SCARA</th><th class="num">C &middot; Gantry</th></tr>
+        <tr><td>Strength at 260 mm reach (crit. 3)</td><td class="num">3</td><td class="num">4 &rarr; 12</td><td class="num">4 &rarr; 12</td><td class="num">5 &rarr; 15</td></tr>
+        <tr><td>Placement precision (crit. 4)</td><td class="num">2</td><td class="num">3 &rarr; 6</td><td class="num">4 &rarr; 8</td><td class="num">5 &rarr; 10</td></tr>
+        <tr><td>Simplicity, part count (Occam's Razor)</td><td class="num">2</td><td class="num">5 &rarr; 10</td><td class="num">3 &rarr; 6</td><td class="num">2 &rarr; 4</td></tr>
+        <tr><td>Printable within 250 g / 14 h (crit. 8)</td><td class="num">2</td><td class="num">5 &rarr; 10</td><td class="num">3 &rarr; 6</td><td class="num">2 &rarr; 4</td></tr>
+        <tr><td>Cost &le; $90 (crit. 8)</td><td class="num">2</td><td class="num">5 &rarr; 10</td><td class="num">3 &rarr; 6</td><td class="num">2 &rarr; 4</td></tr>
+        <tr><td>Fun to watch on my desk (interview)</td><td class="num">1</td><td class="num">5 &rarr; 5</td><td class="num">3 &rarr; 3</td><td class="num">2 &rarr; 2</td></tr>
+        <tr><td><b>Weighted total</b> (max 60)</td><td></td><td class="num win">53</td><td class="num">41</td><td class="num">39</td></tr>
+      </table>
+      <p class="smaller"><strong>Justification:</strong> the gantry is the strongest and most precise, and it loses everywhere else. A's weak spot is precision, so I check it with a stack-up on slide 17.</p>
+      <div class="coach"><b>Rubric 3 &middot; Decision</b>Criteria and weights come from the brief. The justification admits where the winner loses and says where that weakness gets checked.</div>
+    </section>
+
+    <!-- 11: Layout + work envelope -->
+    <section>
+      <p class="eyebrow">3 &middot; Concept &amp; Subsystems &middot; The layout</p>
+      <h2>Link lengths and the work envelope</h2>
+      <div class="grid-4060">
+        <div>
+          <table class="tight">
+            <tr><th>Dimension</th><th class="num">mm</th></tr>
+            <tr><td>Shoulder height above desk</td><td class="num">90</td></tr>
+            <tr><td>Shoulder &rarr; elbow (L1)</td><td class="num">120</td></tr>
+            <tr><td>Elbow &rarr; wrist</td><td class="num">90</td></tr>
+            <tr><td>Wrist &rarr; cube center</td><td class="num">50</td></tr>
+            <tr><td><b>Max reach</b> (shoulder &rarr; cube)</td><td class="num"><b>260</b></td></tr>
+            <tr><td>Cradle and bin radius</td><td class="num">180</td></tr>
+            <tr><td>Base footprint</td><td class="num">120 &times; 120</td></tr>
+          </table>
+          <p class="smaller" style="margin-top:0.4em">Every target sits at 180 mm, well inside the 260 mm reach, so the arm never works fully stretched. The worst-case torque pose is a check, not normal use.</p>
+        </div>
+        <div>
+          <svg class="fig frame" viewBox="0 0 380 270" role="img" aria-label="Top view: base at bottom center, a dashed 260 mm reach arc, the cradle at minus 45 degrees and red, yellow and blue bins at minus 15, plus 15 and plus 45 degrees on a 180 mm radius">
+            <path d="M 21 245 A 169 169 0 0 1 359 245" fill="#E3F0FA" stroke="#0071CE" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <path d="M 73 245 A 117 117 0 0 1 307 245" fill="none" stroke="#6E6E68" stroke-width="1" stroke-dasharray="2 4"/>
+            <rect x="151" y="206" width="78" height="62" fill="#FFFFFF" stroke="#141412" stroke-width="2"/>
+            <circle cx="190" cy="245" r="5" fill="#141412"/>
+            <g stroke-width="2">
+              <rect x="94" y="149" width="26" height="26" fill="#FFFFFF" stroke="#141412"/>
+              <rect x="147" y="119" width="26" height="26" fill="#F4B5B0" stroke="#B3261E"/>
+              <rect x="207" y="119" width="26" height="26" fill="#FFE58A" stroke="#B38A00"/>
+              <rect x="260" y="149" width="26" height="26" fill="#B9D6F2" stroke="#0071CE"/>
+            </g>
+            <g class="svgmono" font-size="11" fill="#141412">
+              <text x="62" y="143">cradle &minus;45&deg;</text>
+              <text x="128" y="112">red &minus;15&deg;</text>
+              <text x="200" y="112">yellow +15&deg;</text>
+              <text x="262" y="143">blue +45&deg;</text>
+              <text x="146" y="66" fill="#0071CE">reach 260 mm</text>
+              <text x="248" y="236" fill="#6E6E68">r = 180 mm</text>
+            </g>
+          </svg>
+          <p class="cap-line">Top view &middot; all four targets inside 90&deg; of base travel</p>
+        </div>
+      </div>
+      <div class="coach"><b>Rubric 3 &middot; Layout</b>Link lengths that the torque table uses, and a work envelope that visibly reaches every target.</div>
+      <aside class="notes">
+        Notice the targets span exactly 90 degrees of base rotation (-45 to +45). That is a design decision that
+        pays off on slide 16: it lets the base use a 2:1 gear reduction, which halves the servo's 180-degree range.
+      </aside>
+    </section>
+
+    <!-- 11b: Subsystem map -->
+    <section>
+      <p class="eyebrow">3 &middot; Concept &amp; Subsystems &middot; How it works</p>
+      <h2>Every part has a job</h2>
+      <table class="tight">
+        <tr><th style="width:12%">Subsystem</th><th style="width:25%">Parts</th><th style="width:29%">Its job</th><th>Connects to</th><th>Powered by</th></tr>
+        <tr><td><b>Brain</b></td><td>Raspberry Pi 3 (a gift) + my Python program</td><td>Reads the sensors, decides the bin, sends joint angles</td><td>I&#178;C bus; GPIO17</td><td>Its own 5.1 V 2.5 A supply</td></tr>
+        <tr><td><b>Senses</b></td><td>Lever microswitch &middot; TCS34725 color sensor</td><td>&ldquo;A cube is here&rdquo; &middot; &ldquo;it's red, yellow or blue&rdquo;</td><td>GPIO17 &middot; I&#178;C 0x29</td><td>Pi 3.3 V</td></tr>
+        <tr><td><b>Muscle driver</b></td><td>PCA9685 board</td><td>Turns angle commands into steady 50 Hz pulses for four servos</td><td>I&#178;C 0x40 &rarr; servo signal wires</td><td>Logic: Pi 3.3 V</td></tr>
+        <tr><td><b>Muscles</b></td><td>MG996R &times; 2 (base, shoulder) &middot; MG90S (elbow)</td><td>Turn the joints to the taught poses</td><td>PCA9685 channels 0&ndash;2</td><td>Servo supply</td></tr>
+        <tr><td><b>Hand</b></td><td>SG90 + two 1:1 gears + printed jaws</td><td>Grips the cube, about 1.1 N per jaw</td><td>PCA9685 channel 3</td><td>Servo supply</td></tr>
+        <tr><td><b>Power + safety</b></td><td>5 V 8 A supply &middot; E-stop &middot; 1000 &micro;F capacitor</td><td>Feeds the servos; E-stop cuts servo power only; capacitor smooths dips</td><td>Servo rail; common ground to the Pi</td><td>Enclosed wall supply</td></tr>
+        <tr><td><b>Structure</b></td><td>Printed base, turntable, 20T and 40T gears, links, cradle, bins &middot; 608 bearings &times; 2</td><td>Holds every part at the right length; the gears halve the base's speed</td><td>&mdash;</td><td>&mdash;</td></tr>
+      </table>
+      <p class="small" style="margin-top:0.5em"><b>One cycle, part by part:</b> switch clicks &rarr; Pi reads the color over I&#178;C &rarr; Pi picks the bin &rarr; PCA9685 pulses the servos &rarr; gripper closes &rarr; turntable turns through the 2:1 gear &rarr; gripper opens &rarr; home.</p>
+      <div class="coach"><b>Rubric 3 &middot; Subsystems</b>Every BOM line appears once, with a job a classmate could repeat back. The &ldquo;walk me through it&rdquo; question is answered from this slide.</div>
+      <aside class="notes">
+        Use this slide in the Q&amp;A: point at any part and ask what breaks if it's removed. A student who can answer
+        for every row understands the arm. Check that the parts list here, the block diagram and the BOM all agree.
+      </aside>
+    </section>
+
+    <!-- 10: Divider -->
+    <section class="divider">
+      <p class="eyebrow">4 + 5 &middot; Mechanical Analysis &middot; Control, Code &amp; Inference</p>
+      <h2>Will it hold, will it move, will it decide?</h2>
+      <p>Torque from 1.1, gears from 1.2, a controller, a sensor and code from 2.1 and 2.2.</p>
+    </section>
+
+    <!-- 12: Torque budget -->
+    <section>
+      <p class="eyebrow">4 &middot; Mechanical Analysis &middot; Torque worksheet</p>
+      <h2>Worst case: arm straight out, holding the cube <span class="ex-badge">example masses</span></h2>
+      <svg class="fig frame" viewBox="0 0 640 190" style="max-height:190px" role="img" aria-label="Side view of the arm held horizontal, with downward weight arrows at 60, 120, 165, 235 and 260 mm from the shoulder">
+        <line x1="10" y1="165" x2="630" y2="165" stroke="#6E6E68" stroke-width="1.5"/>
+        <rect x="30" y="120" width="70" height="45" fill="#FFFFFF" stroke="#141412" stroke-width="2"/>
+        <rect x="55" y="94" width="20" height="26" fill="#FFFFFF" stroke="#141412" stroke-width="2"/>
+        <rect x="65" y="87" width="240" height="14" rx="5" fill="#BDD4E7" stroke="#0E406A" stroke-width="2"/>
+        <rect x="305" y="89" width="180" height="10" rx="4" fill="#BDD4E7" stroke="#0E406A" stroke-width="2"/>
+        <rect x="485" y="84" width="60" height="20" rx="3" fill="#FFFFFF" stroke="#141412" stroke-width="2"/>
+        <rect x="560" y="80" width="50" height="28" fill="#B9D6F2" stroke="#0071CE" stroke-width="2"/>
+        <circle cx="65" cy="94" r="8" fill="#141412"/>
+        <circle cx="305" cy="94" r="10" fill="#FFFFFF" stroke="#141412" stroke-width="2"/>
+        <line x1="65" y1="40" x2="585" y2="40" stroke="#0071CE" stroke-width="1.2"/>
+        <g stroke="#0071CE" stroke-width="1.2">
+          <line x1="65" y1="34" x2="65" y2="46"/><line x1="185" y1="34" x2="185" y2="46"/><line x1="305" y1="34" x2="305" y2="46"/>
+          <line x1="395" y1="34" x2="395" y2="46"/><line x1="535" y1="34" x2="535" y2="46"/><line x1="585" y1="34" x2="585" y2="46"/>
+        </g>
+        <g class="svgmono" font-size="11" fill="#0071CE" text-anchor="middle">
+          <text x="65" y="28">0</text><text x="185" y="28">60</text><text x="305" y="28">120</text><text x="395" y="28">165</text><text x="535" y="28">235</text><text x="585" y="28">260 mm</text>
+        </g>
+        <g stroke="#B3261E" stroke-width="2.2" fill="#B3261E">
+          <line x1="185" y1="104" x2="185" y2="135"/><path d="M180 131 L185 141 L190 131 Z"/>
+          <line x1="305" y1="106" x2="305" y2="135"/><path d="M300 131 L305 141 L310 131 Z"/>
+          <line x1="395" y1="101" x2="395" y2="135"/><path d="M390 131 L395 141 L400 131 Z"/>
+          <line x1="535" y1="106" x2="535" y2="135"/><path d="M530 131 L535 141 L540 131 Z"/>
+          <line x1="585" y1="110" x2="585" y2="135"/><path d="M580 131 L585 141 L590 131 Z"/>
+        </g>
+        <g class="svgmono" font-size="11" fill="#B3261E" text-anchor="middle">
+          <text x="185" y="156">upper arm 40 g</text><text x="305" y="174">elbow servo 13.4 g</text><text x="395" y="156">forearm 25 g</text><text x="520" y="174">gripper 24 g</text><text x="597" y="156">cube 20 g</text>
+        </g>
+      </svg>
+      <div class="grid2" style="margin-top:0.3em">
+        <table class="tighter">
+          <tr><th>Shoulder: part</th><th class="num">m (g)</th><th class="num">d (mm)</th><th class="num">m&times;d</th></tr>
+          <tr><td>Upper arm (slicer)</td><td class="num">40</td><td class="num">60</td><td class="num">2,400</td></tr>
+          <tr><td>Elbow servo MG90S (datasheet)</td><td class="num">13.4</td><td class="num">120</td><td class="num">1,608</td></tr>
+          <tr><td>Forearm (slicer)</td><td class="num">25</td><td class="num">165</td><td class="num">4,125</td></tr>
+          <tr><td>Gripper + SG90</td><td class="num">24</td><td class="num">235</td><td class="num">5,640</td></tr>
+          <tr><td>Cube (design payload)</td><td class="num">20</td><td class="num">260</td><td class="num">5,200</td></tr>
+          <tr><td colspan="3"><b>&Sigma; = 18,973 g&middot;mm &rarr; &tau; &asymp; 1.90 kg&middot;cm &asymp; 0.19 N&middot;m</b></td><td></td></tr>
+        </table>
+        <table class="tighter">
+          <tr><th>Elbow: part</th><th class="num">m (g)</th><th class="num">d (mm)</th><th class="num">m&times;d</th></tr>
+          <tr><td>Forearm</td><td class="num">25</td><td class="num">45</td><td class="num">1,125</td></tr>
+          <tr><td>Gripper + SG90</td><td class="num">24</td><td class="num">115</td><td class="num">2,760</td></tr>
+          <tr><td>Cube</td><td class="num">20</td><td class="num">140</td><td class="num">2,800</td></tr>
+          <tr><td colspan="3"><b>&Sigma; = 6,685 g&middot;mm &rarr; &tau; &asymp; 0.67 kg&middot;cm &asymp; 0.066 N&middot;m</b></td><td></td></tr>
+        </table>
+      </div>
+      <div class="coach" style="width:330px"><b>Rubric 4 &middot; Torque</b>True worst-case pose, every mass with a source, both unit systems. The elbow is done first because its servo is a load on the shoulder.</div>
+      <aside class="notes">
+        Check the conversion with students: g&middot;mm &divide; 10,000 = kg&middot;cm; g&middot;mm &times; 9.81 &times; 10<sup>-6</sup> = N&middot;m.
+        The most common error is measuring d to the end of a part instead of to its center of mass. The second is
+        forgetting the elbow servo's own mass on the shoulder table. The "what if" question on pitch day usually
+        targets this table: for example, a 40 g payload adds 5,200 g&middot;mm at the shoulder (to about 2.42 kg&middot;cm).
+      </aside>
+    </section>
+
+    <!-- 13: Servo selection + gripper -->
+    <section>
+      <p class="eyebrow">4 &middot; Mechanical Analysis &middot; Servo selection</p>
+      <h2>Every joint clears a safety factor of 2</h2>
+      <table class="tight">
+        <tr><th>Joint</th><th class="num">Needed</th><th>Servo</th><th class="num">Rated stall (4.8 V)</th><th class="num">Safety factor</th><th class="num">Mass</th></tr>
+        <tr><td>Base (turns, doesn't lift)</td><td class="num">&mdash;</td><td>MG996R</td><td class="num">9.4 kg&middot;cm</td><td class="num">&mdash;</td><td class="num">55 g</td></tr>
+        <tr><td>Shoulder</td><td class="num">1.90 kg&middot;cm</td><td>MG996R</td><td class="num">9.4 kg&middot;cm</td><td class="num ok">&asymp; 4.9</td><td class="num">55 g</td></tr>
+        <tr><td>Elbow</td><td class="num">0.67 kg&middot;cm</td><td>MG90S</td><td class="num">1.8 kg&middot;cm</td><td class="num part">&asymp; 2.7</td><td class="num">13.4 g</td></tr>
+        <tr><td>Gripper</td><td class="num">see below</td><td>SG90</td><td class="num">1.8 kg&middot;cm</td><td class="num ok">&asymp; 4.5</td><td class="num">9 g</td></tr>
+      </table>
+      <div class="grid2" style="margin-top:0.5em">
+        <div class="small">
+          <p><b>Why a small elbow servo?</b> It rides on the arm. A 55 g MG996R at the elbow adds 41.6 g &times; 120 mm &asymp; 5,000 g&middot;mm to the shoulder. The MG90S clears 2 with less mass, so the shoulder stays easy.</p>
+          <p><b>Like a third-class lever:</b> the effort acts right at the pivot and the load is 260 mm away. Reach costs torque: every extra 10 mm of reach adds 200 g&middot;mm from the cube alone.</p>
+        </div>
+        <div class="small">
+          <p><b>Gripper check (1.1):</b> two 1:1 gears close the jaws together, so each 40 mm jaw gets half the torque. At half of stall:</p>
+          <p class="svgmono" style="font-size:0.85em">F = (&tau;/2) &divide; r = (0.088 N&middot;m &divide; 2) &divide; 0.040 m &asymp; 1.1 N per jaw</p>
+          <p>Holding 20 g with &mu; &asymp; 0.4 (PLA on PLA, assumed) needs 0.196 N &divide; (2 &times; 0.4) &asymp; 0.25 N per jaw. <span class="ok">Safety factor &asymp; 4.5.</span></p>
+        </div>
+      </div>
+      <div class="coach" style="width:300px"><b>Rubric 4 &middot; Selection</b>Servos are chosen from the torque numbers, with the voltage of the rating stated, and the tightest margin is flagged in orange.</div>
+      <aside class="notes">
+        Stall ratings come from the manufacturer's datasheets at 4.8 V; the arm runs at 5 V, so 4.8 V is the
+        conservative choice. Gripper: 1.8 kg&middot;cm = 0.177 N&middot;m at stall; at half of stall that is 0.088 N&middot;m,
+        split between two jaws. The orange 2.7 at the elbow becomes risk #1 on slide 26.
+      </aside>
+    </section>
+
+    <!-- 14: Mechanism -->
+    <section>
+      <p class="eyebrow">4 &middot; Mechanical Analysis &middot; Mechanism</p>
+      <h2>A 2:1 gear under the turntable</h2>
+      <div class="grid-4060">
+        <div>
+          <svg class="fig frame" viewBox="0 0 300 190" role="img" aria-label="A 40-tooth turntable gear with 60 mm pitch diameter meshed with a 20-tooth servo pinion with 30 mm pitch diameter, center distance 45 mm">
+            <circle cx="95" cy="95" r="75" fill="#BDD4E7" stroke="#0E406A" stroke-width="2"/>
+            <circle cx="95" cy="95" r="68" fill="none" stroke="#0E406A" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="207.5" cy="95" r="37.5" fill="#FFE0B8" stroke="#B35F00" stroke-width="2"/>
+            <circle cx="207.5" cy="95" r="31" fill="none" stroke="#B35F00" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="95" cy="95" r="5" fill="#141412"/><circle cx="207.5" cy="95" r="4" fill="#141412"/>
+            <line x1="95" y1="178" x2="207.5" y2="178" stroke="#0071CE" stroke-width="1.2"/>
+            <line x1="95" y1="172" x2="95" y2="184" stroke="#0071CE"/><line x1="207.5" y1="172" x2="207.5" y2="184" stroke="#0071CE"/>
+            <g class="svgmono" font-size="11" text-anchor="middle">
+              <text x="95" y="72" fill="#0E406A">40T</text><text x="95" y="126" fill="#0E406A">&#216;60</text>
+              <text x="207.5" y="82" fill="#B35F00">20T</text><text x="207.5" y="118" fill="#B35F00">&#216;30</text>
+              <text x="151" y="172" fill="#0071CE">45 mm</text>
+            </g>
+          </svg>
+          <p class="cap-line">Module 1.5 &middot; pitch &#216; = module &times; teeth</p>
+        </div>
+        <div>
+          <table class="tight">
+            <tr><th>Gear ratio 40 : 20 = 2 : 1</th><th class="num">At the servo</th><th class="num">At the turntable</th></tr>
+            <tr><td>Torque (ideal)</td><td class="num">&tau;</td><td class="num">2&tau;</td></tr>
+            <tr><td>Speed</td><td class="num">120&deg;/s</td><td class="num">60&deg;/s <span class="ok">crit. 5</span></td></tr>
+            <tr><td>Range</td><td class="num">180&deg;</td><td class="num">90&deg; <span class="ok">just fits</span></td></tr>
+            <tr><td>Smallest step (1 PCA9685 count)</td><td class="num">0.44&deg;</td><td class="num">0.22&deg;</td></tr>
+            <tr><td>Servo holding error &plusmn;1&deg;</td><td class="num">&plusmn;1&deg;</td><td class="num">&plusmn;0.5&deg; &rarr; &plusmn;1.6 mm at 180 mm</td></tr>
+          </table>
+          <p class="smaller" style="margin-top:0.4em"><b>One count:</b> 20 ms &divide; 4,096 &asymp; 4.9 &micro;s. Calibrated pulse 500&ndash;2,500 &micro;s for 180&deg; is &asymp; 11.1 &micro;s per degree, so one count &asymp; 0.44&deg;.</p>
+          <p class="smaller"><b>The trade:</b> I give up half the range, which the layout doesn't need, to get twice the torque, half the speed and twice the precision. The speed cap is now built into the hardware.</p>
+        </div>
+      </div>
+      <div class="coach"><b>Rubric 4 &middot; Mechanism</b>A correct ratio, and the trade explained with numbers in all four directions: torque, speed, range, precision.</div>
+      <aside class="notes">
+        This is the 1.2 Mechanisms lesson made concrete. Center distance = (30 + 60) &divide; 2 = 45 mm; in CAD the
+        student adds about 0.1&ndash;0.2 mm for backlash and tests it on the January coupon (slide 17). The 120&deg;/s servo
+        speed is the commanded software speed, not the servo's no-load maximum; at the turntable it becomes the
+        60&deg;/s cap in criterion 5.
+      </aside>
+    </section>
+
+    <!-- 20: Precision -->
+    <section>
+      <p class="eyebrow">4 &middot; Mechanical Analysis &middot; Precision</p>
+      <h2>The stack-up, and the fits I'll test first</h2>
+      <div class="grid2">
+        <div>
+          <table class="tight">
+            <tr><th>Stack-up: each joint holds &plusmn;1&deg;</th><th class="num">Radius</th><th class="num">Tip error</th></tr>
+            <tr><td>Base (&plusmn;0.5&deg; after 2:1)</td><td class="num">180 mm</td><td class="num">&plusmn;1.6 mm</td></tr>
+            <tr><td>Shoulder</td><td class="num">260 mm</td><td class="num">&plusmn;4.5 mm</td></tr>
+            <tr><td>Elbow</td><td class="num">140 mm</td><td class="num">&plusmn;2.4 mm</td></tr>
+            <tr><td><b>Worst case (all add up)</b></td><td></td><td class="num part"><b>&plusmn;8.6 mm</b></td></tr>
+            <tr><td>Criterion 4 allows</td><td></td><td class="num">&plusmn;10 mm</td></tr>
+          </table>
+          <p class="smaller" style="margin-top:0.3em">Tip error = radius &times; angle in radians: 260 &times; (1&deg; &times; &pi;/180) &asymp; 4.5 mm. It passes, but only with 1.4 mm to spare, so it goes on the risk list.</p>
+        </div>
+        <div>
+          <table class="tight">
+            <tr><th>Fit to test first (January)</th><th class="num">Real part</th><th class="num">CAD sizes on the coupon</th></tr>
+            <tr><td>608 bearing pocket</td><td class="num">&#216;22.00</td><td class="num">22.00 &middot; 22.10 &middot; 22.20 &middot; 22.30</td></tr>
+            <tr><td>Gear center distance (20T:40T)</td><td class="num">45.0</td><td class="num">45.0 &middot; 45.1 &middot; 45.2</td></tr>
+            <tr><td>MG996R horn in a printed link</td><td class="num">horn &#216;</td><td class="num">nominal, +0.1, +0.2</td></tr>
+          </table>
+          <p class="smaller" style="margin-top:0.3em">Printed holes usually come out a little small, so every size steps <b>up</b> from nominal. One coupon, &le; 15 g and 45 min, printed before any big part.</p>
+        </div>
+      </div>
+      <div class="coach"><b>Rubric 4 &middot; Precision</b>0.2.3's worst-case stack-up, applied to angles instead of lengths, and a plan to test the critical fits before the long prints.</div>
+      <aside class="notes">
+        The stack-up is the same worst-case method as the 0.2.3 battery workbook: add the extremes. Shoulder radius uses
+        full reach (worst case); at the real 180 mm targets the error is smaller, which is a good Q&amp;A answer. The
+        coupon isn't required for the midterm; it is the first build task, and this slide shows it planned.
+      </aside>
+    </section>
+
+    <!-- 15: Control block diagram -->
+    <section>
+      <p class="eyebrow">5 &middot; Control, Code &amp; Inference &middot; Block diagram</p>
+      <h2>Inputs &rarr; Pi 3 &rarr; driver &rarr; servos</h2>
+      <svg class="fig frame" viewBox="0 0 900 345" style="max-height:345px" role="img" aria-label="Block diagram: Pi supply, microswitch and color sensor feed the Raspberry Pi 3; the Pi drives a PCA9685 servo driver over I2C; the driver runs four servos; a separate 5 V 8 A supply feeds the servos through an E-stop; all grounds are common">
+        <g stroke="#141412" stroke-width="2" fill="#FFFFFF">
+          <rect x="20" y="20" width="180" height="44" rx="5"/>
+          <rect x="20" y="84" width="180" height="44" rx="5"/>
+          <rect x="20" y="148" width="180" height="50" rx="5"/>
+          <rect x="300" y="20" width="200" height="110" rx="6" fill="#E3F0FA" stroke="#0E406A"/>
+          <rect x="300" y="190" width="200" height="60" rx="6" fill="#E3F0FA" stroke="#0E406A"/>
+          <rect x="620" y="20" width="230" height="40" rx="5"/>
+          <rect x="620" y="75" width="230" height="40" rx="5"/>
+          <rect x="620" y="130" width="230" height="40" rx="5"/>
+          <rect x="620" y="185" width="230" height="40" rx="5"/>
+          <rect x="530" y="272" width="80" height="40" rx="5" fill="#F4B5B0" stroke="#B3261E"/>
+          <rect x="680" y="272" width="170" height="40" rx="5"/>
+        </g>
+        <defs><marker id="bd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0071CE"/></marker></defs>
+        <g fill="none" stroke="#0071CE" stroke-width="2" marker-end="url(#bd-arrow)">
+          <line x1="200" y1="42" x2="300" y2="42"/>
+          <line x1="200" y1="106" x2="300" y2="106"/>
+          <line x1="400" y1="130" x2="400" y2="190"/>
+          <line x1="200" y1="173" x2="400" y2="173"/>
+          <path d="M500 220 L560 220 L560 40 L620 40"/>
+          <path d="M560 95 L620 95"/><path d="M560 150 L620 150"/><path d="M560 205 L620 205"/>
+        </g>
+        <g fill="none" stroke="#B3261E" stroke-width="2.5">
+          <line x1="680" y1="292" x2="610" y2="292"/>
+          <path d="M530 292 L450 292 L450 250"/>
+        </g>
+        <path d="M765 312 L765 322 L330 322 L330 250" fill="none" stroke="#141412" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <g class="svgtxt" font-size="14" fill="#141412">
+          <text x="30" y="47">Pi supply 5.1 V 2.5 A</text>
+          <text x="30" y="111">Microswitch: cube in cradle</text>
+          <text x="30" y="170">TCS34725 color sensor</text>
+          <text x="314" y="50" font-weight="700" font-size="16">Raspberry Pi 3</text>
+          <text x="314" y="72">Python 3: gpiozero +</text>
+          <text x="314" y="90">adafruit ServoKit</text>
+          <text x="314" y="216" font-weight="700" font-size="15">PCA9685 servo driver</text>
+          <text x="314" y="237">16 ch &middot; 12-bit &middot; 50 Hz</text>
+          <text x="632" y="45">CH0 base &middot; MG996R</text>
+          <text x="632" y="100">CH1 shoulder &middot; MG996R</text>
+          <text x="632" y="155">CH2 elbow &middot; MG90S</text>
+          <text x="632" y="210">CH3 gripper &middot; SG90</text>
+          <text x="545" y="297" font-weight="700">E-STOP</text>
+          <text x="692" y="297">Servo supply 5 V 8 A</text>
+        </g>
+        <g class="svgmono" font-size="11" fill="#0071CE">
+          <text x="206" y="100" font-size="10">GPIO17 (pin 11)</text>
+          <text x="30" y="190" fill="#6E6E68">I&#178;C addr 0x29</text>
+          <text x="408" y="150">I&#178;C bus</text><text x="408" y="164">GPIO2 SDA &middot; GPIO3 SCL</text>
+          <text x="512" y="212">PWM</text>
+          <text x="456" y="270" fill="#B3261E">V+ &middot; 1000 &micro;F cap</text>
+          <text x="340" y="339" fill="#141412">common GND: servo supply &harr; PCA9685 &harr; Pi</text>
+        </g>
+      </svg>
+      <div class="coach" style="width:330px;bottom:2px"><b>Rubric 5 &middot; Control</b>Two separate power paths, a common ground, an E-stop on servo power only, and real pin numbers.</div>
+      <aside class="notes">
+        Things to check in student diagrams: (1) servos powered from the Pi's 5 V pin, the most common and most
+        damaging error; (2) no common ground, which makes servos twitch at random; (3) E-stop placed on the Pi's
+        power, which turns a safety stop into a reboot. The PCA9685 board's logic VCC comes from the Pi's 3.3 V pin so the
+        I&#178;C signals stay at 3.3 V. The sensor (0x29) and driver (0x40) share one bus because their addresses differ.
+      </aside>
+    </section>
+
+    <!-- 16: Power + pin map -->
+    <section>
+      <p class="eyebrow">5 &middot; Control, Code &amp; Inference &middot; Power budget and pin map</p>
+      <h2>Size the supply for every servo stalled at once <span class="ex-badge">example currents</span></h2>
+      <div class="grid2">
+        <table class="tight">
+          <tr><th>Servo</th><th class="num">Stall current</th></tr>
+          <tr><td>Base MG996R</td><td class="num">2.5 A</td></tr>
+          <tr><td>Shoulder MG996R</td><td class="num">2.5 A</td></tr>
+          <tr><td>Elbow MG90S</td><td class="num">0.7 A</td></tr>
+          <tr><td>Gripper SG90</td><td class="num">0.7 A</td></tr>
+          <tr><td><b>Worst case, all stalled</b></td><td class="num"><b>6.4 A</b></td></tr>
+          <tr><td>+ 25% margin</td><td class="num">8.0 A</td></tr>
+          <tr><td><b>Chosen supply</b></td><td class="num"><b>5 V, 8 A, enclosed</b></td></tr>
+        </table>
+        <table class="tight">
+          <tr><th>Pi 3 pin</th><th>Connects to</th></tr>
+          <tr><td class="num">1 &middot; 3.3 V</td><td>PCA9685 VCC, TCS34725 VIN</td></tr>
+          <tr><td class="num">3 &middot; GPIO2</td><td>SDA: PCA9685 + TCS34725</td></tr>
+          <tr><td class="num">5 &middot; GPIO3</td><td>SCL: PCA9685 + TCS34725</td></tr>
+          <tr><td class="num">6 &middot; GND</td><td>Common ground</td></tr>
+          <tr><td class="num">11 &middot; GPIO17</td><td>Microswitch (internal pull-up), other leg to GND</td></tr>
+          <tr><td class="num">&mdash;</td><td><b>No servo touches a Pi pin</b></td></tr>
+        </table>
+      </div>
+      <p class="smaller" style="margin-top:0.5em"><b>Why it matters:</b> if servos pull the voltage down, a Pi on the same supply resets mid-move. Two supplies plus a 1000 &micro;F capacitor on the servo rail stop that.</p>
+      <div class="coach"><b>Rubric 5 &middot; Power</b>Stall currents, a stated margin, a real supply rating, and a pin map that matches the block diagram.</div>
+      <aside class="notes">
+        The MG996R's 2.5 A stall figure is from its datasheet (at 6 V); the micro-servo figures are typical seller values,
+        hence the badge. Students should cite whatever they use. Physical pin numbers versus GPIO numbers trip students
+        up: pin 11 is GPIO17. gpiozero uses GPIO numbers.
+      </aside>
+    </section>
+
+    <!-- 17: Behavior flowchart -->
+    <section>
+      <p class="eyebrow">5 &middot; Control, Code &amp; Inference &middot; Behavior</p>
+      <h2>One cycle, and where the sensor decides</h2>
+      <svg class="fig frame" viewBox="0 -14 900 274" style="max-height:300px" role="img" aria-label="Flowchart: HOME, then WAIT until the switch shows a cube, then READ COLOR, then classify; red, yellow or blue goes to PICK, MOVE to that bin, RELEASE and back to HOME; unknown blinks the LED and goes back to WAIT">
+        <g stroke="#141412" stroke-width="2" fill="#FFFFFF">
+          <rect x="20" y="20" width="100" height="44" rx="22"/>
+          <path d="M215 10 L280 42 L215 74 L150 42 Z" fill="#FFF8D6"/>
+          <rect x="320" y="20" width="150" height="44" rx="5"/>
+          <path d="M565 10 L630 42 L565 74 L500 42 Z" fill="#FFF8D6" stroke="#0071CE" stroke-width="3"/>
+          <rect x="660" y="20" width="90" height="44" rx="5"/>
+          <rect x="780" y="20" width="105" height="44" rx="5"/>
+          <rect x="780" y="140" width="105" height="44" rx="5"/>
+          <rect x="460" y="112" width="210" height="44" rx="5" fill="#F4B5B0" stroke="#B3261E"/>
+        </g>
+        <defs><marker id="fc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#141412"/></marker></defs>
+        <g fill="none" stroke="#141412" stroke-width="1.8" marker-end="url(#fc-arrow)">
+          <line x1="120" y1="42" x2="150" y2="42"/>
+          <line x1="280" y1="42" x2="320" y2="42"/>
+          <line x1="470" y1="42" x2="500" y2="42"/>
+          <line x1="630" y1="42" x2="660" y2="42"/>
+          <line x1="750" y1="42" x2="780" y2="42"/>
+          <line x1="832" y1="64" x2="832" y2="140"/>
+          <path d="M832 184 L832 240 L70 240 L70 64"/>
+          <line x1="565" y1="74" x2="565" y2="112"/>
+          <path d="M460 134 L215 134 L215 74"/>
+          <path d="M195 14 C 185 -2, 245 -2, 235 14"/>
+        </g>
+        <g class="svgtxt" font-size="14" fill="#141412" text-anchor="middle">
+          <text x="70" y="47" font-weight="700">HOME</text>
+          <text x="215" y="40" font-size="12">cube in</text><text x="215" y="54" font-size="12">cradle?</text>
+          <text x="395" y="40">READ COLOR</text><text x="395" y="56" font-size="11">avg of 10 samples</text>
+          <text x="565" y="40" font-size="12">classify</text><text x="565" y="54" font-size="12">R / Y / B?</text>
+          <text x="705" y="47">PICK</text>
+          <text x="832" y="40">MOVE to</text><text x="832" y="56">that bin</text>
+          <text x="832" y="167">RELEASE</text>
+          <text x="565" y="139">unknown: blink LED, don't pick</text>
+        </g>
+        <g class="svgmono" font-size="11" fill="#0071CE">
+          <text x="284" y="34">yes</text><text x="240" y="10">no</text><text x="634" y="34">R/Y/B</text><text x="572" y="96">?</text>
+          <text x="300" y="232">back to HOME &middot; estimated cycle &asymp; 6.3 s (budget 10 s)</text>
+        </g>
+      </svg>
+      <div class="grid2" style="margin-top:0.4em">
+        <p class="smaller"><b>The sensor decides (2.2):</b> the same cube in the cradle sends the arm to three different places. An unknown reading (a hand, a green cube, room light) stops it from picking at all.</p>
+        <p class="smaller"><b>Taught poses, not inverse kinematics:</b> four targets, so I store four sets of joint angles. Occam's Razor again.</p>
+      </div>
+      <div class="coach" style="width:300px;bottom:2px"><b>Rubric 5 &middot; Behavior</b>A full cycle, the decision point highlighted, and a branch for the unexpected reading.</div>
+      <aside class="notes">
+        Cycle estimate: sense 0.3 s, reach the cradle 1.0, grip 0.5, lift 0.5, turn up to 90&deg; at 60&deg;/s 1.5,
+        lower and release 1.0, return 1.5, total about 6.3 s. The unknown branch is what separates a 4 from a 3
+        on criterion 5: what happens when the sensor reads something you didn't plan for?
+      </aside>
+    </section>
+
+    <!-- 17b: Software plan -->
+    <section>
+      <p class="eyebrow">5 &middot; Control, Code &amp; Inference &middot; Software plan</p>
+      <h2>The code I need to write</h2>
+      <table class="tight">
+        <tr><th style="width:16%">Module</th><th style="width:38%">Its job</th><th style="width:22%">Library</th><th>Learned or borrowed from</th></tr>
+        <tr><td class="svgmono">calibrate.py</td><td>Find each servo's real pulse limits; save HOME and the four taught poses to <span class="svgmono">poses.json</span></td><td>adafruit-circuitpython-servokit</td><td>Adafruit's ServoKit guide; MeArm Pi's calibration step</td></tr>
+        <tr><td class="svgmono">motion.py</td><td>Move a joint from A to B in small steps, capped at 120&deg;/s at the servo</td><td>ServoKit + time</td><td>Mine</td></tr>
+        <tr><td class="svgmono">sensing.py</td><td>Wait for the switch; read the color 10 times and average</td><td>gpiozero (Button) &middot; adafruit-circuitpython-tcs34725</td><td>Adafruit's TCS34725 example</td></tr>
+        <tr><td class="svgmono">decide.py</td><td>Turn an average color into R, Y, B or unknown, using thresholds from my own samples</td><td>Plain Python</td><td>Mine</td></tr>
+        <tr><td class="svgmono">main.py</td><td>The flowchart as a loop; logs every cube to a file</td><td>All of the above</td><td>Mine</td></tr>
+        <tr><td class="svgmono">chromasort.service</td><td>Starts <span class="svgmono">main.py</span> on power-up with no laptop (criterion 1)</td><td>systemd</td><td>Raspberry Pi documentation</td></tr>
+      </table>
+      <p class="small" style="margin-top:0.5em"><b>My estimate:</b> about 250 lines of my own Python. The riskiest module is <span class="svgmono">calibrate.py</span>, because every pose depends on it, so it's first on my roadmap (slide 26).</p>
+      <div class="coach"><b>Rubric 5 &middot; Code</b>One job per module, a real library for each, and credit for code learned from others. The modules match the flowchart box for box.</div>
+      <aside class="notes">
+        Students don't write this code until spring. What matters now is that they know what the program has to do
+        and where the hard parts are. A plan that says "code to move the arm" is a 2. Library names here are the
+        real pip packages.
+      </aside>
+    </section>
+
+    <!-- 17c: Inference decision -->
+    <section>
+      <p class="eyebrow">5 &middot; Control, Code &amp; Inference &middot; Inference decision</p>
+      <h2>Do I need inference on the Pi? Not for version 1.</h2>
+      <table class="tight">
+        <tr><th style="width:17%">Level</th><th style="width:43%">What it would mean for ChromaSort</th><th>Verdict</th></tr>
+        <tr><td>0 &middot; None</td><td>Taught poses only</td><td><span class="no">No:</span> criterion 2 needs a sensor decision</td></tr>
+        <tr><td class="hl-cell"><b>1 &middot; Sensor rules</b></td><td class="hl-cell">TCS34725 at the cradle; thresholds set from 10 samples per color</td><td class="hl-cell"><span class="ok">Version 1.</span> Three colors in one known spot. An answer in about 0.3 s with no training data.</td></tr>
+        <tr><td>2 &middot; Classic vision</td><td>Pi camera + OpenCV color masks find cubes anywhere on the mat</td><td><span class="part">Stretch.</span> Adds a camera module (about $25, example price) and a lighting problem to solve.</td></tr>
+        <tr><td>3 &middot; ML on the Pi</td><td>A TensorFlow Lite object detector</td><td><span class="no">No:</span> about 1&ndash;4 frames per second on a Pi 3, and it needs labeled images. Colors don't need a model.</td></tr>
+        <tr><td>4 &middot; Offload</td><td>A laptop runs the model and sends commands</td><td><span class="no">No:</span> the arm must work with no laptop (criterion 1)</td></tr>
+      </table>
+      <div class="grid2" style="margin-top:0.5em">
+        <p class="smaller"><b>The decision:</b> one input (color at a known spot), three answers. An $8 sensor makes that call with no training. A model would make version 1 slower, not better.</p>
+        <p class="smaller"><b>What I'll measure for the stretch:</b> frames per second of an OpenCV color mask at 320 &times; 240 on my own Pi 3, and its accuracy on 30 cubes under desk light and daylight.</p>
+      </div>
+      <div class="coach"><b>Rubric 5 &middot; Inference</b>The lowest level that meets the criteria, numbers for why the higher levels lose, and a stretch level with its cost.</div>
+      <aside class="notes">
+        Benchmark source for level 3: published TensorFlow Lite tests put quantized MobileNet SSD detectors at roughly
+        1&ndash;4 frames per second on a Pi 3 / 3B+, depending on input size. A student who wants ML (for example,
+        recognizing objects by shape) can justify level 3, but then must plan for stop-look-move timing and a labeled
+        image set. The question to ask every student: why not one level lower?
+      </aside>
+    </section>
+
+    <!-- 18: Divider -->
+    <section class="divider">
+      <p class="eyebrow">6 &middot; Build Plan</p>
+      <h2>Can I make it, and how will I know it works?</h2>
+      <p>Material data, a print budget, a bill of materials, a roadmap, risks and tests.</p>
+    </section>
+
+    <!-- 19: Material + print budget -->
+    <section>
+      <p class="eyebrow">6 &middot; Build Plan &middot; Material and print budget</p>
+      <h2>PLA, because stiff links mean precise placement <span class="ex-badge">example data</span></h2>
+      <div class="grid2">
+        <div>
+          <table class="tight">
+            <tr><th>0.3 bend test: 10 &times; 4 mm bar, 100 mm span, 500 g at center</th><th class="num">Deflection</th></tr>
+            <tr><td>PLA</td><td class="num win">1.9 mm</td></tr>
+            <tr><td>PETG</td><td class="num">3.1 mm</td></tr>
+          </table>
+          <p class="smaller" style="margin-top:0.4em">PETG is tougher, but a bendier link sags at full reach and adds placement error. PLA is stiffer and prints faster. One material for every part (Occam).</p>
+        </div>
+        <table class="tight">
+          <tr><th>Part (slicer, 0.20 mm, 15% infill)</th><th class="num">g</th><th class="num">Time</th></tr>
+          <tr><td>Base housing</td><td class="num">62</td><td class="num">3 h 50 m</td></tr>
+          <tr><td>Turntable + 40T gear + 20T pinion</td><td class="num">34</td><td class="num">2 h 05 m</td></tr>
+          <tr><td>Upper arm</td><td class="num">40</td><td class="num">2 h 20 m</td></tr>
+          <tr><td>Forearm</td><td class="num">25</td><td class="num">1 h 35 m</td></tr>
+          <tr><td>Gripper body, jaws, gears</td><td class="num">15</td><td class="num">1 h 10 m</td></tr>
+          <tr><td>Cradle + 3 bins</td><td class="num">38</td><td class="num">2 h 15 m</td></tr>
+          <tr><td><b>Total</b> (limit 250 g / 14 h)</td><td class="num"><b>214</b> <span class="ok">&#10003;</span></td><td class="num"><b>13 h 15 m</b> <span class="ok">&#10003;</span></td></tr>
+          <tr><td>Longest part (limit 4 h)</td><td></td><td class="num">3 h 50 m <span class="ok">&#10003;</span></td></tr>
+        </table>
+      </div>
+      <div class="coach"><b>Rubric 6 &middot; Material</b>The choice comes from test data and is tied to a criterion. The slicer numbers match the masses used in the torque table.</div>
+      <aside class="notes">
+        Point out the cross-check: the upper arm and forearm masses here (40 g, 25 g) are the masses on the torque
+        slide. A student whose slicer masses don't match their torque table has a consistency problem worth a question.
+        The bend-test numbers are illustrative; students should use their own 0.3 data or a cited source.
+      </aside>
+    </section>
+
+    <!-- 21: BOM -->
+    <section>
+      <p class="eyebrow">6 &middot; Build Plan &middot; Bill of materials</p>
+      <h2>$83.78 in parts, plus my Pi 3 (a gift) <span class="ex-badge">example prices</span></h2>
+      <div class="grid2">
+        <table class="tighter">
+          <tr><th>Part</th><th class="num">Qty</th><th class="num">Each</th><th class="num">Total</th></tr>
+          <tr><td>Raspberry Pi 3 (a gift)</td><td class="num">1</td><td class="num">&mdash;</td><td class="num">0.00</td></tr>
+          <tr><td>MG996R servo</td><td class="num">2</td><td class="num">9.00</td><td class="num">18.00</td></tr>
+          <tr><td>MG90S metal-gear micro servo</td><td class="num">1</td><td class="num">5.00</td><td class="num">5.00</td></tr>
+          <tr><td>SG90 micro servo</td><td class="num">1</td><td class="num">3.00</td><td class="num">3.00</td></tr>
+          <tr><td>PCA9685 16-ch servo driver</td><td class="num">1</td><td class="num">9.00</td><td class="num">9.00</td></tr>
+          <tr><td>TCS34725 color sensor</td><td class="num">1</td><td class="num">8.00</td><td class="num">8.00</td></tr>
+          <tr><td>Lever microswitch</td><td class="num">1</td><td class="num">1.00</td><td class="num">1.00</td></tr>
+          <tr><td>5 V 8 A enclosed power supply</td><td class="num">1</td><td class="num">16.00</td><td class="num">16.00</td></tr>
+        </table>
+        <table class="tighter">
+          <tr><th>Part</th><th class="num">Qty</th><th class="num">Each</th><th class="num">Total</th></tr>
+          <tr><td>Latching E-stop switch</td><td class="num">1</td><td class="num">6.00</td><td class="num">6.00</td></tr>
+          <tr><td>1000 &micro;F 16 V capacitor</td><td class="num">1</td><td class="num">0.50</td><td class="num">0.50</td></tr>
+          <tr><td>608 bearing</td><td class="num">2</td><td class="num">1.00</td><td class="num">2.00</td></tr>
+          <tr><td>M3 screw and nut assortment</td><td class="num">1</td><td class="num">6.00</td><td class="num">6.00</td></tr>
+          <tr><td>Jumper wires + terminal blocks</td><td class="num">1</td><td class="num">5.00</td><td class="num">5.00</td></tr>
+          <tr><td>PLA, 214 g at $20/kg</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">4.28</td></tr>
+          <tr><td><b>Total</b> (my limit $90; packet limit $100)</td><td></td><td></td><td class="num"><b>83.78</b> <span class="ok">&#10003;</span></td></tr>
+        </table>
+      </div>
+      <p class="smaller" style="margin-top:0.4em"><b>Stretch, not in the total:</b> Raspberry Pi camera module, about $25.</p>
+      <div class="placeholder" style="padding:0.45em"><b>Your BOM: a real source for every line</b>Store, link and the date you checked the price.</div>
+      <div class="coach" style="width:300px"><b>Rubric 6 &middot; BOM</b>Every part from the subsystem map appears here, and the total is checked against both limits.</div>
+    </section>
+
+    <!-- 22: Roadmap + risks -->
+    <section>
+      <p class="eyebrow">6 &middot; Build Plan &middot; Roadmap and risks</p>
+      <h2>Calibration and long prints first, risky tests early</h2>
+      <table class="tighter gantt">
+        <tr><th>Spring sub-project (solo)</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th></tr>
+        <tr><td>Hello, servo: wire one servo; write <span class="svgmono">calibrate.py</span>; print the tolerance coupon</td><td class="bar"></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Print base + turntable (the 3 h 50 m part first), links, gripper; weigh every part</td><td class="bar"></td><td class="bar"></td><td></td><td></td><td></td></tr>
+        <tr><td>Assemble mechanics; wire the E-stop; teacher wiring check</td><td></td><td class="bar risk"></td><td></td><td></td><td></td></tr>
+        <tr><td>Write <span class="svgmono">motion</span>, <span class="svgmono">sensing</span>, <span class="svgmono">decide</span>; teach poses; color thresholds</td><td></td><td class="bar"></td><td class="bar"></td><td></td><td></td></tr>
+        <tr><td>Full cycle; acceptance tests; fixes</td><td></td><td></td><td class="bar"></td><td class="bar risk"></td><td></td></tr>
+        <tr><td>Stretch: camera + OpenCV; final demo; take it home</td><td></td><td></td><td></td><td></td><td class="bar"></td></tr>
+      </table>
+      <table class="tighter" style="margin-top:0.5em">
+        <tr><th>Risk (from my analysis)</th><th>Mitigation</th></tr>
+        <tr><td><b>1.</b> Elbow safety factor is only 2.7</td><td>Weigh the printed forearm and gripper in February. If they're more than 30% heavy, swap in an MG996R: the shoulder still has a safety factor of about 3.9.</td></tr>
+        <tr><td><b>2.</b> Stack-up uses 8.6 of 10 mm</td><td>Teach each bin pose on the real arm, which removes fixed errors. Run 10 placements per bin in April.</td></tr>
+        <tr><td><b>3.</b> Room light fools the color sensor</td><td>Print a shroud over the cradle, use the sensor's own LED, and set thresholds from 10 samples per color.</td></tr>
+      </table>
+      <div class="coach" style="width:300px;bottom:2px"><b>Rubric 6 &middot; Plan</b>Sub-projects in a sensible order, and risks from this pitch's own numbers (slides 15 and 17), each with a date and a specific fix.</div>
+      <aside class="notes">
+        Risk 1 check: an MG996R at the elbow adds (55 &minus; 13.4) g &times; 120 mm &asymp; 4,992 g&middot;mm, so the shoulder goes from
+        18,973 to 23,965 g&middot;mm (about 2.40 kg&middot;cm), and 9.4 &divide; 2.40 &asymp; 3.9. Generic risks like "it might break"
+        or "I might run out of time" are a 2 on criterion 6. The months are the exemplar's plan; students fit theirs to
+        the spring calendar.
+      </aside>
+    </section>
+
+    <!-- 23: Test plan + ask -->
+    <section>
+      <p class="eyebrow">6 &middot; Build Plan &middot; Test plan</p>
+      <h2>How I'll know it works</h2>
+      <table class="tighter">
+        <tr><th>#</th><th>Acceptance test</th><th>Pass if</th></tr>
+        <tr><td>1</td><td>Unplug the laptop and power-cycle the Pi; the program starts by itself</td><td>Arm goes HOME within 60 s</td></tr>
+        <tr><td>2</td><td>One cube of each color, plus a green cube</td><td>3 of 3 go to their bins; green isn't picked</td></tr>
+        <tr><td>3</td><td>Hold a 20 g cube at full reach for 30 s</td><td>Tip sags &lt; 5 mm, no servo buzzing</td></tr>
+        <tr><td>4</td><td>10 placements per bin; measure offset from center</td><td>&ge; 9 of 10 within &plusmn;10 mm</td></tr>
+        <tr><td>5</td><td>Press the E-stop mid-move; time it on video</td><td>Servos go limp &lt; 1 s; Pi stays on</td></tr>
+        <tr><td>6</td><td>30 cubes in random order, 10 per color</td><td>&ge; 27 correct</td></tr>
+        <tr><td>7</td><td>Time 10 cycles</td><td>Average &le; 10 s</td></tr>
+        <tr><td>8</td><td>Receipts and slicer totals</td><td>&le; $90, &le; 250 g, &le; 14 h, no part &gt; 4 h</td></tr>
+      </table>
+      <p class="small" style="margin-top:0.5em"><b>Done in May:</b> ChromaSort passes tests 1&ndash;8 on my desk, then goes home with me. <b>What I need:</b> <b>$83.78</b> in parts, <b>214 g</b> of PLA and <b>13 h 15 m</b> of printer time.</p>
+      <div class="coach" style="width:300px;bottom:2px"><b>Rubric 6 &middot; Tests</b>One test per criterion, each with a number that decides pass or fail. &ldquo;Done&rdquo; is specific enough to check.</div>
+    </section>
+
+    <!-- 24: Closer -->
+    <section class="cover">
+      <p class="eyebrow">PoE Midterm &middot; Tuesday, December 15</p>
+      <h1>Questions?</h1>
+      <p class="kicker-line">Expect &ldquo;walk me through it&rdquo; and &ldquo;what if&rdquo;</p>
+      <div class="rule"></div>
+      <p class="meta-line">Bring: slides (shared by Mon Dec 14, 8:00 a.m.) &middot; engineering notebook</p>
+      <aside class="notes">
+        Good "walk me through it" prompts: start at the switch and name every part the signal passes through (slide 12);
+        "what breaks if the capacitor is removed?" Good "what if" questions for this exemplar: payload 40 g (shoulder about 2.42 kg&middot;cm, SF about 3.9;
+        elbow 9,485 g&middot;mm, about 0.95 kg&middot;cm, SF about 1.9, which now fails, so the fix is the MG996R from risk 1);
+        forearm 30 mm longer (redo both tables); base gear 1:1 (range 180&deg;, but precision and speed cap lost); swap the color sensor for a camera (level 2, slide 22).
+        The strongest answer works from the student's own table, out loud, in under two minutes.
+      </aside>
+    </section>
+
+  </div>
+</div>
+
+<script src="/assets/vendor/reveal.js/dist/reveal.js"></script>
+<script src="/assets/vendor/reveal.js/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: true,
+    controls: true,
+    progress: true,
+    center: false,
+    width: 1280,
+    height: 720,
+    margin: 0.06,
+    plugins: [ RevealNotes ],
+    keyboard: { 67: function () { document.body.classList.toggle('no-coach'); } }
+  });
+</script>
+</body>
+</html>

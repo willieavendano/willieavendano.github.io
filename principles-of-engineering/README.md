@@ -58,11 +58,29 @@ Every unit closes with a build, demo, or presentation, and the engineering noteb
 
 Grading, routines, late-work and resubmission policy, and the signature page. **Signed acknowledgement due by midnight, Sunday, August 30, 2026.**
 
+## Midterm — Pitch Your Robotic Arm (Raspberry Pi 3)
+
+The midterm is a cumulative **solo research and design proposal** for the robotic arm each student will 3D-print and build for the rest of the year, controlled by their own Raspberry Pi 3, and take home at the end. Each student is their own client. The pitch starts from **at least three open-source arm projects** and answers four questions: what parts the arm needs (a bill of materials), what each part does (a subsystem map), what code it needs (a software plan), and whether it needs to run inference on the Pi, and what kind. It also uses the analysis from Units 0–2: measurable criteria, robot anatomy and a decision matrix, a torque budget with safety factors, a gear or linkage ratio, a precision stack-up, a control block diagram with a power budget, a flowchart, a roadmap, risks and a test plan. **Slides due Monday, December 14, 8:00 a.m. Pitches: Tuesday, December 15** (Thursday, December 17 is the backup day). **Bonus:** "Hello, servo" on your Pi 3.
+
+[**Project packet**](assignments/midterm-robotic-arm-pitch.html) &nbsp;·&nbsp; [**Download PDF**](assignments/midterm-robotic-arm-pitch.pdf). The packet holds the design brief, the checklist with milestone dates, the open-source research table, the subsystem map, the torque worksheet, Raspberry Pi 3 rules, the software plan, the inference decision guide, the pitch outline and the 4-level rubric.
+
+**Milestone assignments**, each with its steps, worksheets, sign-off and rubric row:
+
+- [**Milestone 1: Design Brief: You as the Client**](assignments/midterm-m1-design-brief.html) ([PDF](assignments/midterm-m1-design-brief.pdf)), due Tue Dec 1
+- [**Milestone 2: Open-Source Research**](assignments/midterm-m2-open-source-research.html) ([PDF](assignments/midterm-m2-open-source-research.pdf)), due Thu Dec 3
+- [**Milestone 3: Concept & Subsystems**](assignments/midterm-m3-concept-subsystems.html) ([PDF](assignments/midterm-m3-concept-subsystems.pdf)), due Thu Dec 3
+- [**Milestone 4: Mechanical Analysis**](assignments/midterm-m4-mechanical-analysis.html) ([PDF](assignments/midterm-m4-mechanical-analysis.pdf)), due Tue Dec 8
+- [**Milestone 5: Control, Code & Inference**](assignments/midterm-m5-control-code-inference.html) ([PDF](assignments/midterm-m5-control-code-inference.pdf)), due Tue Dec 8
+- [**Milestone 6: Build Plan**](assignments/midterm-m6-build-plan.html) ([PDF](assignments/midterm-m6-build-plan.pdf)), due Thu Dec 10
+
+**Exemplar:** [**the exemplar pitch**](slides/u2-midterm-exemplar-robotic-arm-pitch.html) ([PDF](slides/u2-midterm-exemplar-robotic-arm-pitch.pdf)) shows a Level-4 pitch for a made-up color-sorting arm, slide by slide, with coach notes tied to the rubric (press **C** to hide them in the browser version).
+
 ## Assignments
 
 | # | Title | Due Date | Links |
 |---|-------|----------|-------|
 | 0.2.3 | Project: Tolerance Analysis — “How Big Can the Battery Be?” (Google Sheets workbook: worked width example, student-built height + length loops, conclusion questions) | — | [Workbook (.xlsx)](resources/poe-023-tolerance-analysis.xlsx) |
+| Midterm | Pitch Your Robotic Arm (Raspberry Pi 3): slides due Mon Dec 14; pitches Tue Dec 15 (backup Thu Dec 17) | Dec 14–17, 2026 | [Packet](assignments/midterm-robotic-arm-pitch.html) · [PDF](assignments/midterm-robotic-arm-pitch.pdf) · [Exemplar](slides/u2-midterm-exemplar-robotic-arm-pitch.html) ([PDF](slides/u2-midterm-exemplar-robotic-arm-pitch.pdf)) |
 
 ## Notes
 

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>PoE Midterm Milestone 4 — Mechanical Analysis: Will It Hold?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>
+  /* One-off components for this project packet */
+  .grid { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 14px; }
+  .grid th, .grid td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .grid th {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft); background: var(--paper);
+  }
+  .grid td.lbl { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.45in; background: var(--paper); }
+  .grid td.fill { height: 34px; }
+  .grid td.fill.tall { height: 64px; }
+  .grid td.box { width: .55in; text-align: center; }
+  .grid tr { break-inside: avoid; page-break-inside: avoid; }
+  .grid .num { font-family: var(--mono); font-size: 8.5pt; }
+  .grid td.blank { min-width: .6in; }
+  .grid .tag {
+    font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--white); background: var(--bright); padding: 1px 5px; border-radius: 2px; white-space: nowrap;
+  }
+  .rubric td { font-size: 8.6pt; line-height: 1.35; }
+  .rubric td.crit { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.25in; font-size: 9.5pt; }
+  .rubric td.crit .src { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .06em; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; }
+  .rubric td.score { width: .45in; }
+  .big-callout {
+    background: var(--blue); color: var(--white); padding: 14px 17px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .big-callout strong { color: var(--white); }
+  .big-callout .kicker {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--pale-blue); display: block; margin-bottom: 4px;
+  }
+  .big-callout p { margin: 0 0 6px; }
+  .big-callout p:last-child { margin: 0; }
+  .fit-gate {
+    border: 2px solid var(--ink); padding: 12px 15px; margin: 14px 0; background: var(--white);
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .fit-gate .kicker { font-family: var(--display); font-weight: 700; font-size: 12pt; color: var(--ink); display: block; margin-bottom: 4px; }
+  .bonus {
+    border: 1px dashed var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .bonus .kicker { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); display: block; margin-bottom: 4px; }
+  .slides { counter-reset: s; list-style: none; padding-left: 0; }
+  .slides > li {
+    counter-increment: s; position: relative; padding: 8px 12px 8px 46px; margin: 0 0 7px;
+    background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--bright);
+    break-inside: avoid; page-break-inside: avoid; font-size: 9.75pt;
+  }
+  .slides > li::before {
+    content: counter(s); position: absolute; left: 11px; top: 8px;
+    font-family: var(--mono); font-size: 8pt; color: var(--white); background: var(--bright);
+    padding: 2px 7px; border-radius: 2px;
+  }
+  .slides .phase { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
+  .slides .shot { color: var(--navy); font-weight: 600; }
+  .slides ul { margin: 4px 0 0; padding-left: 1.1em; }
+  .slides ul li { margin-bottom: 2px; font-size: 9.25pt; }
+  .cam { font-family: var(--mono); font-size: 8pt; color: var(--bright); white-space: nowrap; }
+  .grid.compact td, .grid.compact th { padding: 3px 7px; font-size: 8.8pt; line-height: 1.3; }
+  @media (max-width: 640px) {
+    .grid, .rubric { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body.syllabus { font-size: 9.5pt; }
+    .sheet p, .sheet li { font-size: 9.5pt; }
+    .sheet li { margin-bottom: 3px; }
+    .grid td, .grid th { padding: 4px 7px; }
+    .grid td.fill { height: 26px; }
+    .slides > li { padding: 6px 10px 6px 44px; margin-bottom: 5px; }
+    .slides > li::before { top: 6px; }
+    .rubric td { font-size: 8.2pt; line-height: 1.3; }
+    .bonus, .callout, .fit-gate, .big-callout { padding: 10px 13px; margin: 10px 0; }
+    .sheet ol.evidence li { font-size: 9pt; line-height: 1.28; margin-bottom: 1px; }
+    .slides > li { padding: 3px 10px 3px 44px; margin-bottom: 3px; font-size: 9pt; }
+    .slides > li::before { top: 3px; }
+    .sheet ol.qs li { font-size: 9pt; margin-bottom: 1px; }
+    .grid td.fill.sw { height: 22px; }
+  }
+  .oss {
+    border: 3px solid var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .oss .kicker { font-family: var(--display); font-weight: 700; font-size: 13pt; color: var(--bright); display: block; margin-bottom: 4px; }
+  .oss p { margin: 0 0 6px; }
+  .oss ul { margin: 4px 0 6px; }
+  .oss p:last-child { margin: 0; }
+  .levels td:first-child { font-family: var(--mono); font-size: 8.5pt; white-space: nowrap; }
+  .draw { border: 1.5px solid var(--line); background: var(--white); margin: 6px 0 12px; position: relative; break-inside: avoid; page-break-inside: avoid; }
+  .draw .lab { position: absolute; top: 5px; left: 8px; font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  .sketches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .checks { list-style: none; padding-left: 0; }
+  .checks li::before { content: "\2610"; margin-right: 7px; color: var(--bright); }
+  .see { font-size: 9.5pt; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 14px; }
+</style>
+</head>
+<body class="syllabus">
+<div class="syl-actions">
+<a class="primary" href="midterm-m4-mechanical-analysis.pdf" download>Download PDF</a>
+<a href="midterm-robotic-arm-pitch.html">← Project packet</a>
+</div>
+<main class="sheet">
+<header class="syl-head">
+<p class="syl-eyebrow">Midterm Milestone 4 of 6 &middot; Analysis &middot; Rubric criterion 4</p>
+<h1>Mechanical Analysis: Will It Hold?</h1>
+<p class="syl-year">Principles of Engineering 2026&ndash;27 &middot; Pitch Your Robotic Arm &middot; due <strong>Tuesday, December 8</strong></p>
+</header>
+
+<div class="ps-name-row">
+<div class="field"><span class="lab">Designer</span><span class="rule"></span></div>
+<div class="field short"><span class="lab">Arm name</span><span class="rule"></span></div>
+</div>
+
+<p>A servo holding an arm out sideways is a lever problem from 1.1. This milestone proves your arm can lift its payload at full reach with margin to spare, shows what your gear train, linkage or pulley trades, and checks whether the arm can place things as accurately as your brief promises.</p>
+
+<div class="big-callout">
+<span class="kicker">Why this matters for your build</span>
+<p>The torque numbers choose your servos, and your servos set your power supply, your budget and your risk list. If an open-source arm you studied uses a certain servo, this worksheet tells you whether that servo works for <em>your</em> link lengths and payload.</p>
+</div>
+
+<h2>Steps</h2>
+<ol>
+<li><strong>Draw the worst-case pose:</strong> a side view with the arm straight out, horizontal, holding the payload. Label every mass and its distance from the shoulder.</li>
+<li><strong>Elbow first.</strong> Fill in the elbow table. The elbow servo is a mass on the shoulder's table, so you need its choice first.</li>
+<li><strong>Then the shoulder.</strong></li>
+<li><strong>Choose servos</strong> from the torque numbers. Every safety factor should be 2 or more. If one isn't, name the fix.</li>
+<li><strong>Analyze one mechanism:</strong> its ratio and what it trades.</li>
+<li><strong>Check precision</strong> with a worst-case stack-up, and list the fits you'll test first in January.</li>
+</ol>
+<div class="draw" style="height:1.6in"><span class="lab">Worst-case pose: side view, every mass and distance labeled</span></div>
+
+<h2>Torque Worksheet</h2>
+<div class="callout">
+<p><strong>How to use it.</strong> List every mass beyond the joint: links, servos mounted farther out, the gripper and the payload. Use an open-source project's published masses, the slicer's mass for printed parts, and the datasheet for servos. Measure <em>d</em> from the joint's axis to each part's center of mass. Multiply, then add up the column.</p>
+<p style="margin:0"><strong>Convert:</strong> &tau; (kg&middot;cm) = &Sigma;(m &times; d) &divide; 10,000, with m in g and d in mm. &tau; (N&middot;m) = &Sigma;(m &times; d) &times; 9.81 &times; 10<sup>&minus;6</sup>. <strong>Safety factor</strong> = rated stall torque &divide; &tau;. Use the datasheet value at the voltage you will actually supply, in the same units.</p>
+</div>
+<table class="grid">
+<tr><th>Joint: ELBOW &middot; part beyond the joint</th><th>m &middot; mass (g)</th><th>d &middot; distance from axis (mm)</th><th>m &times; d (g&middot;mm)</th><th>Source of m</th></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl" colspan="3">&Sigma;(m &times; d) &nbsp;&rarr;&nbsp; &tau; = ______ kg&middot;cm = ______ N&middot;m</td><td></td><td></td></tr>
+<tr><td class="lbl" colspan="3">Servo ______________ &middot; rated stall ______ kg&middot;cm at ______ V &nbsp;&rarr;&nbsp; safety factor ______ (&ge; 2?)</td><td colspan="2"></td></tr>
+</table><table class="grid">
+<tr><th>Joint: SHOULDER &middot; part beyond the joint</th><th>m &middot; mass (g)</th><th>d &middot; distance from axis (mm)</th><th>m &times; d (g&middot;mm)</th><th>Source of m</th></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl" colspan="3">&Sigma;(m &times; d) &nbsp;&rarr;&nbsp; &tau; = ______ kg&middot;cm = ______ N&middot;m</td><td></td><td></td></tr>
+<tr><td class="lbl" colspan="3">Servo ______________ &middot; rated stall ______ kg&middot;cm at ______ V &nbsp;&rarr;&nbsp; safety factor ______ (&ge; 2?)</td><td colspan="2"></td></tr>
+</table>
+
+<h3>Servo selection</h3>
+<table class="grid">
+<tr><th>Joint</th><th>Torque needed</th><th>Servo</th><th>Rated stall (at ___ V)</th><th>Safety factor</th><th>Mass (g)</th><th>Source</th></tr>
+<tr><td class="lbl">Base</td><td>turns, doesn't lift</td><td></td><td></td><td>&mdash;</td><td></td><td></td></tr>
+<tr><td class="lbl">Shoulder</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl">Elbow</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl">End effector</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h2 class="page-break">Mechanism</h2>
+<p>Gear train, linkage or pulley: _____________________ &nbsp; Driver: ______ teeth (or mm) &nbsp; Driven: ______ teeth (or mm) &nbsp; <strong>Ratio ______ : ______</strong></p>
+<table class="grid">
+<tr><th>Effect of the ratio</th><th>At the motor</th><th>At the joint</th><th>Does it help a criterion?</th></tr>
+<tr><td class="lbl">Torque</td><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl">Speed (&deg;/s)</td><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl">Range (&deg;)</td><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl">Smallest step (&deg;)</td><td class="fill"></td><td></td><td></td></tr>
+</table>
+
+<h3>Precision stack-up</h3>
+<p style="margin-bottom:4px">Each joint holds its angle within about &plusmn;1&deg;. Tip error = radius &times; angle in radians (&deg; &times; &pi; &divide; 180). The worst case adds them all.</p>
+<table class="grid">
+<tr><th>Joint</th><th>Angle error (&deg;)</th><th>Radius to the tip (mm)</th><th>Tip error (mm)</th></tr>
+<tr><td class="lbl">Base</td><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl">Shoulder</td><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl">Elbow</td><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl" colspan="3">Worst case (sum) &nbsp;vs.&nbsp; criterion 4 allows &plusmn;______ mm &nbsp;&rarr;&nbsp; pass?</td><td></td></tr>
+</table>
+
+<h3>Fits to test first (January)</h3>
+<p style="margin-bottom:4px">Which printed fits matter most: a bearing pocket, a servo horn, a shaft hole, a gear center distance? You'll print a small tolerance coupon with each feature at three or four sizes before any big part.</p>
+<table class="grid">
+<tr><th>Fit</th><th>Real part size (mm)</th><th>CAD sizes to try (mm)</th><th>Why it matters</th></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td></tr>
+</table>
+
+
+<h2 style="break-after:avoid;page-break-after:avoid">Sign-off: due Tuesday, December 8</h2>
+<p style="margin-bottom:4px">Bring this sheet and your notebook. A reviewer (a teacher or your classmate) checks each item, comments and signs. No signature means this milestone isn't finished yet.</p>
+<ul class="checks">
+<li>A worst-case pose diagram with every mass and distance</li><li>Completed elbow and shoulder torque tables, in kg&middot;cm and N&middot;m</li><li>Servo selection with safety factors, and a fix for any below 2</li><li>A mechanism ratio and its four effects</li><li>A precision stack-up checked against criterion 4</li><li>Three fits to test first</li>
+</ul>
+<table class="grid">
+<tr><td class="lbl">Reviewer comments</td><td class="fill tall"></td></tr>
+<tr><td class="lbl">Approved by &middot; date</td><td class="fill"></td></tr>
+</table>
+
+<div style="break-inside:avoid;page-break-inside:avoid">
+<h3>How it's scored: rubric criterion 4</h3>
+<table class="grid rubric">
+<tr><th>Criterion</th><th>4 &middot; Advanced</th><th>3 &middot; Proficient</th><th>2 &middot; Developing</th><th>1 &middot; Beginning</th><th>Score</th></tr>
+<tr><td class="crit">4. Mechanical Analysis<span class="src">Torque &middot; mechanism &middot; 1.1 &middot; 1.2 &middot; 0.2</span></td>
+<td>Every loaded joint has a complete torque worksheet at the true worst-case pose, with masses from real sources and correct units. Every servo has a safety factor of 2 or more, or the shortfall is identified with a fix. The mechanism's ratio is correct and its trade-offs are explained with numbers. A precision stack-up is checked against criterion 4.</td>
+<td>Torque is calculated for the shoulder and elbow with minor errors. Servos are chosen from those numbers. A mechanism is included with a correct ratio.</td>
+<td>Torque is calculated for one joint only, uses the wrong pose, or has unit errors. Servos are chosen without comparing them to the torque. The mechanism has no ratio.</td>
+<td>No torque analysis. Servos are chosen by guess.</td><td class="score"></td></tr>
+</table>
+</div>
+<p class="see"><strong>Where it goes in your pitch:</strong> slides 10&ndash;11 of the pitch outline in the <a href="midterm-robotic-arm-pitch.html">project packet</a>. <strong>See it done:</strong> <a href="../slides/u2-midterm-exemplar-robotic-arm-pitch.html#/13">exemplar slides 14&ndash;17</a> (<a href="../slides/u2-midterm-exemplar-robotic-arm-pitch.pdf">PDF</a>). Use the exemplar for structure, not content.</p>
+</main>
+<p class="syl-foot">PoE &middot; Midterm Milestone 4 &middot; Mechanical Analysis: Will It Hold? &middot; class.avendano.xyz</p>
+</body>
+</html>

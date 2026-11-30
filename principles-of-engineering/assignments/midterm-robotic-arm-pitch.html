@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>PoE Midterm — Pitch Your Robotic Arm (Raspberry Pi 3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>
+  /* One-off components for this project packet */
+  .grid { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 14px; }
+  .grid th, .grid td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .grid th {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft); background: var(--paper);
+  }
+  .grid td.lbl { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.45in; background: var(--paper); }
+  .grid td.fill { height: 34px; }
+  .grid td.fill.tall { height: 64px; }
+  .grid td.box { width: .55in; text-align: center; }
+  .grid tr { break-inside: avoid; page-break-inside: avoid; }
+  .grid .num { font-family: var(--mono); font-size: 8.5pt; }
+  .grid td.blank { min-width: .6in; }
+  .grid .tag {
+    font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--white); background: var(--bright); padding: 1px 5px; border-radius: 2px; white-space: nowrap;
+  }
+  .rubric td { font-size: 8.6pt; line-height: 1.35; }
+  .rubric td.crit { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.25in; font-size: 9.5pt; }
+  .rubric td.crit .src { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .06em; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; }
+  .rubric td.score { width: .45in; }
+  .big-callout {
+    background: var(--blue); color: var(--white); padding: 14px 17px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .big-callout strong { color: var(--white); }
+  .big-callout .kicker {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--pale-blue); display: block; margin-bottom: 4px;
+  }
+  .big-callout p { margin: 0 0 6px; }
+  .big-callout p:last-child { margin: 0; }
+  .fit-gate {
+    border: 2px solid var(--ink); padding: 12px 15px; margin: 14px 0; background: var(--white);
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .fit-gate .kicker { font-family: var(--display); font-weight: 700; font-size: 12pt; color: var(--ink); display: block; margin-bottom: 4px; }
+  .bonus {
+    border: 1px dashed var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .bonus .kicker { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); display: block; margin-bottom: 4px; }
+  .slides { counter-reset: s; list-style: none; padding-left: 0; }
+  .slides > li {
+    counter-increment: s; position: relative; padding: 8px 12px 8px 46px; margin: 0 0 7px;
+    background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--bright);
+    break-inside: avoid; page-break-inside: avoid; font-size: 9.75pt;
+  }
+  .slides > li::before {
+    content: counter(s); position: absolute; left: 11px; top: 8px;
+    font-family: var(--mono); font-size: 8pt; color: var(--white); background: var(--bright);
+    padding: 2px 7px; border-radius: 2px;
+  }
+  .slides .phase { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
+  .slides .shot { color: var(--navy); font-weight: 600; }
+  .slides ul { margin: 4px 0 0; padding-left: 1.1em; }
+  .slides ul li { margin-bottom: 2px; font-size: 9.25pt; }
+  .cam { font-family: var(--mono); font-size: 8pt; color: var(--bright); white-space: nowrap; }
+  .grid.compact td, .grid.compact th { padding: 3px 7px; font-size: 8.8pt; line-height: 1.3; }
+  @media (max-width: 640px) {
+    .grid, .rubric { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body.syllabus { font-size: 9.5pt; }
+    .sheet p, .sheet li { font-size: 9.5pt; }
+    .sheet li { margin-bottom: 3px; }
+    .grid td, .grid th { padding: 4px 7px; }
+    .grid td.fill { height: 26px; }
+    .slides > li { padding: 6px 10px 6px 44px; margin-bottom: 5px; }
+    .slides > li::before { top: 6px; }
+    .rubric td { font-size: 8.2pt; line-height: 1.3; }
+    .bonus, .callout, .fit-gate, .big-callout { padding: 10px 13px; margin: 10px 0; }
+    .sheet ol.evidence li { font-size: 9pt; line-height: 1.28; margin-bottom: 1px; }
+    .slides > li { padding: 3px 10px 3px 44px; margin-bottom: 3px; font-size: 9pt; }
+    .slides > li::before { top: 3px; }
+    .sheet ol.qs li { font-size: 9pt; margin-bottom: 1px; }
+    .grid td.fill.sw { height: 22px; }
+  }
+  .oss {
+    border: 3px solid var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .oss .kicker { font-family: var(--display); font-weight: 700; font-size: 13pt; color: var(--bright); display: block; margin-bottom: 4px; }
+  .oss p { margin: 0 0 6px; }
+  .oss ul { margin: 4px 0 6px; }
+  .oss p:last-child { margin: 0; }
+  .levels td:first-child { font-family: var(--mono); font-size: 8.5pt; white-space: nowrap; }
+</style>
+</head>
+<body class="syllabus">
+<div class="syl-actions">
+<a class="primary" href="midterm-robotic-arm-pitch.pdf" download>Download PDF</a>
+<a href="../">← Principles of Engineering</a>
+</div>
+<main class="sheet">
+<header class="syl-head">
+<p class="syl-eyebrow">Midterm Project &middot; Cumulative &middot; Units 0&ndash;2</p>
+<h1>Pitch Your Robotic Arm: The Research and Design Proposal for Your Spring Build</h1>
+<p class="syl-year">Principles of Engineering 2026&ndash;27 &middot; slides due <strong>Monday, December 14, 8:00 a.m.</strong> &middot; pitches <strong>Tuesday, December 15</strong> &middot; Block 1, 8:13&ndash;9:33</p>
+</header>
+
+<div class="ps-name-row">
+<div class="field"><span class="lab">Designer</span><span class="rule"></span></div>
+<div class="field short"><span class="lab">Arm name</span><span class="rule"></span></div>
+</div>
+
+<p>For the rest of the year you will design, 3D-print and build <strong>your own robotic arm, controlled by a Raspberry Pi 3</strong>. The Pi 3 is a gift: it's yours. When the year ends, the arm goes home with you. Your midterm is the pitch for that arm. Before you print a single part, you research how other people have built arms, decide what yours will do, and explain how every part of it will work. An idea is a sketch. A proposal names every part, explains its job, shows the numbers and lays out the plan. The midterm asks for a proposal.</p>
+
+<div class="big-callout">
+<span class="kicker">Read this first</span>
+<p><strong>The Design Brief and the Project Checklist are the framework for this midterm.</strong> They determine what goes in your pitch and what the rubric scores.</p>
+<p>Each checklist row (Define &rarr; Open-Source Research &rarr; Concept &amp; Subsystems &rarr; Mechanical Analysis &rarr; Control, Code &amp; Inference &rarr; Build Plan) becomes a section of your slides, and each one is a rubric criterion. If your brief and checklist are complete and signed off, your pitch already has an outline.</p>
+</div>
+
+<h2>The Challenge</h2>
+<p>Factories, labs, kitchens and hospitals use robotic arms for jobs that are repetitive, precise or dangerous. Yours is a desk-sized arm for a job <strong>you</strong> want done. Design it, research it, analyze it with the tools from Units 0&ndash;2, and pitch it to a review board (Mr. Avendano and your classmate) as the arm you will build this spring.</p>
+<ul>
+<li><strong>Solo, and yours to keep.</strong> Everyone designs and builds their own arm. Your midterm grade is yours alone.</li>
+<li><strong>You are the client.</strong> Design the arm you want. Where will it live? What should it do on day one? What do you want to learn by building it? Your classmate interviews you, and your answers become the criteria.</li>
+<li><strong>Given hardware:</strong> your <strong>Raspberry Pi 3</strong> as the controller, programmed in Python. Actuators are hobby servos (or another actuator you justify), and the structural parts are 3D-printed.</li>
+<li><strong>Research first.</strong> Your pitch has to answer four questions with evidence: <strong>What parts do I need, and why?</strong> (the bill of materials) <strong>What does each part do?</strong> (the subsystem map) <strong>What code do I need to write?</strong> (the software plan) <strong>Do I need to run inference on the Pi, and if so, what kind?</strong> (the inference decision)</li>
+<li><strong>Proposal, not product.</strong> Nothing has to exist by December. Every number on your slides must come from your own analysis, a datasheet or project page you cite, or a measurement you made.</li>
+<li><strong>Not a PLTW project:</strong> this is our own cumulative midterm. It draws on the PLTW lessons listed after the checklist, so use your notebook from those lessons.</li>
+</ul>
+
+<div class="oss">
+<span class="kicker">Start with open source. This is required.</span>
+<p>Engineers almost never start from a blank page. Hundreds of people have already built and published desk robot arms, with their CAD files, parts lists, wiring and code. <strong>Before you sketch anything, find and study at least three open-source robotic arm projects.</strong></p>
+<ul>
+<li><strong>At least one</strong> must be controlled by a Raspberry Pi.</li>
+<li><strong>At least one</strong> must use a camera, computer vision or machine learning (any controller).</li>
+<li>For each one, fill in a column of the <strong>Open-Source Research</strong> table: link, license, robot anatomy, parts and cost, code, and what you will borrow and change.</li>
+</ul>
+<p><strong>Names to start your search:</strong> EEZYbotArm MK2 &middot; MeArm and MeArm Pi &middot; BCN3D Moveo &middot; Thor &middot; SO-ARM100 / SO-101 (Hugging Face LeRobot) &middot; Arctos &middot; PAROL6. <strong>Places to look:</strong> GitHub, Printables, Thingiverse, Hackaday.io, Instructables. You're not limited to this list.</p>
+<p><strong>Borrowing is encouraged, if you credit it.</strong> You may remix printed parts and reuse code from these projects. Follow each project's license, credit it on your slides and in your code, and make the analysis your own: their arm was not designed for your servos, your payload or your task.</p>
+</div>
+
+<div class="fit-gate">
+<span class="kicker">The real test: can you explain how it works?</span>
+A review board approves proposals whose designers understand them. During your Q&amp;A, expect two kinds of question. <strong>&ldquo;Walk me through it&rdquo;:</strong> <em>&ldquo;Your arm is at home. What happens, part by part, from the moment the object arrives until it's put down?&rdquo;</em> <strong>&ldquo;What if&rdquo;:</strong> <em>&ldquo;What if the payload doubles?&rdquo; &ldquo;What if you swap the color sensor for a camera?&rdquo;</em> Answer from your own subsystem map, torque table and software plan. An honest &ldquo;my elbow servo only has a safety factor of 1.4, so here is my fix&rdquo; scores higher than a slide of numbers you can't explain.
+</div>
+
+<h2>Calendar &amp; Milestones</h2>
+<p>A teacher signs each checklist row once it's done. No signature means that work isn't finished yet. Unit 2 lessons continue alongside, so plan most of this as homework and notebook time.</p>
+<table class="grid compact">
+<tr><th>Due</th><th>Checklist milestone</th><th>Bring for sign-off</th></tr>
+<tr><td class="num">Thu Nov 19</td><td>Launch</td><td>Your Pi 3. Start an &ldquo;arm wish list&rdquo; in your notebook and start the open-source hunt.</td></tr>
+<tr><td class="num">Tue Dec 1</td><td>1 &middot; Define (you as the client)</td><td>Design brief with your own measurable criteria. Notes from your classmate's interview of you: the questions, your answers and what each one changed.</td></tr>
+<tr><td class="num">Thu Dec 3</td><td>2 + 3 &middot; Open-Source Research; Concept &amp; Subsystems</td><td>Open-Source Research table for three or more projects. Three or more concept sketches, a weighted decision matrix, a layout and a first subsystem map.</td></tr>
+<tr><td class="num">Tue Dec 8</td><td>4 + 5 &middot; Design review</td><td>Torque worksheet for every loaded joint, servo selection, mechanism ratio. Block diagram, power budget, pin map, flowchart, software plan and inference decision.</td></tr>
+<tr><td class="num">Thu Dec 10</td><td>6 &middot; Build Plan</td><td>Material choice, print budget, bill of materials with sources, spring roadmap, risks and test plan.</td></tr>
+<tr><td class="num">Mon Dec 14</td><td>Final prep</td><td><strong>All slides shared by 8:00 a.m.</strong> Rehearse in class and get feedback.</td></tr>
+<tr><td class="num"><strong>Tue Dec 15</strong></td><td><strong>MIDTERM: the pitch</strong></td><td>Slides and your engineering notebook. Thursday, December 17 is the backup pitch day and the notebook audit.</td></tr>
+</table>
+
+<p><strong>Milestone assignments.</strong> Each milestone has its own sheet with steps, worksheets, a sign-off box and its rubric row. The worksheets in this packet are the same ones.</p>
+<ul style="columns:2;column-gap:24px">
+<li><a href="midterm-m1-design-brief.html">M1 · Design Brief: You as the Client</a> &middot; <a href="midterm-m1-design-brief.pdf">PDF</a> &middot; due Tue Dec 1</li>
+<li><a href="midterm-m2-open-source-research.html">M2 · Open-Source Research</a> &middot; <a href="midterm-m2-open-source-research.pdf">PDF</a> &middot; due Thu Dec 3</li>
+<li><a href="midterm-m3-concept-subsystems.html">M3 · Concept &amp; Subsystems</a> &middot; <a href="midterm-m3-concept-subsystems.pdf">PDF</a> &middot; due Thu Dec 3</li>
+<li><a href="midterm-m4-mechanical-analysis.html">M4 · Mechanical Analysis</a> &middot; <a href="midterm-m4-mechanical-analysis.pdf">PDF</a> &middot; due Tue Dec 8</li>
+<li><a href="midterm-m5-control-code-inference.html">M5 · Control, Code &amp; Inference</a> &middot; <a href="midterm-m5-control-code-inference.pdf">PDF</a> &middot; due Tue Dec 8</li>
+<li><a href="midterm-m6-build-plan.html">M6 · Build Plan</a> &middot; <a href="midterm-m6-build-plan.pdf">PDF</a> &middot; due Thu Dec 10</li>
+</ul>
+
+<!-- ============ DESIGN BRIEF ============ -->
+<h2>Design Brief</h2>
+<p>Complete this brief yourself. The starting criteria are given. <strong>You decide the task, fill in the blanks with numbers, write the design statement, and add measurable criteria.</strong> Your pitch opens with this page, and rubric criterion 1 scores it.</p>
+<table class="grid">
+<tr><td class="lbl">Client</td><td class="fill"><em>You. Record your classmate's interview of you: where the arm will live, what it should do, who else will be around it, and what you want to learn.</em></td></tr>
+<tr><td class="lbl">Designer</td><td class="fill"></td></tr>
+<tr><td class="lbl">The task</td><td class="fill"><em>One sentence: what the arm picks up or does, where, and how it decides.</em></td></tr>
+<tr><td class="lbl">Problem statement</td><td class="fill tall"><strong>What do you want the arm to do? Where will it work? Why does it matter to you?</strong> Include what you want to learn by building it.</td></tr>
+<tr><td class="lbl">Design statement</td><td class="fill tall"><em>In two or three sentences: what you will deliver on December 15 (the proposal), what version 1 of the arm will do by the end of the year, and what a stretch version would add.</em></td></tr>
+<tr><td class="lbl">Criteria (given)</td><td>
+<ol style="margin:0;padding-left:1.2em">
+<li><strong>Controlled by your Raspberry Pi 3</strong> running a Python program you write.</li>
+<li><strong>Robot anatomy:</strong> at least <strong>3 degrees of freedom plus an end effector</strong>, and at least one <strong>sensor whose reading changes what the arm does</strong>.</li>
+<li><strong>Strong enough:</strong> carries a payload of ____ g at a reach of ____ mm. At the worst-case pose, every loaded joint has a <strong>safety factor of at least 2</strong> against the actuator's rated stall torque.</li>
+<li><strong>Precise enough:</strong> places the payload within &plusmn;____ mm of its target in ____ of 10 trials.</li>
+<li><strong>Safe:</strong> an emergency stop cuts actuator power without turning off the Pi. Actuators never draw power from the Pi's pins. Pinch points are guarded or the arm's speed is limited in software.</li>
+</ol></td></tr>
+<tr><td class="lbl">Criteria (yours)</td><td>
+<p style="margin:0 0 4px"><em>Add at least three <strong>measurable</strong> criteria from your own needs: cycle time, sorting accuracy, cost, noise, footprint, what it can recognize, and so on.</em></p>
+6. ______________________________________________________________________<br><br>
+7. ______________________________________________________________________<br><br>
+8. ______________________________________________________________________</td></tr>
+<tr><td class="lbl">Constraints</td><td>
+<strong>Time:</strong> design review <strong>Tue, Dec 8</strong>. Slides due <strong>Mon, Dec 14, 8:00 a.m.</strong> Pitch <strong>Tue, Dec 15</strong>. The build runs through the spring, alongside the rest of the course.<br>
+<strong>Budget:</strong> no more than <strong>$100 in parts</strong> beyond your Pi 3, with a bill of materials that has real prices and sources.<br>
+<strong>Production:</strong> no more than <strong>300 g of PLA and 16 hours of total print time</strong> per arm, and <strong>no single part over 4 hours</strong>. The base fits within <strong>250 &times; 250 mm</strong>.<br>
+<strong>Safety:</strong> payload no heavier than <strong>100 g</strong>. No blades, heat or liquids as end effectors. No homemade mains wiring: power comes from an enclosed commercial supply.</td></tr>
+<tr><td class="lbl">Deliverables</td><td>Proposal: interview notes &middot; Open-Source Research table for three or more projects &middot; three or more concept sketches &middot; a weighted decision matrix &middot; a layout &middot; a subsystem map &middot; a torque worksheet with servo selection &middot; a mechanism ratio &middot; a control block diagram, pin map and power budget &middot; a flowchart &middot; a software plan &middot; an inference decision &middot; a material choice and print budget &middot; a bill of materials &middot; a spring roadmap &middot; a risk register &middot; a test plan &middot; <strong>the pitch</strong>.</td></tr>
+</table>
+
+<!-- ============ CHECKLIST ============ -->
+<h2>Project Checklist</h2>
+<p>Each row is <strong>one section of your pitch</strong> and <strong>one rubric criterion</strong>. Have a reviewer (a teacher or your classmate) comment and approve each row before its due date.</p>
+<div class="ps-name-row">
+<div class="field"><span class="lab">Reviewer</span><span class="rule"></span></div>
+<div class="field short"><span class="lab">Date</span><span class="rule"></span></div>
+</div>
+<table class="grid">
+<tr><th style="width:1.35in">Project phase</th><th>Contents (evidence you will show)</th><th style="width:1.5in">Reviewer comments</th><th class="box">Approved</th></tr>
+<tr><td class="lbl">1 &middot; Define: you as the client</td><td>Completed design brief with every blank filled and three added measurable criteria &middot; <span class="cam">[notes]</span> your classmate's interview of you: questions, answers and what each changed &middot; version 1 versus stretch goals</td><td></td><td class="box">&#9744;</td></tr>
+<tr><td class="lbl">2 &middot; Open-Source Research</td><td><span class="cam">[images]</span> three or more open-source arms, each with link, license, anatomy, parts, cost and code &middot; at least one on a Pi, at least one with vision or ML &middot; what you borrow and what you change, with credit</td><td></td><td class="box">&#9744;</td></tr>
+<tr><td class="lbl">3 &middot; Concept &amp; Subsystems</td><td><span class="cam">[photos]</span> three or more concept sketches with different configurations or end effectors &middot; weighted decision matrix &middot; <span class="cam">[layout]</span> link lengths and work envelope &middot; <strong>subsystem map:</strong> every part, its job and what it connects to</td><td></td><td class="box">&#9744;</td></tr>
+<tr><td class="lbl">4 &middot; Mechanical Analysis</td><td><span class="cam">[diagram]</span> side view at the worst-case pose &middot; <strong>torque worksheet</strong> for every loaded joint &middot; servo selection with safety factors &middot; one mechanism (gear train, linkage or pulley): ratio and what it trades &middot; precision stack-up</td><td></td><td class="box">&#9744;</td></tr>
+<tr><td class="lbl">5 &middot; Control, Code &amp; Inference</td><td><span class="cam">[diagram]</span> block diagram with power paths and the E-stop &middot; pin map &middot; power budget &middot; <span class="cam">[flowchart]</span> one full task cycle &middot; <strong>software plan</strong> &middot; <strong>inference decision</strong></td><td></td><td class="box">&#9744;</td></tr>
+<tr><td class="lbl">6 &middot; Build Plan</td><td>Material choice with data &middot; print budget (g, hours, longest part) &middot; <strong>bill of materials</strong> with prices and sources &middot; spring roadmap of sub-projects &middot; top three risks with mitigations &middot; one acceptance test per criterion</td><td></td><td class="box">&#9744;</td></tr>
+</table>
+
+<h3>Required evidence: no image, no credit for that row</h3>
+<p style="margin-bottom:4px">Build these as you go, not the night before. Each one also belongs in your engineering notebook.</p>
+<ol class="evidence" style="margin-top:0">
+<li><strong>Interview notes:</strong> a photo of the notebook page, with your classmate's name and the date.</li>
+<li><strong>Open-source projects:</strong> an image of each arm with its link and license, next to your research column.</li>
+<li><strong>Concept sketches:</strong> a clear photo of every sketch (at least three), with link lengths labeled.</li>
+<li><strong>Decision matrix:</strong> the completed, weighted matrix as a table or a notebook photo.</li>
+<li><strong>Subsystem map:</strong> a table or diagram you made, where every BOM part appears.</li>
+<li><strong>Worst-case pose diagram and torque worksheet:</strong> side view with every mass and distance, and the worksheet for each loaded joint.</li>
+<li><strong>Block diagram and flowchart:</strong> drawn by you (paper, Google Drawings or similar), not copied.</li>
+<li><strong>Software plan and inference decision:</strong> your module table, and the inference level you chose with your reasons.</li>
+<li><strong>Bill of materials:</strong> every part with quantity, price, source and the date you checked the price.</li>
+</ol>
+
+<h3 style="break-after:avoid;page-break-after:avoid">What this midterm covers</h3>
+<p style="margin-bottom:4px">The pitch is cumulative: every lesson since August shows up in it, and each one feeds a rubric criterion.</p>
+<table class="grid compact">
+<tr><th style="width:1.9in">Lesson</th><th>Where it shows up in your pitch</th><th style="width:.75in">Rubric</th></tr>
+<tr><td>0.1 Engineering Design Process</td><td>Design brief, checklist order, measurable criteria, decision matrix, roadmap and test plan</td><td class="num">1 &middot; 3 &middot; 6</td></tr>
+<tr><td>0.2 Collaborative Modeling (0.2.3 Tolerance Analysis)</td><td>Layout with link lengths; worst-case precision stack-up; the fits you will test first</td><td class="num">3 &middot; 4</td></tr>
+<tr><td>0.3 Material Choice and Testing</td><td>Material chosen from test data, not habit</td><td class="num">6</td></tr>
+<tr><td>0.4 Designing a Shoe for You</td><td>Designing for one user, who is you this time: an interview and criteria that come from your needs</td><td class="num">1</td></tr>
+<tr><td>1.1 Simple and Compound Machines</td><td>Torque = force &times; distance at every joint; gripper force; lever thinking</td><td class="num">4</td></tr>
+<tr><td>1.2 Mechanisms</td><td>At least one gear train, linkage or pulley, with its ratio and what it trades</td><td class="num">4</td></tr>
+<tr><td>2.1 Introduction to Robotics</td><td>Robot anatomy in your open-source research, your subsystem map and your block diagram</td><td class="num">2 &middot; 3 &middot; 5</td></tr>
+<tr><td>2.2 Robots in Action</td><td>A sensor reading that changes what the arm does; a flowchart; the code and inference plan</td><td class="num">5</td></tr>
+</table>
+
+<!-- ============ RESEARCH WORKSHEETS ============ -->
+<h2 class="page-break">Open-Source Research</h2>
+<p>One column per project. Read the project's page, its parts list, its wiring and its code, not just the photos. The last two rows are the point: what will you take, and what will you change for <em>your</em> arm?</p>
+<table class="grid">
+<tr><th style="width:1.35in"></th><th>Project 1</th><th>Project 2</th><th>Project 3</th></tr>
+<tr><td class="lbl">Name, link, author</td><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl">License</td><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl">DOF + end effector</td><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl">Actuators</td><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl">Controller + code</td><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl">Sensors, vision, inference</td><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl">Parts cost + print</td><td class="fill"></td><td></td><td></td></tr>
+<tr><td class="lbl">I'll borrow</td><td class="fill tall"></td><td></td><td></td></tr>
+<tr><td class="lbl">I'll change, and why</td><td class="fill tall"></td><td></td><td></td></tr>
+</table>
+
+<h3>Subsystem map: what does each part do?</h3>
+<p>Every part in your bill of materials appears in exactly one row. If you can't say what a part's job is, you don't need it yet, or you haven't finished researching it.</p>
+<table class="grid">
+<tr><th style="width:1.2in">Subsystem</th><th>Parts</th><th>Its job</th><th>Talks to / connects to</th><th>Powered by</th></tr>
+<tr><td class="lbl">Brain</td><td class="fill"></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl">Senses</td><td class="fill"></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl">Muscles</td><td class="fill"></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl">Hand</td><td class="fill"></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl">Power + safety</td><td class="fill"></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl">Structure</td><td class="fill"></td><td></td><td></td><td></td></tr>
+</table>
+
+<!-- ============ TORQUE ============ -->
+<h2 class="page-break">Torque Worksheet</h2>
+<p>A servo holding an arm out sideways is a lever problem from 1.1. Every mass beyond the joint pulls down at some distance from it, and the servo has to supply the total torque. <strong>The worst case is the arm held straight out, horizontal, carrying the payload.</strong> Fill in one table for each joint that lifts something (usually the shoulder and the elbow). The base turns sideways and doesn't lift the arm against gravity, so it doesn't need a table.</p>
+<div class="callout">
+<p><strong>How to use it.</strong> List every mass beyond the joint: links, servos mounted farther out, the gripper and the payload. Use an open-source project's published masses, the slicer's mass for printed parts, and the datasheet for servos. Measure <em>d</em> from the joint's axis to each part's center of mass. Multiply, then add up the column.</p>
+<p style="margin:0"><strong>Convert:</strong> &tau; (kg&middot;cm) = &Sigma;(m &times; d) &divide; 10,000, with m in g and d in mm. &tau; (N&middot;m) = &Sigma;(m &times; d) &times; 9.81 &times; 10<sup>&minus;6</sup>. <strong>Safety factor</strong> = rated stall torque &divide; &tau;. Use the datasheet value at the voltage you will actually supply, in the same units.</p>
+</div>
+<table class="grid">
+<tr><th>Joint: ____________ &middot; part beyond the joint</th><th>m &middot; mass (g)</th><th>d &middot; distance from axis (mm)</th><th>m &times; d (g&middot;mm)</th><th>Source of m</th></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl" colspan="3">&Sigma;(m &times; d) &nbsp;&rarr;&nbsp; &tau; = ______ kg&middot;cm = ______ N&middot;m</td><td></td><td></td></tr>
+<tr><td class="lbl" colspan="3">Servo ______________ &middot; rated stall ______ kg&middot;cm at ______ V &nbsp;&rarr;&nbsp; safety factor ______ (&ge; 2?)</td><td colspan="2"></td></tr>
+</table>
+<p style="font-size:9.5pt">Make a copy of this table for each loaded joint. Work from the outside in: do the elbow first, because the elbow servo becomes one of the masses on the shoulder's table.</p>
+
+<h3>Know your controller: Raspberry Pi 3 rules</h3>
+<ul>
+<li><strong>What it is:</strong> a small Linux computer with a 4-core ARM Cortex-A53 processor, 1 GB of RAM, Wi-Fi, four USB ports, a camera (CSI) connector and 40 GPIO pins. It has no machine-learning accelerator.</li>
+<li><strong>3.3 V logic.</strong> The GPIO pins are 3.3 V and are <strong>not 5 V tolerant</strong>. Never connect a 5 V signal to a GPIO pin.</li>
+<li><strong>Never power servos from the Pi.</strong> Servos get their own 5&ndash;6 V supply, sized from your power budget. Connect that supply's ground to the Pi's ground (a common ground), or the control signals won't work. Some open-source arms skip this with tiny servos. Check whether yours can.</li>
+<li><strong>Use a servo driver.</strong> The Pi makes jittery software PWM, and it only has two hardware PWM channels. A PCA9685 16-channel driver board talks to the Pi over I<sup>2</sup>C (GPIO2 = SDA, GPIO3 = SCL) and gives every servo a steady signal.</li>
+<li><strong>Power budget:</strong> add up the stall current of every servo that can be loaded at once. Choose a supply rated at least 25% above that total. The Pi itself uses its own 5.1 V, 2.5 A supply.</li>
+<li><strong>Software:</strong> Python 3 with the <span class="cam">gpiozero</span> library for buttons and switches, and <span class="cam">adafruit-circuitpython-servokit</span> for a PCA9685.</li>
+</ul>
+
+<!-- ============ CODE + INFERENCE ============ -->
+<h2 class="page-break">Software Plan</h2>
+<p>You won't write the program until spring, but you need to know what it has to do. Break it into modules, one job each. For each module, name the library and the open-source code you'll learn from. A typical arm needs about five: <strong>setup and calibration</strong> (servo pulse limits, home pose), <strong>motion</strong> (move a joint at a capped speed), <strong>sensing</strong> (read and clean up the sensor), <strong>decision</strong> (turn a reading into an action), and the <strong>main loop</strong> (the flowchart, plus starting on power-up).</p>
+<table class="grid">
+<tr><th style="width:1.3in">Module</th><th>Its job</th><th style="width:1.4in">Library</th><th style="width:1.6in">Learned or borrowed from</th></tr>
+<tr><td class="fill sw"></td><td></td><td></td><td></td></tr>
+<tr><td class="fill sw"></td><td></td><td></td><td></td></tr>
+<tr><td class="fill sw"></td><td></td><td></td><td></td></tr>
+<tr><td class="fill sw"></td><td></td><td></td><td></td></tr>
+<tr><td class="fill sw"></td><td></td><td></td><td></td></tr>
+</table>
+
+<h3>Inference decision: does your arm need to run a model on the Pi?</h3>
+<p><strong>Inference</strong> means running a trained model on new data to make a decision, like a camera image going in and &ldquo;red brick, top left&rdquo; coming out. Many good arms don't need it. <strong>Climb only as high as your criteria require</strong>, and say why you stopped there.</p>
+<table class="grid compact levels">
+<tr><th>Level</th><th>What makes the decision</th><th>Examples</th><th>What it costs on a Pi 3</th></tr>
+<tr><td>0 &middot; None</td><td>A fixed sequence, or a person pressing buttons</td><td>Play back taught poses; joystick control</td><td>Nothing. But criterion 2 needs a sensor, so you can't stop here.</td></tr>
+<tr><td>1 &middot; Sensor rules</td><td>If/else on a sensor reading</td><td>Color sensor thresholds, limit switch, distance sensor</td><td>Almost no computing. You set the thresholds from your own samples.</td></tr>
+<tr><td>2 &middot; Classic vision</td><td>Hand-written rules on camera images</td><td>OpenCV color masks and contours; ArUco markers to find positions</td><td>A camera module. Runs live at low resolution. Sensitive to lighting. No training data.</td></tr>
+<tr><td>3 &middot; ML on the Pi</td><td>A trained model, running on the Pi</td><td>A TensorFlow Lite image classifier or object detector; hand tracking</td><td>Published benchmarks put small, quantized object detectors at about <strong>1&ndash;4 frames per second</strong> on a Pi 3. The arm has to stop, look, then move. You need a pretrained model or your own labeled images.</td></tr>
+<tr><td>4 &middot; Offload</td><td>A model running on a laptop or server</td><td>Pi streams the camera and a laptop sends back commands; learned policies like LeRobot's</td><td>Fast models, but the arm only works when the other computer and the network are there.</td></tr>
+</table>
+<p style="margin-bottom:4px"><strong>Answer on your inference slide:</strong></p>
+<ol class="qs" style="margin-top:0">
+<li>What decision does your arm make, and what input does it need to make it?</li>
+<li>What is the lowest level that meets your criteria? Why not one level lower?</li>
+<li>Level 2 or higher: what camera, what resolution, how many decisions per second you need, and how many the Pi 3 can deliver (cite a benchmark or measure it). How will you handle lighting?</li>
+<li>Level 3 or higher: which model, where it comes from, what images it needs, and how you'll test its accuracy.</li>
+<li>What is your stretch level for later in the year, and what would it add to the BOM?</li>
+</ol>
+
+
+<!-- ============ PITCH ============ -->
+<h2 class="page-break">The Pitch: Tuesday, December 15</h2>
+<p><strong>10 minutes plus 5 minutes of questions.</strong> Plan on 16&ndash;19 slides. The slides follow the brief and checklist in order, because the rubric is scored in that order. Slides are due Monday, December 14 at 8:00 a.m. Thursday, December 17 is the backup day.</p>
+<ol class="slides">
+<li><span class="shot">Title</span><span class="phase">open</span> Arm name, one-sentence pitch, your name, and a picture of the concept.</li>
+<li><span class="shot">Me as the client</span><span class="phase">Define</span> Problem and design statements, and what your classmate's interview changed.</li>
+<li><span class="shot">Criteria and constraints</span><span class="phase">Define</span> All eight criteria with your numbers highlighted and weights shown.</li>
+<li><span class="shot">Open-source research</span><span class="phase">Research</span> Three or more projects with anatomy, license, parts and code.</li>
+<li><span class="shot">What I borrow, what I change</span><span class="phase">Research</span> With credit, and the reason for every change.</li>
+<li><span class="shot">Concept sketches</span><span class="phase">Concept</span> Three or more really different configurations. Where you used Occam's Razor.</li>
+<li><span class="shot">Decision matrix</span><span class="phase">Concept</span> Weighted matrix and a justification that admits where the winner loses.</li>
+<li><span class="shot">The layout</span><span class="phase">Concept</span> Side or top view with link lengths and the work envelope.</li>
+<li><span class="shot">How it works: the subsystem map</span><span class="phase">Concept</span> Every part and its job. Walk through one cycle, part by part.</li>
+<li><span class="shot">Torque budget and servo selection</span><span class="phase">Analysis</span> Worksheet totals per joint, chosen servos, safety factors.</li>
+<li><span class="shot">Mechanism and precision</span><span class="phase">Analysis</span> Your gear train, linkage or pulley: the ratio, what it trades, and the precision stack-up.</li>
+<li><span class="shot">Control system</span><span class="phase">Control</span> Block diagram with power paths and E-stop, pin map, power budget.</li>
+<li><span class="shot">Behavior</span><span class="phase">Control</span> Flowchart of one task cycle. Point to where the sensor changes what happens.</li>
+<li><span class="shot">The code</span><span class="phase">Code</span> Software plan: modules, libraries, and the open-source code you'll learn from.</li>
+<li><span class="shot">Inference decision</span><span class="phase">Inference</span> The level you chose, with numbers, and your stretch level.</li>
+<li><span class="shot">Making it</span><span class="phase">Build Plan</span> Material choice and print budget.</li>
+<li><span class="shot">Bill of materials</span><span class="phase">Build Plan</span> Every part, price and source, with the total against the $100 limit.</li>
+<li><span class="shot">Roadmap and risks</span><span class="phase">Build Plan</span> The spring sub-projects in order, and the three biggest risks with mitigations.</li>
+<li><span class="shot">Test plan</span><span class="phase">Build Plan</span> One acceptance test per criterion, and what &ldquo;done&rdquo; looks like in May.</li>
+</ol>
+<p><strong>See an exemplar:</strong> <span class="cam">class.avendano.xyz/principles-of-engineering/slides/u2-midterm-exemplar-robotic-arm-pitch.html</span> (also as a <a href="../slides/u2-midterm-exemplar-robotic-arm-pitch.pdf">PDF</a>) is a complete Level-4 pitch for a made-up arm, with coach notes that tie each slide to the rubric. Use it for structure, not content: your task, research, numbers and sketches must be your own.</p>
+
+
+
+<!-- ============ RUBRIC ============ -->
+<h2 class="page-break">Midterm Rubric</h2>
+<p>Each criterion is scored on the house 4-level scale: <strong>4 Advanced &middot; 3 Proficient</strong> (the expected standard) <strong>&middot; 2 Developing &middot; 1 Beginning</strong>. Half levels are allowed. <strong>Your midterm score is the average of the seven criteria</strong>, to one decimal, plus any bonus. Criteria 1&ndash;6 follow the checklist. Criterion 7 is the pitch itself. This is an original Cushman project; official PLTW activities are in myPLTW.</p>
+<table class="grid rubric">
+<tr><th>Criterion</th><th>4 &middot; Advanced</th><th>3 &middot; Proficient</th><th>2 &middot; Developing</th><th>1 &middot; Beginning</th><th>Score</th></tr>
+<tr><td class="crit">1. Define: You as the Client<span class="src">Brief &middot; interview &middot; 0.1 &middot; 0.4</span></td>
+<td>The interview notes show how specific answers shaped specific criteria. Every blank is filled with a number that fits the task. All criteria are measurable and weighted. The design statement separates the proposal, version 1 and the stretch goals.</td>
+<td>The brief is complete. The interview happened. The added criteria are mostly measurable and cover the important parts of the task.</td>
+<td>The brief is partly complete, or there are no interview notes. Several criteria are vague (&ldquo;fast,&rdquo; &ldquo;cool&rdquo;) or missing.</td>
+<td>The given brief is unchanged, or there are no added criteria.</td><td class="score"></td></tr>
+<tr><td class="crit">2. Open-Source Research<span class="src">Projects &middot; anatomy &middot; licenses &middot; 2.1</span></td>
+<td>Three or more open-source arms, including one on a Pi and one using vision or ML, are analyzed in depth: anatomy, parts, cost, code and license. The student explains what each project does well and badly for their task, borrows specific things with credit, and justifies each change with a reason from their own criteria.</td>
+<td>Three projects meet the requirements and are analyzed with robot anatomy vocabulary. Borrowed parts and code are credited, and the main changes are explained.</td>
+<td>Fewer than three projects, the Pi or vision requirement is missing, or the research is photos with little analysis. Licenses or credit are missing.</td>
+<td>No real research, or someone else's design is presented as the student's own.</td><td class="score"></td></tr>
+<tr><td class="crit">3. Concept &amp; Subsystems<span class="src">Sketches &middot; matrix &middot; layout &middot; 0.1 &middot; 2.1</span></td>
+<td>Three or more concepts differ in configuration or end effector. The weighted matrix uses criteria from the brief, and the justification admits where the winner loses. The layout is dimensioned and reaches every target. The subsystem map includes every BOM part with a correct job, and the student can walk through one cycle part by part.</td>
+<td>Three sketches, a decision matrix and a layout with link lengths. The subsystem map covers the main parts and their jobs.</td>
+<td>The concepts are nearly identical, the matrix is superficial, or the layout has no dimensions. The subsystem map is missing parts or gives wrong jobs.</td>
+<td>No concepts, no layout or no subsystem map.</td><td class="score"></td></tr>
+<tr><td class="crit">4. Mechanical Analysis<span class="src">Torque &middot; mechanism &middot; 1.1 &middot; 1.2 &middot; 0.2</span></td>
+<td>Every loaded joint has a complete torque worksheet at the true worst-case pose, with masses from real sources and correct units. Every servo has a safety factor of 2 or more, or the shortfall is identified with a fix. The mechanism's ratio is correct and its trade-offs are explained with numbers. A precision stack-up is checked against criterion 4.</td>
+<td>Torque is calculated for the shoulder and elbow with minor errors. Servos are chosen from those numbers. A mechanism is included with a correct ratio.</td>
+<td>Torque is calculated for one joint only, uses the wrong pose, or has unit errors. Servos are chosen without comparing them to the torque. The mechanism has no ratio.</td>
+<td>No torque analysis. Servos are chosen by guess.</td><td class="score"></td></tr>
+<tr><td class="crit">5. Control, Code &amp; Inference<span class="src">Wiring &middot; power &middot; software &middot; 2.1 &middot; 2.2</span></td>
+<td>The block diagram is correct: separate actuator power, common ground, driver, E-stop on actuator power, and a correct Pi 3 pin map. The power budget sizes the supply with margin. The flowchart covers a full cycle and the unexpected reading. The software plan names every module, library and source. The inference decision picks the lowest level that meets the criteria and backs it with numbers.</td>
+<td>The block diagram and power budget are mostly correct. The flowchart shows the sensor changing the arm's behavior. The software plan lists the main modules. An inference level is chosen with a reason.</td>
+<td>The diagram is missing power paths, or servos are powered from the Pi. The software plan is vague (&ldquo;code to move the arm&rdquo;), or the inference choice has no reasons.</td>
+<td>No control design, software plan or inference decision.</td><td class="score"></td></tr>
+<tr><td class="crit">6. Build Plan<span class="src">Material &middot; BOM &middot; roadmap &middot; tests &middot; 0.1 &middot; 0.3</span></td>
+<td>The material choice is supported by test data. The print budget and BOM are complete, with real sources, and within limits. The roadmap breaks the build into sub-projects in a sensible order, with long prints and risky tests first. The top risks come from the student's own analysis, each with a specific mitigation. Every criterion has an acceptance test with a pass threshold.</td>
+<td>A complete BOM and print budget within limits, a roadmap, three risks with mitigations, and a test for most criteria.</td>
+<td>The BOM is missing parts or sources, the roadmap is vague, the risks are generic (&ldquo;it might break&rdquo;), or the tests have no pass thresholds.</td>
+<td>No BOM, plan or test plan.</td><td class="score"></td></tr>
+<tr><td class="crit">7. The Pitch<span class="src">Communication &middot; Q&amp;A</span></td>
+<td>Clear and persuasive. Every claim is backed by a number, a diagram or a cited source. The student walks through how the arm works part by part without reading the slides, and answers &ldquo;what if&rdquo; questions from their own analysis. Finishes on time.</td>
+<td>Organized in checklist order, all required evidence is present, close to 10 minutes, and questions are answered reasonably.</td>
+<td>Some required evidence is missing, the slides are read aloud, it runs well over or under time, or the student can't explain how their own arm works.</td>
+<td>Disorganized, or most of the required evidence is missing.</td><td class="score"></td></tr>
+</table>
+<table class="grid" style="width:auto">
+<tr><td class="lbl">Average (1&ndash;7)</td><td class="blank" style="width:1in"></td><td class="lbl">Hello, servo bonus</td><td class="blank" style="width:.8in">+ ____</td><td class="lbl">Midterm score</td><td class="blank" style="width:1in"></td></tr>
+</table>
+<div class="bonus">
+<span class="kicker">Bonus &middot; Hello, servo &middot; +0.5</span>
+Show one servo moving under your own Python program on your Pi 3 before the pitch: through at least three positions you chose for your task, through a servo driver, on its own power supply, with a common ground. Show it live or with an unedited video under 30 seconds, plus a photo of your wiring next to your pin map. <strong>Talk to Mr. Avendano by Thu, Dec 3</strong> to borrow a servo, a driver and a supply. Wiring is checked by a teacher before any power is connected.
+</div>
+</main>
+<p class="syl-foot">PoE &middot; Midterm Project &middot; Pitch Your Robotic Arm &middot; class.avendano.xyz</p>
+</body>
+</html>

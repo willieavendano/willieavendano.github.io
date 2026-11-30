@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>PoE Midterm Milestone 3 — Concept - Subsystems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>
+  /* One-off components for this project packet */
+  .grid { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0 14px; }
+  .grid th, .grid td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .grid th {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft); background: var(--paper);
+  }
+  .grid td.lbl { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.45in; background: var(--paper); }
+  .grid td.fill { height: 34px; }
+  .grid td.fill.tall { height: 64px; }
+  .grid td.box { width: .55in; text-align: center; }
+  .grid tr { break-inside: avoid; page-break-inside: avoid; }
+  .grid .num { font-family: var(--mono); font-size: 8.5pt; }
+  .grid td.blank { min-width: .6in; }
+  .grid .tag {
+    font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--white); background: var(--bright); padding: 1px 5px; border-radius: 2px; white-space: nowrap;
+  }
+  .rubric td { font-size: 8.6pt; line-height: 1.35; }
+  .rubric td.crit { font-family: var(--display); font-weight: 600; color: var(--blue); width: 1.25in; font-size: 9.5pt; }
+  .rubric td.crit .src { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .06em; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; }
+  .rubric td.score { width: .45in; }
+  .big-callout {
+    background: var(--blue); color: var(--white); padding: 14px 17px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .big-callout strong { color: var(--white); }
+  .big-callout .kicker {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--pale-blue); display: block; margin-bottom: 4px;
+  }
+  .big-callout p { margin: 0 0 6px; }
+  .big-callout p:last-child { margin: 0; }
+  .fit-gate {
+    border: 2px solid var(--ink); padding: 12px 15px; margin: 14px 0; background: var(--white);
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .fit-gate .kicker { font-family: var(--display); font-weight: 700; font-size: 12pt; color: var(--ink); display: block; margin-bottom: 4px; }
+  .bonus {
+    border: 1px dashed var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .bonus .kicker { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); display: block; margin-bottom: 4px; }
+  .slides { counter-reset: s; list-style: none; padding-left: 0; }
+  .slides > li {
+    counter-increment: s; position: relative; padding: 8px 12px 8px 46px; margin: 0 0 7px;
+    background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--bright);
+    break-inside: avoid; page-break-inside: avoid; font-size: 9.75pt;
+  }
+  .slides > li::before {
+    content: counter(s); position: absolute; left: 11px; top: 8px;
+    font-family: var(--mono); font-size: 8pt; color: var(--white); background: var(--bright);
+    padding: 2px 7px; border-radius: 2px;
+  }
+  .slides .phase { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
+  .slides .shot { color: var(--navy); font-weight: 600; }
+  .slides ul { margin: 4px 0 0; padding-left: 1.1em; }
+  .slides ul li { margin-bottom: 2px; font-size: 9.25pt; }
+  .cam { font-family: var(--mono); font-size: 8pt; color: var(--bright); white-space: nowrap; }
+  .grid.compact td, .grid.compact th { padding: 3px 7px; font-size: 8.8pt; line-height: 1.3; }
+  @media (max-width: 640px) {
+    .grid, .rubric { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body.syllabus { font-size: 9.5pt; }
+    .sheet p, .sheet li { font-size: 9.5pt; }
+    .sheet li { margin-bottom: 3px; }
+    .grid td, .grid th { padding: 4px 7px; }
+    .grid td.fill { height: 26px; }
+    .slides > li { padding: 6px 10px 6px 44px; margin-bottom: 5px; }
+    .slides > li::before { top: 6px; }
+    .rubric td { font-size: 8.2pt; line-height: 1.3; }
+    .bonus, .callout, .fit-gate, .big-callout { padding: 10px 13px; margin: 10px 0; }
+    .sheet ol.evidence li { font-size: 9pt; line-height: 1.28; margin-bottom: 1px; }
+    .slides > li { padding: 3px 10px 3px 44px; margin-bottom: 3px; font-size: 9pt; }
+    .slides > li::before { top: 3px; }
+    .sheet ol.qs li { font-size: 9pt; margin-bottom: 1px; }
+    .grid td.fill.sw { height: 22px; }
+  }
+  .oss {
+    border: 3px solid var(--bright); background: var(--white); padding: 12px 15px; margin: 14px 0;
+    break-inside: avoid; page-break-inside: avoid; font-size: 10pt;
+  }
+  .oss .kicker { font-family: var(--display); font-weight: 700; font-size: 13pt; color: var(--bright); display: block; margin-bottom: 4px; }
+  .oss p { margin: 0 0 6px; }
+  .oss ul { margin: 4px 0 6px; }
+  .oss p:last-child { margin: 0; }
+  .levels td:first-child { font-family: var(--mono); font-size: 8.5pt; white-space: nowrap; }
+  .draw { border: 1.5px solid var(--line); background: var(--white); margin: 6px 0 12px; position: relative; break-inside: avoid; page-break-inside: avoid; }
+  .draw .lab { position: absolute; top: 5px; left: 8px; font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  .sketches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .checks { list-style: none; padding-left: 0; }
+  .checks li::before { content: "\2610"; margin-right: 7px; color: var(--bright); }
+  .see { font-size: 9.5pt; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 14px; }
+</style>
+</head>
+<body class="syllabus">
+<div class="syl-actions">
+<a class="primary" href="midterm-m3-concept-subsystems.pdf" download>Download PDF</a>
+<a href="midterm-robotic-arm-pitch.html">← Project packet</a>
+</div>
+<main class="sheet">
+<header class="syl-head">
+<p class="syl-eyebrow">Midterm Milestone 3 of 6 &middot; Concept &middot; Rubric criterion 3</p>
+<h1>Concept &amp; Subsystems</h1>
+<p class="syl-year">Principles of Engineering 2026&ndash;27 &middot; Pitch Your Robotic Arm &middot; due <strong>Thursday, December 3</strong></p>
+</header>
+
+<div class="ps-name-row">
+<div class="field"><span class="lab">Designer</span><span class="rule"></span></div>
+<div class="field short"><span class="lab">Arm name</span><span class="rule"></span></div>
+</div>
+
+<p>Now you generate ideas, choose one, and lay it out. Sketch at least three arms that move in really different ways, score them against your weighted criteria, and give the winner real dimensions. Then list every part the arm needs and explain what each part does. If you can't say what a part's job is, you don't need it yet.</p>
+
+<div class="big-callout">
+<span class="kicker">Why this matters for your build</span>
+<p>The layout gives your torque worksheet its link lengths. The subsystem map becomes your bill of materials, your block diagram and the &ldquo;walk me through it&rdquo; answer at your pitch. Mistakes caught on paper here cost minutes. Caught in March, they cost reprints.</p>
+</div>
+
+<h2>Steps</h2>
+<ol>
+<li><strong>Sketch three or more concepts</strong> that differ in configuration or end effector, not just link length. Label every link length in mm.</li>
+<li><strong>Apply Occam's Razor.</strong> Which concept does the task with the fewest parts? Write one sentence about it.</li>
+<li><strong>Score the concepts</strong> in the decision matrix with the criteria and weights from your design brief.</li>
+<li><strong>Lay out the winner:</strong> link lengths, reach, and where every target sits. Check that every target is inside the work envelope.</li>
+<li><strong>Map the subsystems:</strong> every part, its job, what it connects to and what powers it. Then write one cycle, part by part.</li>
+</ol>
+
+<h3>Configurations to consider</h3>
+<table class="grid compact">
+<tr><th style="width:1.5in">Configuration</th><th>How it moves</th><th>Good at</th><th>Watch out for</th></tr>
+<tr><td>Articulated</td><td>All rotary joints: base, shoulder, elbow</td><td>Few parts; looks like an arm; large reach for its size</td><td>Shoulder torque at full reach</td></tr>
+<tr><td>SCARA</td><td>Two rotary joints in a horizontal plane, plus a vertical lift</td><td>Fast, precise placement on a flat table</td><td>Needs a lead screw or other lift mechanism</td></tr>
+<tr><td>Cartesian (gantry)</td><td>Straight-line X, Y and Z slides</td><td>Stiff, precise, simple math</td><td>Rails, belts and steppers: more parts and cost</td></tr>
+<tr><td>Parallel linkage</td><td>Servos at the base drive the links through rods</td><td>Light arm, less shoulder torque</td><td>More printed parts and joints to keep tight</td></tr>
+</table>
+<p style="font-size:9.5pt"><strong>End effectors:</strong> two-finger claw, parallel gripper, suction cup with a small pump, electromagnet (steel parts only), a pen or marker holder.</p>
+
+<h2 class="page-break">Concept Sketches</h2>
+<div class="sketches">
+<div class="draw" style="height:2.3in"><span class="lab">Concept A &middot; ______________</span></div>
+<div class="draw" style="height:2.3in"><span class="lab">Concept B &middot; ______________</span></div>
+<div class="draw" style="height:2.3in"><span class="lab">Concept C &middot; ______________</span></div>
+</div>
+<p><strong>Occam's Razor:</strong></p>
+<div class="draw" style="height:.55in"></div>
+
+<h3>Decision Matrix</h3>
+<p style="margin-bottom:4px">Score each concept 1&ndash;5 on each criterion, then multiply by the weight. Write it as &ldquo;score &rarr; weighted.&rdquo;</p>
+<table class="grid">
+<tr><th>Criterion (from your brief)</th><th style="width:.7in">Weight</th><th style="width:1.1in">A</th><th style="width:1.1in">B</th><th style="width:1.1in">C</th></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="fill"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl">Weighted total</td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p><strong>Justification</strong> (where does the winner lose, and where will you check that weakness?):</p>
+<div class="draw" style="height:.7in"></div>
+
+<h2 class="page-break">Layout</h2>
+<table class="grid" style="width:auto;float:left;margin-right:14px">
+<tr><th>Dimension</th><th style="width:.9in">mm</th></tr>
+<tr><td>Shoulder height above the desk</td><td></td></tr>
+<tr><td>Shoulder &rarr; elbow</td><td></td></tr>
+<tr><td>Elbow &rarr; wrist</td><td></td></tr>
+<tr><td>Wrist &rarr; payload center</td><td></td></tr>
+<tr><td><strong>Max reach</strong> (shoulder &rarr; payload)</td><td></td></tr>
+<tr><td>Distance to targets</td><td></td></tr>
+<tr><td>Base footprint</td><td></td></tr>
+<tr><td>Base rotation needed (&deg;)</td><td></td></tr>
+</table>
+<div class="draw" style="height:2.55in;overflow:hidden"><span class="lab">Top view: base, reach circle, every target</span></div>
+<div style="clear:both"></div>
+
+<h3>Subsystem Map</h3>
+<p style="margin-bottom:4px">Every part in your future bill of materials appears in exactly one row.</p>
+<table class="grid">
+<tr><th style="width:1.2in">Subsystem</th><th>Parts</th><th>Its job</th><th>Talks to / connects to</th><th>Powered by</th></tr>
+<tr><td class="lbl">Brain</td><td class="fill"></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl">Senses</td><td class="fill"></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl">Muscles</td><td class="fill"></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl">Hand</td><td class="fill"></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl">Power + safety</td><td class="fill"></td><td></td><td></td><td></td></tr>
+<tr><td class="lbl">Structure</td><td class="fill"></td><td></td><td></td><td></td></tr>
+</table>
+<p><strong>One cycle, part by part</strong> (from the moment the object arrives until the arm is home again):</p>
+<div class="draw" style="height:.8in"></div>
+
+
+<h2 style="break-after:avoid;page-break-after:avoid">Sign-off: due Thursday, December 3</h2>
+<p style="margin-bottom:4px">Bring this sheet and your notebook. A reviewer (a teacher or your classmate) checks each item, comments and signs. No signature means this milestone isn't finished yet.</p>
+<ul class="checks">
+<li>Three or more concept sketches, each with link lengths labeled</li><li>An Occam's Razor sentence</li><li>A decision matrix using your brief's criteria and weights, with a justification</li><li>A layout with dimensions, showing every target inside the reach</li><li>A subsystem map, plus one cycle written part by part</li>
+</ul>
+<table class="grid">
+<tr><td class="lbl">Reviewer comments</td><td class="fill tall"></td></tr>
+<tr><td class="lbl">Approved by &middot; date</td><td class="fill"></td></tr>
+</table>
+
+<div style="break-inside:avoid;page-break-inside:avoid">
+<h3>How it's scored: rubric criterion 3</h3>
+<table class="grid rubric">
+<tr><th>Criterion</th><th>4 &middot; Advanced</th><th>3 &middot; Proficient</th><th>2 &middot; Developing</th><th>1 &middot; Beginning</th><th>Score</th></tr>
+<tr><td class="crit">3. Concept &amp; Subsystems<span class="src">Sketches &middot; matrix &middot; layout &middot; 0.1 &middot; 2.1</span></td>
+<td>Three or more concepts differ in configuration or end effector. The weighted matrix uses criteria from the brief, and the justification admits where the winner loses. The layout is dimensioned and reaches every target. The subsystem map includes every BOM part with a correct job, and the student can walk through one cycle part by part.</td>
+<td>Three sketches, a decision matrix and a layout with link lengths. The subsystem map covers the main parts and their jobs.</td>
+<td>The concepts are nearly identical, the matrix is superficial, or the layout has no dimensions. The subsystem map is missing parts or gives wrong jobs.</td>
+<td>No concepts, no layout or no subsystem map.</td><td class="score"></td></tr>
+</table>
+</div>
+<p class="see"><strong>Where it goes in your pitch:</strong> slides 6&ndash;9 of the pitch outline in the <a href="midterm-robotic-arm-pitch.html">project packet</a>. <strong>See it done:</strong> <a href="../slides/u2-midterm-exemplar-robotic-arm-pitch.html#/8">exemplar slides 9&ndash;12</a> (<a href="../slides/u2-midterm-exemplar-robotic-arm-pitch.pdf">PDF</a>). Use the exemplar for structure, not content.</p>
+</main>
+<p class="syl-foot">PoE &middot; Midterm Milestone 3 &middot; Concept &amp; Subsystems &middot; class.avendano.xyz</p>
+</body>
+</html>
