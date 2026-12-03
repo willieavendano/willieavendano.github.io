@@ -74,7 +74,7 @@ Each cornerstone has a rubric, posted in the course Drive folder. An optional **
 
 ### Cornerstone III — Personal Budget &nbsp;·&nbsp; _the midterm_
 
-**Assigned Thursday, November 19 · checkpoints Dec 3 (baseline budget) and Dec 10 (scenarios) · presentations + live defense Tuesday, December 15 (midterm).** Build it as new tabs in your Cornerstone II workbook: your job's salary becomes take-home pay, a real Miami apartment becomes your rent, and your car payment flows in by link. At least three scenarios, one that breaks the budget, and your fix.
+**Assigned Thursday, November 19 · checkpoints Dec 7 (baseline budget) and Dec 10 (scenarios) · presentations + live defense Tuesday, December 15 (midterm).** Build it as new tabs in your Cornerstone II workbook: your job's salary becomes take-home pay, a real Miami apartment becomes your rent, and your car payment flows in by link. At least three scenarios, one that breaks the budget, and your fix.
 
 - **[Cornerstone III spec sheet](assignments/cs3-spec.html)** ([PDF](assignments/cs3-spec.pdf)) — the rules, the tax table, the workbook tabs, the presentation, and the checklist
 - **[Cornerstone III rubric](assignments/cs3-rubric.html)** ([PDF](assignments/cs3-rubric.pdf)) — workbook, presentation, live defense, and the two checkpoints

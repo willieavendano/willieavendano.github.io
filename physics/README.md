@@ -209,7 +209,7 @@ _Last updated: 2026-09-29_
 | 11 | Nov 2 | `Mon 11/2 (44m)` · `Tue 11/3 (55m)` · `Thu 11/5 (80m)` | 1 | Q2 review Mon Nov 2; study guide Tue Nov 3; Unit 1 exam Thu Nov 5. Ball-drop mini-lab deferred; possible extra after exam. | **Unit 1 Test** (Thu) |
 | 12 | Nov 9 | `Tue 11/10 (80m)` · `Thu 11/12 (80m)` | 2 | Forces — free-body diagrams; Newton’s laws; later Unit 2 pacing provisional after Unit 1 exam |  |
 | 13 | Nov 16 | `Mon 11/16 (44m)` · `Tue 11/17 (80m)` · `Thu 11/19 (80m)` | 2 | Forces LAB — friction investigation; lab report II (written with growing independence) |  |
-| 14 | Nov 30 | `Mon 11/30 (44m)` · `Tue 12/1 (72m)` · `Thu 12/3 (80m)` | 2 | Forces — systems of objects; inclined planes; applications and review | **Unit 2 Test** (Thu) |
+| 14 | Nov 30 | `Mon 11/30 (44m)` · `Tue 12/1 (72m)` · `Thu 12/3 (80m)` | 2 | Forces — systems of objects; inclined planes; applications and review |  |
 | 15 | Dec 7 | `Mon 12/7 (44m)` · `Tue 12/8 (80m)` · `Thu 12/10 (80m)` | — | Midterm review — Units 0–2 (Unit 2 / Midterm Review worksheet) |  |
 | 16 | Dec 14 | `Mon 12/14 (44m)` · `Tue 12/15 (80m)` · `Thu 12/17 (80m)` | — | Midterm exam week (no new content) |  |
 | 17 | Jan 4 | `Tue 1/5 (72m)` · `Thu 1/7 (80m)` | 3 | Circular motion — centripetal acceleration; universal gravitation |  |

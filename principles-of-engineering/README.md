@@ -67,8 +67,8 @@ The midterm is a cumulative **solo research and design proposal** for the roboti
 **Milestone assignments**, each with its steps, worksheets, sign-off and rubric row:
 
 - [**Milestone 1: Design Brief: You as the Client**](assignments/midterm-m1-design-brief.html) ([PDF](assignments/midterm-m1-design-brief.pdf)), due Tue Dec 1
-- [**Milestone 2: Open-Source Research**](assignments/midterm-m2-open-source-research.html) ([PDF](assignments/midterm-m2-open-source-research.pdf)), due Thu Dec 3
-- [**Milestone 3: Concept & Subsystems**](assignments/midterm-m3-concept-subsystems.html) ([PDF](assignments/midterm-m3-concept-subsystems.pdf)), due Thu Dec 3
+- [**Milestone 2: Open-Source Research**](assignments/midterm-m2-open-source-research.html) ([PDF](assignments/midterm-m2-open-source-research.pdf)), due Mon Dec 7
+- [**Milestone 3: Concept & Subsystems**](assignments/midterm-m3-concept-subsystems.html) ([PDF](assignments/midterm-m3-concept-subsystems.pdf)), due Mon Dec 7
 - [**Milestone 4: Mechanical Analysis**](assignments/midterm-m4-mechanical-analysis.html) ([PDF](assignments/midterm-m4-mechanical-analysis.pdf)), due Tue Dec 8
 - [**Milestone 5: Control, Code & Inference**](assignments/midterm-m5-control-code-inference.html) ([PDF](assignments/midterm-m5-control-code-inference.pdf)), due Tue Dec 8
 - [**Milestone 6: Build Plan**](assignments/midterm-m6-build-plan.html) ([PDF](assignments/midterm-m6-build-plan.pdf)), due Thu Dec 10
