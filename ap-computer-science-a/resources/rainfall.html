@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mean rainfall in Java · Walkthrough</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/archive-lab.css">
+</head>
+<body class="syllabus"><main class="sheet lab">
+<header class="syl-head"><a href="../">← AP Computer Science A</a><h1>Mean rainfall in Java</h1><p>Illustrated transcript · Units 2 and 4 · Iteration and data collections</p></header><section><h2>0:00 · Can we trust this average?</h2>
+<img src="../slides/rainfall/01.png" style="width:100%;max-width:26rem" alt="Readings • 8, −1, −1, 0, 15 • −1 means missing • Zero is real data">
+<p>A weather station stores daily rainfall in an array list of integers. Negative one marks a missing reading. Zero means the sensor worked and the day was dry. We need the average of the valid readings. Can you spot two different ways that missing data could throw off the answer?</p></section><section><h2>0:16 · Filter before counting</h2>
+<img src="../slides/rainfall/02.png" style="width:100%;max-width:26rem" alt="Keep 8, 0 and 15 • Sum = 23 mm • 3 valid days">
+<p>First do this by hand. Ignore the two missing entries. Keep eight, zero, and fifteen. The total is twenty three millimeters across three recorded days. Dividing by all five slots would treat missing reports as dry days. Dropping the real zero would push our average too high.</p></section><section><h2>0:34 · Track two quantities</h2>
+<img src="../slides/rainfall/03.png" style="width:100%;max-width:26rem" alt="Start with sum = count = 0 • For each valid reading • Update both together">
+<p>We&#x27;ll scan the list once without removing anything. After each visit, the sum holds the total of the valid readings seen so far. The count says how many contributed. Watch the zero. The sum stays at eight, but the count changes from one to two. That is the step worth testing.</p></section><section><h2>0:52 · Code the traversal in Java</h2>
+<img src="../slides/rainfall/04.png" style="width:100%;max-width:26rem" alt="ArrayList&lt;Integer&gt; • Use a double for the sum • Keep zero in the loop">
+<p>In Visual Studio Code, start the sum as a double. Use an enhanced for loop to visit each reading. A value of zero or more is valid. Inside that one condition, add the reading and increment count. Using a double means the final division can keep the fractional part.</p></section><section><h2>1:09 · Choose the denominator</h2>
+<img src="../slides/rainfall/05.png" style="width:100%;max-width:26rem" alt="Guard the empty case • Return −1.0 if none qualify • Check the division">
+<p>If no readings qualify, return negative one as our signal that no mean exists. We can use that signal because valid rainfall is never negative. Now inspect the last line. It divides the sum by the size of the entire list. Let&#x27;s run it once and check the output against our prediction.</p></section><section><h2>1:27 · Reproduce the mistake</h2>
+<img src="../slides/rainfall/06.png" style="width:100%;max-width:26rem" alt="23 ÷ 5 = 4.6 • Expected about 7.67 • Which line needs to change?">
+<p>In Ghostty, compile the file and run the tests. The first result is four point six. That&#x27;s twenty three divided by five. The check caught the wrong denominator. The dry day and missing data tests pass, so those cases alone would have let this bug through.</p></section><section><h2>1:44 · Repair the return value</h2>
+<img src="../slides/rainfall/07.png" style="width:100%;max-width:26rem" alt="Replace the list size • Divide by count • Leave the input intact">
+<p>Back in the editor, change just the denominator. Divide by count, the number of valid entries. Notice why we check for zero count before this line. A list can contain several elements and still have no valid data. Save the change, then compile again.</p></section><section><h2>2:01 · Verify the edge cases</h2>
+<img src="../slides/rainfall/08.png" style="width:100%;max-width:26rem" alt="23 ÷ 3 ≈ 7.67 • A dry day gives 0 • No valid days gives −1">
+<p>The first check now reports about seven point six seven millimeters. A single dry day returns zero. Two missing reports and an empty list each return negative one. Look at the original readings at the bottom. They&#x27;re unchanged, so another method could still analyze the missing days.</p></section><section><h2>2:19 · Try a different list</h2>
+<img src="../slides/rainfall/09.png" style="width:100%;max-width:26rem" alt="Readings • −1, 0, 5, −1 • Skip the two missing days • What mean is returned?">
+<p>Try this list. Missing, zero, five, missing. Predict the sum, the count, and the returned mean. Then ask what Java would return if both operands of the division were integers.</p></section><section><h2>2:35 · Catch integer division</h2>
+<img src="../slides/rainfall/10.png" style="width:100%;max-width:26rem" alt="Sum = 5 and count = 2 • 5 / 2 gives 2 in Java • 5.0 / 2 gives 2.5">
+<p>Two readings qualify. Their sum is five. With a double, five divided by two gives two point five. With two integer operands, Java would discard the fraction before returning the result. Declaring the return type double alone would not rescue it. Test a case with a fractional answer.</p></section><footer><a href="https://class.avendano.xyz/ap-computer-science-a/assignments/rainfall.html">Open Problem Set 2</a></footer></main></body></html>

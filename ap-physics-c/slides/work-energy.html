@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work from a changing force · AP Physics C: Mechanics</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="/assets/slides/deck.css">
+<link rel="stylesheet" href="/assets/slides/archive.css">
+</head>
+<body><div class="reveal"><div class="slides">
+<section class="cover"><div style="height:720px;display:flex;flex-direction:column;align-items:center;justify-content:center"><p class="eyebrow">AP Physics C: Mechanics</p><h1>Work from a changing force</h1><p class="kicker-line">Unit 3 · Work, energy and power</p><div class="rule"></div><p class="meta-line">Willie Avendano · The Cushman School</p></div></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Initial conditions</p>
+<h2>A cart meets a changing force</h2>
+<div class="pair"><img src="work-energy/01.png" alt="Mass = 2 kg • Initial speed = 2 m/s • What happens after 3 m?">
+<div class="steps"><p><strong>The cart starts at 2 m/s to the right</strong></p><p>The net force on the 2 kg cart changes with position. Take right as positive and measure x from the starting point.</p></div></div>
+<p class="ask">When the force points left, what could still be moving right?</p>
+<aside class="notes">A two kilogram cart rolls to the right at two meters per second. At first an actuator pushes it forward. Then the push weakens and reverses. Does the cart reverse at the same point as the force? Let&#x27;s follow the energy.<p>Video 0:00 · Work from a changing force</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Force graph</p>
+<h2>Read force against position</h2>
+<div class="pair"><img src="work-energy/02.png" alt="Fₓ = 6 − 2x in SI units • Fₓ(3 m) = 0 N • At 5 m the force is −4 N">
+<div class="steps"><p><strong>Fₓ = 6 − 2x in SI units</strong></p><p>For every meter to the right, the force drops by 2 N. It reaches zero at 3 m and points left at 5 m.</p></div></div>
+<p class="ask">What does the slope of −2 N/m tell you? What units would acceleration have?</p>
+<aside class="notes">The track is level. The actuator supplies the only horizontal force. On this graph the horizontal axis is position, in meters. Force starts at six newtons and drops by two newtons for every meter traveled. At three meters the force is zero. At five meters it points left.<p>Video 0:14 · Work from a changing force</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Small displacements</p>
+<h2>Build work from little strips</h2>
+<div class="pair"><img src="work-energy/03.png" alt="ΔW ≈ Fₓ Δx • W = ∫₀⁵ Fₓ dx • 1 N·m = 1 J">
+<div class="steps"><p><strong>ΔW ≈ Fₓ Δx</strong></p><p>Each strip has units of N·m, or joules. As the widths shrink, the sum approaches the integral of force over position.</p></div></div>
+<p class="ask">Why do strips to the right of 3 m subtract from the total on this trip?</p>
+<aside class="notes">Over a short step, the horizontal force is nearly constant. Multiply its value by the step in position. That&#x27;s the signed area of one narrow strip. Add the strips and shrink their widths toward zero. The sum becomes an integral. Each newton meter is a joule.<p>Video 0:33 · Work from a changing force</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Signed area</p>
+<h2>Use the sign of the area</h2>
+<div class="pair"><img src="work-energy/04.png" alt="First 3 m • +9 J • Next 2 m • −4 J • Net work = +5 J">
+<div class="steps"><p><strong>W = 9 J − 4 J = 5 J</strong></p><p>Above the axis, ½(3 m)(6 N) adds 9 J. Below it, ½(2 m)(4 N) takes away 4 J.</p></div></div>
+<p class="ask">What would adding both magnitudes tell you about the energy changes?</p>
+<aside class="notes">Above the axis, half of three meters times six newtons gives nine joules. Below the axis, the base is two meters and the height has magnitude four newtons. That triangle takes away four joules. Net work is positive five joules. Adding the magnitudes would give thirteen, which ignores the direction of the force.<p>Video 0:50 · Work from a changing force</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Calculus check</p>
+<h2>Check with an integral</h2>
+<div class="pair"><img src="work-energy/05.png" alt="W = ∫₀⁵ (6 − 2x) dx • [6x − x²] from 0 to 5 • 30 − 25 = 5 J">
+<div class="steps"><p><strong>W = ∫₀⁵ (6 − 2x) dx</strong></p><p>An antiderivative is 6x − x². Evaluating it at 5 m and subtracting its value at 0 m gives (30 − 25) J = 5 J.</p></div></div>
+<p class="ask">If you started at 3 m instead, which value would you subtract?</p>
+<aside class="notes">Integrate six minus two x with respect to position. An antiderivative is six x minus x squared. At five meters, that&#x27;s thirty minus twenty five. At zero, both terms vanish. The difference is five joules, in agreement with the signed areas.<p>Video 1:11 · Work from a changing force</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Maximum speed</p>
+<h2>Find the fastest point</h2>
+<div class="pair"><img src="work-energy/06.png" alt="K₀ = ½(2)(2²) = 4 J • K at 3 m = 4 + 9 = 13 J • Maximum speed at 3 m">
+<div class="steps"><p><strong>K at 3 m = 4 J + 9 J = 13 J</strong></p><p>The cart starts with ½mv² = 4 J. The force adds energy before 3 m and removes it afterward. Speed peaks where acceleration vanishes.</p></div></div>
+<p class="ask">How fast is the cart moving at the instant the net force is zero?</p>
+<aside class="notes">The cart starts with four joules of kinetic energy. Add nine joules on the way to the three meter mark. Now it has thirteen. Just before this point the force adds energy, and just after it the force removes energy. Zero force here means zero acceleration for an instant. The cart is moving fastest.<p>Video 1:29 · Work from a changing force</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Work and energy</p>
+<h2>Turn work into speed</h2>
+<div class="pair"><img src="work-energy/07.png" alt="K at 5 m = 4 + 5 = 9 J • v = √(2K / m) • v = 3 m/s to the right">
+<div class="steps"><p><strong>K at 5 m = 4 J + 5 J = 9 J</strong></p><p>Speed is √(2K/m) = 3 m/s. The cart still moves right because its kinetic energy stayed positive all the way to 5 m.</p></div></div>
+<p class="ask">Why would the final kinetic energy alone leave the direction uncertain?</p>
+<aside class="notes">At five meters, add the net work to the starting energy. Four plus five gives nine joules. Solve for speed. The square root of twice nine divided by two is three meters per second. Energy gives the speed. We know the direction because kinetic energy never dropped to zero along this path.<p>Video 1:47 · Work from a changing force</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Prediction</p>
+<h2>Extend the track</h2>
+<div class="pair"><img src="work-energy/08.png" alt="Keep Fₓ = 6 − 2x • Continue to x = 6 m • What speed now?">
+<div class="steps"><p><strong>Continue to x = 6 m</strong></p><p>Keep the same force law. Compare the base and height of the new negative triangle with those of the positive triangle.</p></div></div>
+<p class="ask">Will the cart be faster than at the start, slower or equally fast? Defend your choice.</p>
+<aside class="notes">Extend the same force law one more meter. At six meters, will the cart be faster than its starting speed, slower, or exactly as fast? Use the two triangles to predict the speed and direction.<p>Video 2:07 · Work from a changing force</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Endpoint check</p>
+<h2>Zero net work can hide change</h2>
+<div class="pair"><img src="work-energy/09.png" alt="Work = +9 J − 9 J = 0 J • Final K = initial K = 4 J • Still moving right at 2 m/s">
+<div class="steps"><p><strong>K at 6 m = 4 J</strong></p><p>The two signed areas cancel. After reaching 13 J at 3 m, the cart loses 9 J. It moves right at its starting speed of 2 m/s.</p></div></div>
+<p class="ask">How much more work must the force do to bring the cart to rest?</p>
+<aside class="notes">At six meters the triangles have equal areas and opposite signs. The net work is zero, so kinetic energy returns to four joules. The cart still moves right at two meters per second. Same starting and ending speed, even though the speed changed throughout the trip.<p>Video 2:25 · Work from a changing force</p></aside></section>
+<section class="lesson"><p class="eyebrow">AP Physics C: Mechanics · Transfer</p><h2>Try it on a new case</h2><ol><li>Predict the speed at 4 m and check it using signed areas and an integral.</li><li>Explain the difference between zero force and zero kinetic energy.</li><li>Extend the track until the cart first stops. Justify your choice of root.</li></ol><p class="ask"><a href="https://class.avendano.xyz/ap-physics-c/assignments/work-energy.html">Start Problem Set 2</a> · <a href="https://class.avendano.xyz/ap-physics-c/">Return to the course</a></p></section>
+</div></div><script src="/assets/vendor/reveal.js/dist/reveal.js"></script>
+<script src="/assets/vendor/reveal.js/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({hash:true, slideNumber:true, controls:true, progress:true, center:false, width:1280, height:720, margin:0.08,plugins:[RevealNotes]});</script></body></html>

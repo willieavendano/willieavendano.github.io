@@ -16,6 +16,18 @@ A Java loop misses the last sale of the week. Find the first skipped index, repa
 
 [Download the Java starter](resources/SalesAudit.java) and save it as `SalesAudit.java`. Run `javac SalesAudit.java` and then `java SalesAudit`. The first run deliberately exposes a bug. Predict the output before you change any code.
 
+## Mean rainfall in Java
+
+**Units 2 and 4 · Iteration and data collections** · Allow 35–45 minutes.
+
+A weather station reports both dry days and missing days. Trace an ArrayList, find the wrong denominator and design a test that catches it.
+
+1. [Open the illustrated slides](slides/rainfall.html) · [Slides PDF](slides/rainfall.pdf)
+2. [Work through Problem Set 2](assignments/rainfall.html) · [Printable PDF](assignments/rainfall.pdf)
+3. [Read the narrated walkthrough](resources/rainfall.html) to check your reasoning.
+
+[Download Rain.java](resources/Rain.java) and open a copy in VS Code. In Ghostty, run `javac Rain.java` and then `java Rain` from the folder containing the file. The download includes the repair shown in the video.
+
 ## 2026–27 course map
 
 | Unit | Topic | Multiple-choice weight |

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mean rainfall in Java · AP Computer Science A</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="/assets/slides/deck.css">
+<link rel="stylesheet" href="/assets/slides/archive.css">
+</head>
+<body><div class="reveal"><div class="slides">
+<section class="cover"><div style="height:720px;display:flex;flex-direction:column;align-items:center;justify-content:center"><p class="eyebrow">AP Computer Science A</p><h1>Mean rainfall in Java</h1><p class="kicker-line">Units 2 and 4 · Iteration and data collections</p><div class="rule"></div><p class="meta-line">Willie Avendano · The Cushman School</p></div></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Data contract</p>
+<h2>Can we trust this average?</h2>
+<div class="pair"><img src="rainfall/01.png" alt="Readings • 8, −1, −1, 0, 15 • −1 means missing • Zero is real data">
+<div class="steps"><p><strong>[8, −1, −1, 0, 15] mm</strong></p><p>The gauge uses −1 for a missing report. A reading of 0 means the gauge recorded a dry day.</p></div></div>
+<p class="ask">Which entries belong in a mean of recorded rainfall?</p>
+<aside class="notes">A weather station stores daily rainfall in an array list of integers. Negative one marks a missing reading. Zero means the sensor worked and the day was dry. We need the average of the valid readings. Can you spot two different ways that missing data could throw off the answer?<p>Video 0:00 · Mean rainfall in Java</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Hand calculation</p>
+<h2>Filter before counting</h2>
+<div class="pair"><img src="rainfall/02.png" alt="Keep 8, 0 and 15 • Sum = 23 mm • 3 valid days">
+<div class="steps"><p><strong>23 mm over 3 recorded days</strong></p><p>Keep 8, 0 and 15. The two missing reports contribute neither rainfall nor days to the average.</p></div></div>
+<p class="ask">What would happen to the mean if you also discarded the zero?</p>
+<aside class="notes">First do this by hand. Ignore the two missing entries. Keep eight, zero, and fifteen. The total is twenty three millimeters across three recorded days. Dividing by all five slots would treat missing reports as dry days. Dropping the real zero would push our average too high.<p>Video 0:16 · Mean rainfall in Java</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Loop trace</p>
+<h2>Track two quantities</h2>
+<div class="pair"><img src="rainfall/03.png" alt="Start with sum = count = 0 • For each valid reading • Update both together">
+<div class="steps"><p><strong>Dry day at index 3</strong></p><p>At every step, sum holds the rain recorded so far. The dry day leaves sum at 8 and increases count from 1 to 2.</p></div></div>
+<p class="ask">Which variable changes on a dry day? Which variables change on a missing day?</p>
+<aside class="notes">We&#x27;ll scan the list once without removing anything. After each visit, the sum holds the total of the valid readings seen so far. The count says how many contributed. Watch the zero. The sum stays at eight, but the count changes from one to two. That is the step worth testing.<p>Video 0:34 · Mean rainfall in Java</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · VS Code</p>
+<h2>Code the traversal in Java</h2>
+<div class="pair"><img src="rainfall/04.png" alt="ArrayList&lt;Integer&gt; • Use a double for the sum • Keep zero in the loop">
+<div class="steps"><p><strong>One check controls both updates</strong></p><pre>double sum = 0.0;
+int count = 0;
+for (int mm : rain) {
+    if (mm &gt;= 0) {
+        sum += mm;
+        count++;
+    }
+}</pre></div></div>
+<p class="ask">What test would catch a programmer who wrote mm &gt; 0?</p>
+<aside class="notes">In Visual Studio Code, start the sum as a double. Use an enhanced for loop to visit each reading. A value of zero or more is valid. Inside that one condition, add the reading and increment count. Using a double means the final division can keep the fractional part.<p>Video 0:52 · Mean rainfall in Java</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Code review</p>
+<h2>Choose the denominator</h2>
+<div class="pair"><img src="rainfall/05.png" alt="Guard the empty case • Return −1.0 if none qualify • Check the division">
+<div class="steps"><p><strong>Find the bug in this version</strong></p><pre>if (count == 0) return -1.0;
+return sum / rain.size();</pre></div></div>
+<p class="ask">How many entries does rain.size() include? How many contributed to sum?</p>
+<aside class="notes">If no readings qualify, return negative one as our signal that no mean exists. We can use that signal because valid rainfall is never negative. Now inspect the last line. It divides the sum by the size of the entire list. Let&#x27;s run it once and check the output against our prediction.<p>Video 1:09 · Mean rainfall in Java</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Ghostty</p>
+<h2>Reproduce the mistake</h2>
+<div class="pair"><img src="rainfall/06.png" alt="23 ÷ 5 = 4.6 • Expected about 7.67 • Which line needs to change?">
+<div class="steps"><p><strong>The daily mean check fails</strong></p><p>The program reports 4.60 mm. Dividing 23 by 5 treats two missing days as dry days. The other three tests still pass.</p></div></div>
+<p class="ask">What kind of input makes the two denominators differ when the sum is positive?</p>
+<aside class="notes">In Ghostty, compile the file and run the tests. The first result is four point six. That&#x27;s twenty three divided by five. The check caught the wrong denominator. The dry day and missing data tests pass, so those cases alone would have let this bug through.<p>Video 1:27 · Mean rainfall in Java</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · VS Code</p>
+<h2>Repair the return value</h2>
+<div class="pair"><img src="rainfall/07.png" alt="Replace the list size • Divide by count • Leave the input intact">
+<div class="steps"><p><strong>Divide by the valid count</strong></p><pre>if (count == 0) return -1.0;
+return sum / count;</pre></div></div>
+<p class="ask">Why would a guard that checks only rain.isEmpty() miss a case?</p>
+<aside class="notes">Back in the editor, change just the denominator. Divide by count, the number of valid entries. Notice why we check for zero count before this line. A list can contain several elements and still have no valid data. Save the change, then compile again.<p>Video 1:44 · Mean rainfall in Java</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Ghostty</p>
+<h2>Verify the edge cases</h2>
+<div class="pair"><img src="rainfall/08.png" alt="23 ÷ 3 ≈ 7.67 • A dry day gives 0 • No valid days gives −1">
+<div class="steps"><p><strong>The repaired mean is 7.67 mm</strong></p><p>A dry day returns 0. Both an empty list and a list of missing reports return −1. The method leaves the original list intact.</p></div></div>
+<p class="ask">Which line of output lets you check that the method preserved the data?</p>
+<aside class="notes">The first check now reports about seven point six seven millimeters. A single dry day returns zero. Two missing reports and an empty list each return negative one. Look at the original readings at the bottom. They&#x27;re unchanged, so another method could still analyze the missing days.<p>Video 2:01 · Mean rainfall in Java</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Prediction</p>
+<h2>Try a different list</h2>
+<div class="pair"><img src="rainfall/09.png" alt="Readings • −1, 0, 5, −1 • Skip the two missing days • What mean is returned?">
+<div class="steps"><p><strong>[−1, 0, 5, −1]</strong></p><p>Write down sum and count after each visit. Predict the result once with a double sum and once with an int sum.</p></div></div>
+<p class="ask">At what point in the calculation could Java discard the fraction?</p>
+<aside class="notes">Try this list. Missing, zero, five, missing. Predict the sum, the count, and the returned mean. Then ask what Java would return if both operands of the division were integers.<p>Video 2:19 · Mean rainfall in Java</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Numeric types</p>
+<h2>Catch integer division</h2>
+<div class="pair"><img src="rainfall/10.png" alt="Sum = 5 and count = 2 • 5 / 2 gives 2 in Java • 5.0 / 2 gives 2.5">
+<div class="steps"><p><strong>5 / 2 gives 2 in Java</strong></p><p>With a double operand, 5.0 / 2 gives 2.5. Converting the result of integer division to double leaves it at 2.0.</p></div></div>
+<p class="ask">Where could you place a cast if both variables were integers?</p>
+<aside class="notes">Two readings qualify. Their sum is five. With a double, five divided by two gives two point five. With two integer operands, Java would discard the fraction before returning the result. Declaring the return type double alone would not rescue it. Test a case with a fractional answer.<p>Video 2:35 · Mean rainfall in Java</p></aside></section>
+<section class="lesson"><p class="eyebrow">AP Computer Science A · Transfer</p><h2>Try it on a new case</h2><ol><li>Run Rain.java and save its output. In a copy, change the divisor to the list size.</li><li>Predict which check will fail. Recompile, test and restore the correct divisor.</li><li>Write a method that counts the readings above the valid mean.</li></ol><p class="ask"><a href="https://class.avendano.xyz/ap-computer-science-a/assignments/rainfall.html">Start Problem Set 2</a> · <a href="https://class.avendano.xyz/ap-computer-science-a/">Return to the course</a></p></section>
+</div></div><script src="/assets/vendor/reveal.js/dist/reveal.js"></script>
+<script src="/assets/vendor/reveal.js/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({hash:true, slideNumber:true, controls:true, progress:true, center:false, width:1280, height:720, margin:0.08,plugins:[RevealNotes]});</script></body></html>

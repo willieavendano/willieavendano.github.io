@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem Set 2 · AP Computer Science Principles</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>.prob pre{padding:7px;background:white;font:9.5pt/1.3 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.prob{font-size:10.4pt}.prob code{overflow-wrap:anywhere}.work-lines span{height:23px}.sheet .syl-head h1{font-size:24pt}</style></head>
+<body class="syllabus">
+<div class="syl-actions"><a class="primary" href="tides.pdf" download>Download PDF</a><a href="../">← AP Computer Science Principles</a></div>
+<main class="sheet">
+<header class="syl-head"><p class="syl-eyebrow">AP Computer Science Principles · Big Idea 3 · Algorithms and programming</p><h1>Counting rises in tide heights</h1><p class="syl-year">Problem Set 2 · Independent practice</p></header>
+<div class="ps-name-row"><div class="field"><span class="lab">Name</span><span class="rule"></span></div><div class="field short"><span class="lab">Date</span><span class="rule"></span></div></div>
+<div class="callout">Read heights in time order. A rise occurs when a reading exceeds the one immediately before it. Predict on paper, then run <a href="https://class.avendano.xyz/ap-computer-science-principles/resources/tides.py" download>tides.py</a> with <code>python3 tides.py</code> to test your reasoning.</div>
+<section class="prob">
+<div class="p-head"><span class="p-n">1</span><span class="p-title">Trace adjacent pairs</span></div>
+<div>For [5, 2, 5, 5, 9], label each pair as a rise, fall or tie. Track the running count. Which pair changes the result if you allow ties? Give both final counts.</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span></div></section>
+<section class="prob">
+<div class="p-head"><span class="p-n">2</span><span class="p-title">Translate the loop</span></div>
+<div>Write <code>countRises(values)</code> in AP pseudocode using one-based positions and REPEAT UNTIL. Include initialization, comparison, update and return. Explain why an empty list never triggers an invalid access.</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></section>
+<section class="prob">
+<div class="p-head"><span class="p-n">3</span><span class="p-title">Match the positions</span></div>
+<div>For [4, 7, 7, 3, 6], give the first and last pairs of indices in Python and in AP pseudocode. How many comparisons occur for five items, one item and no items?</div>
+<div class="work-lines"><span></span><span></span><span></span></div></section>
+<div class="page-break"></div><h2>AP Computer Science Principles · Apply the idea</h2>
+<section class="prob">
+<div class="p-head"><span class="p-n">4</span><span class="p-title">Explain the list abstraction</span></div>
+<div>Compare [4, 7, 7, 3, 6] with its sorted version [3, 4, 6, 7, 7]. Give both rise counts and explain what sorting loses. If the gauge sent a sixth reading, what would change with separate variables? What changes with the list?</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span><span></span></div></section>
+<section class="prob">
+<div class="p-head"><span class="p-n">5</span><span class="p-title">Catch an early return</span></div>
+<div>A programmer puts <code>return rises</code> inside the loop immediately after the IF block. Give a three-item test that exposes the error and one that hides it. Trace each version and explain what happens for [] in Python if there is no return after the loop.</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span><span></span></div></section>
+<section class="prob">
+<div class="p-head"><span class="p-n">6</span><span class="p-title">Make the minimum rise adjustable</span></div>
+<div>Write Python or AP pseudocode for <code>count_jumps(values, minimum)</code>. Count increases of at least a positive minimum. Use [1, 3, 6, 10] with minimum 3 to test below, at and above the boundary. Give a second minimum that would expose a hardcoded 3.</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></section>
+</main></body></html>

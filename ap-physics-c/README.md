@@ -16,6 +16,16 @@ A cart reverses direction. Follow its velocity graph, differentiate to find acce
 
 [Move the cart and compare signed areas](resources/cart.html) · [Review velocity graphs](https://youtu.be/aaw7_4FkaPM) from the algebra-based Physics course before starting the calculus extension.
 
+## Work from a changing force
+
+**Unit 3 · Work, energy and power** · Allow 35–45 minutes.
+
+A cart keeps rolling after the force reverses. Use signed area and an integral to predict where the cart moves fastest and where it finally turns.
+
+1. [Open the illustrated slides](slides/work-energy.html) · [Slides PDF](slides/work-energy.pdf)
+2. [Work through Problem Set 2](assignments/work-energy.html) · [Printable PDF](assignments/work-energy.pdf)
+3. [Read the narrated walkthrough](resources/work-energy.html) to check your reasoning.
+
 ## 2026–27 course map
 
 | Unit | Topic | Multiple-choice weight |

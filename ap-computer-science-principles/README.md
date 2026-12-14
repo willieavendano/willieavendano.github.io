@@ -16,6 +16,18 @@ A staffing procedure works on the first test but misses a busy day. Design a tes
 
 Use the [interactive procedure tracer](resources/tracer.html) after predicting the outputs on paper. Compare a strict rule with an inclusive rule on your own data.
 
+## Counting rises in tide heights
+
+**Big Idea 3 · Algorithms and programming** · Allow 35–45 minutes.
+
+A tide gauge records the same five heights in two orders. Compare adjacent readings, translate between AP pseudocode and Python, and explain why order matters.
+
+1. [Open the illustrated slides](slides/tides.html) · [Slides PDF](slides/tides.pdf)
+2. [Work through Problem Set 2](assignments/tides.html) · [Printable PDF](assignments/tides.pdf)
+3. [Read the narrated walkthrough](resources/tides.html) to check your reasoning.
+
+[Download tides.py](resources/tides.py) and open a copy in VS Code. In Ghostty, run `python3 tides.py` from the folder containing the file. Predict the output before you change the order of the readings.
+
 ## 2026–27 course map
 
 | Big idea | Topic | Multiple-choice weight |

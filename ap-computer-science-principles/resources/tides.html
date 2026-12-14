@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting rises in tide heights · Walkthrough</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/archive-lab.css">
+</head>
+<body class="syllabus"><main class="sheet lab">
+<header class="syl-head"><a href="../">← AP Computer Science Principles</a><h1>Counting rises in tide heights</h1><p>Illustrated transcript · Big Idea 3 · Algorithms and programming</p></header><section><h2>0:00 · How many times did it rise?</h2>
+<img src="../slides/tides/01.png" style="width:100%;max-width:26rem" alt="Heights • 4, 7, 7, 3, 6 • Compare neighboring readings • Count rises, not high values">
+<p>A tide gauge records five heights in time order. Four, seven, seven, three, six. A rise means the next reading is higher than the one immediately before it. How many rises do you see? This time the order of the list is part of the information.</p></section><section><h2>0:16 · One list replaces many names</h2>
+<img src="../slides/tides/02.png" style="width:100%;max-width:26rem" alt="Five variables → one list • Add a day without new logic • Keep the original order">
+<p>With five separate variables, we&#x27;d write four separate comparisons. A sixth reading would need another variable and another comparison. A list gives us one name for the whole sequence. We can repeat the same comparison for as many readings as we have. Sorting would destroy the time order.</p></section><section><h2>0:34 · Trace neighboring pairs</h2>
+<img src="../slides/tides/03.png" style="width:100%;max-width:26rem" alt="4 to 7 • rise • 7 to 7 • tie • 3 to 6 • second rise">
+<p>Start with the first pair. Four to seven counts as a rise. Seven to seven is a tie. Seven to three is a fall. Three to six counts again. That&#x27;s two rises in four comparisons. The final six is below the earlier peak, but it&#x27;s above its immediate neighbor.</p></section><section><h2>0:51 · Plan the first comparison</h2>
+<img src="../slides/tides/04.png" style="width:100%;max-width:26rem" alt="AP lists start at 1 • Start at position 2 • Compare item i to item i − 1">
+<p>In A P pseudocode the first position is one. To give every current item a previous neighbor, begin at position two. Compare the current value with the previous value, then advance one place. A list of five readings gives four comparisons. Empty lists and single readings give none.</p></section><section><h2>1:10 · Translate the indices to Python</h2>
+<img src="../slides/tides/05.png" style="width:100%;max-width:26rem" alt="Python starts at 0 • First pair • indices 0 and 1 • Stop before len(values)">
+<p>In Visual Studio Code, we&#x27;ll make the same procedure run in Python. Python starts counting at zero, so the current index starts at one. The range stops before the length of the list. That makes the last valid index the last one we visit.</p></section><section><h2>1:25 · Return after the loop</h2>
+<img src="../slides/tides/06.png" style="width:100%;max-width:26rem" alt="Compare with values[i − 1] • Use &gt; to exclude ties • Return once at the end">
+<p>Compare each value with the value one place back. Add one only for a strict increase. Keep the return statement outside the loop so all the pairs get a turn. The procedure takes the list as a parameter. We can change the data without rewriting those steps.</p></section><section><h2>1:42 · Test the order</h2>
+<img src="../slides/tides/07.png" style="width:100%;max-width:26rem" alt="A • 4, 7, 7, 3, 6 • B • 3, 4, 6, 7, 7 • Same number of rises?">
+<p>These two lists contain exactly the same values, but in different orders. Predict the number of rises in each. Which pair in the second list keeps it from having four rises?</p></section><section><h2>1:57 · Run the same procedure twice</h2>
+<img src="../slides/tides/08.png" style="width:100%;max-width:26rem" alt="Original • 2 rises • Reordered • 3 rises • A tie contributes zero">
+<p>Run the file in Ghostty. The original order gives two. The reordered list gives three because its last pair is a tie. The empty list and the single reading both give zero. Neither contains a pair. Those tests also check that we never try to read a missing neighbor.</p></section><section><h2>2:14 · Explain the abstraction</h2>
+<img src="../slides/tides/09.png" style="width:100%;max-width:26rem" alt="One parameter holds the series • Length controls repetition • No new cases for extra days">
+<p>Here is a precise explanation of how the list manages complexity. One parameter holds every reading in order. The loop uses the list length to decide how many pairs to check. Without the list, each extra reading would require another named variable and another comparison. Now explain what breaks if we sort before counting.</p></section><footer><a href="https://class.avendano.xyz/ap-computer-science-principles/assignments/tides.html">Open Problem Set 2</a></footer></main></body></html>
