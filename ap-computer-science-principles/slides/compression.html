@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a smaller file keep every pixel? · AP Computer Science Principles</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="/assets/slides/deck.css">
+<link rel="stylesheet" href="/assets/slides/archive.css">
+</head>
+<body><div class="reveal"><div class="slides">
+<section class="cover"><div style="height:720px;display:flex;flex-direction:column;align-items:center;justify-content:center"><p class="eyebrow">AP Computer Science Principles</p><h1>Can a smaller file keep every pixel?</h1><p class="kicker-line">Big Idea 2 · Data</p><div class="rule"></div><p class="meta-line">Willie Avendano · The Cushman School</p></div></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · Raw data</p>
+<h2>Can a shorter message keep every pixel?</h2>
+<div class="pair"><img src="compression/01.png" alt="12 pixels in one row • Two colors, 0 and 1 • Original size = 12 bits">
+<div class="steps"><p><strong>One bit per pixel</strong></p><p>Each 0 represents a white pixel. Each 1 represents a black pixel. This row uses 12 bits before compression.</p></div></div>
+<p class="ask">If you knew only the number of black pixels, could you recreate this row?</p>
+<aside class="notes">Imagine a tiny black and white display. Each pixel needs one bit. This row has twelve pixels, but most neighbors have the same color. Could we send fewer bits and still recover every pixel in its original position?<p>Video 0:00 · Can a smaller file keep every pixel?</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · Run lengths</p>
+<h2>Group consecutive pixels</h2>
+<div class="pair"><img src="compression/02.png" alt="First 5 zeros • Then 4 ones • Finally 3 zeros">
+<div class="steps"><p><strong>Five zeros, four ones, three zeros</strong></p><p>A run is one uninterrupted group of equal bits. Keep the two groups of zeros separate so the decoder knows where the ones belong.</p></div></div>
+<p class="ask">Give a different row with eight zeros and four ones. Does it have the same runs?</p>
+<aside class="notes">Read from left to right. Five zeros form the first run. Four ones form the next. Three more zeros finish the row. Keep those two groups of zeros separate. A total of eight zeros and four ones would tell us nothing about their order.<p>Video 0:13 · Can a smaller file keep every pixel?</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · Record format</p>
+<h2>Agree on a binary format</h2>
+<div class="pair"><img src="compression/03.png" alt="1 color bit + 3 count bits • Counts run from 1 to 7 • Each record costs 4 bits">
+<div class="steps"><p><strong>Four bits per record</strong></p><p>The first bit gives the color. Three bits store a count from 001 to 111. Reserve 000 as invalid. Split runs longer than seven.</p></div></div>
+<p class="ask">Why does a run of eight zeros require two records under this rule?</p>
+<aside class="notes">Here is our encoding rule. Write one bit for the color, then three bits for the count. A count of zero is invalid. The largest count is seven, so split any longer run into records of seven and then the remainder. Count only the bits in the message.<p>Video 0:28 · Can a smaller file keep every pixel?</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · Encode</p>
+<h2>Encode the first row</h2>
+<div class="pair"><img src="compression/04.png" alt="0 101 means 5 zeros • 1 100 means 4 ones • 0 011 means 3 zeros">
+<div class="steps"><p><strong>0101 1100 0011</strong></p><p>Read each record as a color followed by a binary count. Three records use 12 bits, tying the original size. Spaces only separate records for readers.</p></div></div>
+<p class="ask">How would you encode five ones instead of five zeros?</p>
+<aside class="notes">Five in binary is one zero one. Add the color bit in front and we have zero, one, zero, one. Encode the other two runs the same way. Three records cost twelve bits. We recovered the pattern without saving any space on this row.<p>Video 0:44 · Can a smaller file keep every pixel?</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · VS Code</p>
+<h2>Build a decoder in Python</h2>
+<div class="pair"><img src="compression/05.png" alt="Input is a list of bit strings • Read the first bit as color • Read 3 count bits">
+<div class="steps"><p><strong>Assume valid four-bit records</strong></p><pre>for bits in records:
+    color = bits[0]
+    count = int(bits[1:], 2)</pre></div></div>
+<p class="ask">For the string &quot;1100&quot;, what does the slice contain and what count does it represent?</p>
+<aside class="notes">In Visual Studio Code, give the decoder a list of four character strings. Assume each record is valid. The first character gives the color. Slice from index one to the end and convert those three digits to an integer using base two.<p>Video 1:00 · Can a smaller file keep every pixel?</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · VS Code</p>
+<h2>Reconstruct the row</h2>
+<div class="pair"><img src="compression/06.png" alt="Repeat each color • Append in the original order • Return after the loop">
+<div class="steps"><p><strong>Build the row in order</strong></p><pre>row = ""
+for bits in records:
+    color = bits[0]
+    count = int(bits[1:], 2)
+    row += color * count
+return row</pre></div></div>
+<p class="ask">What row would you get if you swapped the first and last records?</p>
+<aside class="notes">Python can repeat a string by multiplying it by an integer. Append each repeated color to our row, then return the result after the loop. The strings make the bit pattern easy to see. Our bit budget describes the message, not the memory that Python uses.<p>Video 1:14 · Can a smaller file keep every pixel?</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · Ghostty</p>
+<h2>Check every position</h2>
+<div class="pair"><img src="compression/07.png" alt="000001111000 • Compare with the original • All 12 match">
+<div class="steps"><p><strong>The strings match at all 12 positions</strong></p><p>The decoder repeats each color exactly as many times as the count specifies. Concatenating those pieces in order restores the row.</p></div></div>
+<p class="ask">Why would matching only the original length be a weaker test?</p>
+<aside class="notes">Run the decoder in Ghostty. Compare the entire reconstructed string with the original. They match, including the last three zeros. This example passes. More generally, each record specifies exactly what to append, so decoding every valid encoding restores the original row.<p>Video 1:31 · Can a smaller file keep every pixel?</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · Prediction</p>
+<h2>Which row takes fewer bits?</h2>
+<div class="pair"><img src="compression/08.png" alt="A has 12 zeros • B alternates 0 and 1 for 12 pixels • How many bits per row?">
+<div class="steps"><p><strong>Two rows have 12 pixels each</strong></p><p>A is all zeros. B alternates zeros and ones. Use the longest legal runs. Count only the encoded message bits.</p></div></div>
+<p class="ask">How many four-bit records does each row require? Which row saves space?</p>
+<aside class="notes">Compare two more rows. The first has twelve zeros. The second alternates zero and one for twelve pixels. Remember that a record can hold at most seven copies. How many bits will each encoded row need?<p>Video 1:49 · Can a smaller file keep every pixel?</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · Compression cost</p>
+<h2>Short runs can cost more</h2>
+<div class="pair"><img src="compression/09.png" alt="A uses 2 records = 8 bits • B uses 12 records = 48 bits • Both decode exactly">
+<div class="steps"><p><strong>A needs 8 bits. B needs 48 bits.</strong></p><p>A splits into runs of 7 and 5. B needs twelve records of length 1. Both decode exactly, even though B grows to four times its original size.</p></div></div>
+<p class="ask">How many records can a 12-pixel row use and still save at least one bit?</p>
+<aside class="notes">Split twelve zeros into seven and five. Two records use eight bits, saving four. Alternating colors create twelve runs of one. That costs forty eight bits, four times the original size. Lossless tells you what you can recover. The pattern determines whether this method saves space.<p>Video 2:08 · Can a smaller file keep every pixel?</p></aside></section>
+<section class="lesson"><p class="eyebrow">AP Computer Science Principles · Transfer</p><h2>Try it on a new case</h2><ol><li>Encode a run longer than seven and decode it to check your answer.</li><li>Find the break-even point for a row of 24 pixels.</li><li>Design a one-bit flag that lets the sender choose the shorter format.</li></ol><p class="ask"><a href="https://class.avendano.xyz/ap-computer-science-principles/assignments/compression.html">Start Problem Set 3</a> · <a href="https://class.avendano.xyz/ap-computer-science-principles/">Return to the course</a></p></section>
+</div></div><script src="/assets/vendor/reveal.js/dist/reveal.js"></script>
+<script src="/assets/vendor/reveal.js/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({hash:true, slideNumber:true, controls:true, progress:true, center:false, width:1280, height:720, margin:0.08,plugins:[RevealNotes]});</script></body></html>

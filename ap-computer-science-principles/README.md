@@ -28,6 +28,18 @@ A tide gauge records the same five heights in two orders. Compare adjacent readi
 
 [Download tides.py](resources/tides.py) and open a copy in VS Code. In Ghostty, run `python3 tides.py` from the folder containing the file. Predict the output before you change the order of the readings.
 
+## Can a smaller file keep every pixel?
+
+**Big Idea 2 · Data** · Allow 35–45 minutes.
+
+Encode a row of pixels, reconstruct it in Python and compare bit counts. Find out why a lossless method can make a message larger.
+
+1. [Open the illustrated slides](slides/compression.html) · [Slides PDF](slides/compression.pdf)
+2. [Work through Problem Set 3](assignments/compression.html) · [Printable PDF](assignments/compression.pdf)
+3. [Read the narrated walkthrough](resources/compression.html) to check your reasoning.
+
+[Download decode.py](resources/decode.py) and open a copy in VS Code. In Ghostty, run `python3 decode.py` from the folder containing the file. Try a new set of records and predict the decoded row before you run it.
+
 ## 2026–27 course map
 
 | Big idea | Topic | Multiple-choice weight |

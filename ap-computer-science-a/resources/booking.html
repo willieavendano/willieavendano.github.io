@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design a booking class · Walkthrough</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/archive-lab.css">
+</head>
+<body class="syllabus"><main class="sheet lab">
+<header class="syl-head"><a href="../">← AP Computer Science A</a><h1>Design a booking class</h1><p>Illustrated transcript · Unit 3 · Class creation</p></header><section><h2>0:00 · Can two clubs share one counter?</h2>
+<img src="../slides/booking/01.png" style="width:100%;max-width:26rem" alt="Art has 2 seats • Chess has 1 seat • Each club tracks its own seats">
+<p>Two clubs use the same booking system. Art opens with two seats and chess opens with one. A student books the last chess seat. Should that change the art club? Let&#x27;s design a class that keeps the two counts independent.</p></section><section><h2>0:13 · Define the rules first</h2>
+<img src="../slides/booking/02.png" style="width:100%;max-width:26rem" alt="Start with capacity ≥ 0 • Success uses exactly one seat • Failure leaves the count alone">
+<p>A booking request returns true when a seat is available. It must also use exactly one seat. When the club is full, return false and leave the count at zero. That gives us a rule we can check after every call. Seats left can never be negative.</p></section><section><h2>0:30 · Give each object its own field</h2>
+<img src="../slides/booking/03.png" style="width:100%;max-width:26rem" alt="Private instance field • Constructor takes capacity • One field per object">
+<p>In Visual Studio Code, declare a private integer called left. Leave out the static keyword so each object gets its own field. The constructor runs when we create a booking object. It copies the starting capacity into that field. We assume a nonnegative capacity.</p></section><section><h2>0:47 · Read the count and book a seat</h2>
+<img src="../slides/booking/04.png" style="width:100%;max-width:26rem" alt="remaining reads the field • book can change it • Inspect the guard">
+<p>The remaining method just reports the current count. The book method checks the field before subtracting one. Look closely at that first attempt. It refuses a request only when the count is already negative. What happens when the last available seat is gone?</p></section><section><h2>1:02 · Expose the boundary error</h2>
+<img src="../slides/booking/05.png" style="width:100%;max-width:26rem" alt="Chess starts at 1 • Two booking attempts • Check the second result">
+<p>Compile and run Booking in Ghostty. The first chess request succeeds. The second one also succeeds, leaving negative one seat. The program runs, but it breaks our rule. Notice that art still has two seats. The problem is the guard, not the way we created the objects.</p></section><section><h2>1:20 · Reject a request at zero</h2>
+<img src="../slides/booking/06.png" style="width:100%;max-width:26rem" alt="Check before subtracting • Return false at zero • No seat lost">
+<p>Back in the editor, reject the request when the count is less than or equal to zero. Returning immediately skips the subtraction. If the method reaches the next line, we know there was at least one seat to use. Now save and rerun exactly the same calls.</p></section><section><h2>1:37 · Check both objects again</h2>
+<img src="../slides/booking/07.png" style="width:100%;max-width:26rem" alt="Chess returns true, then false • Chess has 0 seats • Art still has 2 seats">
+<p>Now the first call returns true and the second returns false. Chess finishes at zero. Art still has two seats. Testing both objects catches a different mistake. A static field would give the class a single shared count, even if we created two objects.</p></section><section><h2>1:54 · What if we copy the variable?</h2>
+<img src="../slides/booking/08.png" style="width:100%;max-width:26rem" alt="Art starts with 2 seats • backup = art • After booking, how many seats?">
+<p>Start with two seats in art. This time, assign art to a variable named backup. There&#x27;s no new constructor call. Book one seat through backup. What will art report, and how many booking objects do these two variables refer to?</p></section><section><h2>2:13 · Two names can reach one object</h2>
+<img src="../slides/booking/09.png" style="width:100%;max-width:26rem" alt="Both names refer to one object • One booking changes one field • Both calls report 1">
+<p>Assignment copies the reference. Both names lead to the same booking object, so both report one seat left. To start an independent club, call the constructor again. When you trace a program, draw one box for each new object and an arrow for each reference.</p></section><footer><a href="https://class.avendano.xyz/ap-computer-science-a/assignments/booking.html">Open Problem Set 3</a></footer></main></body></html>

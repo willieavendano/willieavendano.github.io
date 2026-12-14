@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design a booking class · AP Computer Science A</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="/assets/slides/deck.css">
+<link rel="stylesheet" href="/assets/slides/archive.css">
+</head>
+<body><div class="reveal"><div class="slides">
+<section class="cover"><div style="height:720px;display:flex;flex-direction:column;align-items:center;justify-content:center"><p class="eyebrow">AP Computer Science A</p><h1>Design a booking class</h1><p class="kicker-line">Unit 3 · Class creation</p><div class="rule"></div><p class="meta-line">Willie Avendano · The Cushman School</p></div></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · The model</p>
+<h2>Can two clubs share one counter?</h2>
+<div class="pair"><img src="booking/01.png" alt="Art has 2 seats • Chess has 1 seat • Each club tracks its own seats">
+<div class="steps"><p><strong>Art has 2 seats. Chess has 1.</strong></p><p>Both clubs use the same class. Each club needs its own record of how many seats are still open.</p></div></div>
+<p class="ask">If chess fills up, what should a request for an art seat return?</p>
+<aside class="notes">Two clubs use the same booking system. Art opens with two seats and chess opens with one. A student books the last chess seat. Should that change the art club? Let&#x27;s design a class that keeps the two counts independent.<p>Video 0:00 · Design a booking class</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Method contract</p>
+<h2>Define the rules first</h2>
+<div class="pair"><img src="booking/02.png" alt="Start with capacity ≥ 0 • Success uses exactly one seat • Failure leaves the count alone">
+<div class="steps"><p><strong>A successful call uses one seat</strong></p><p>The method returns true if it books a seat. At zero seats it must return false and leave the count unchanged.</p></div></div>
+<p class="ask">Which two things should a test check after each request?</p>
+<aside class="notes">A booking request returns true when a seat is available. It must also use exactly one seat. When the club is full, return false and leave the count at zero. That gives us a rule we can check after every call. Seats left can never be negative.<p>Video 0:13 · Design a booking class</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · VS Code</p>
+<h2>Give each object its own field</h2>
+<div class="pair"><img src="booking/03.png" alt="Private instance field • Constructor takes capacity • One field per object">
+<div class="steps"><p><strong>Each object has its own field</strong></p><pre>private int left;
+
+public Booking(int capacity) {
+    left = capacity;
+}</pre></div></div>
+<p class="ask">Assume capacity is nonnegative. Why would a static field be a problem here?</p>
+<aside class="notes">In Visual Studio Code, declare a private integer called left. Leave out the static keyword so each object gets its own field. The constructor runs when we create a booking object. It copies the starting capacity into that field. We assume a nonnegative capacity.<p>Video 0:30 · Design a booking class</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Code review</p>
+<h2>Read the count and book a seat</h2>
+<div class="pair"><img src="booking/04.png" alt="remaining reads the field • book can change it • Inspect the guard">
+<div class="steps"><p><strong>Trace this first attempt at zero</strong></p><pre>public boolean book() {
+    if (left &lt; 0) return false;
+    left--;
+    return true;
+}</pre></div></div>
+<p class="ask">Which statement runs after the guard when left is exactly zero?</p>
+<aside class="notes">The remaining method just reports the current count. The book method checks the field before subtracting one. Look closely at that first attempt. It refuses a request only when the count is already negative. What happens when the last available seat is gone?<p>Video 0:47 · Design a booking class</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Ghostty</p>
+<h2>Expose the boundary error</h2>
+<div class="pair"><img src="booking/05.png" alt="Chess starts at 1 • Two booking attempts • Check the second result">
+<div class="steps"><p><strong>A second booking succeeds at zero</strong></p><p>The first request uses the only chess seat. The second leaves −1 seats. Art stays at 2, so the club counts are independent.</p></div></div>
+<p class="ask">What is the smallest starting capacity and fewest calls that can expose this bug?</p>
+<aside class="notes">Compile and run Booking in Ghostty. The first chess request succeeds. The second one also succeeds, leaving negative one seat. The program runs, but it breaks our rule. Notice that art still has two seats. The problem is the guard, not the way we created the objects.<p>Video 1:02 · Design a booking class</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · VS Code</p>
+<h2>Reject a request at zero</h2>
+<div class="pair"><img src="booking/06.png" alt="Check before subtracting • Return false at zero • No seat lost">
+<div class="steps"><p><strong>Reject the request before changing left</strong></p><pre>if (left &lt;= 0) return false;
+left--;
+return true;</pre></div></div>
+<p class="ask">If execution reaches the subtraction, what do you know about the old value of left?</p>
+<aside class="notes">Back in the editor, reject the request when the count is less than or equal to zero. Returning immediately skips the subtraction. If the method reaches the next line, we know there was at least one seat to use. Now save and rerun exactly the same calls.<p>Video 1:20 · Design a booking class</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Ghostty</p>
+<h2>Check both objects again</h2>
+<div class="pair"><img src="booking/07.png" alt="Chess returns true, then false • Chess has 0 seats • Art still has 2 seats">
+<div class="steps"><p><strong>Chess now returns true, then false</strong></p><p>Check both return values and both final counts. Chess ends at 0 and art still has 2. The same inputs now satisfy the contract.</p></div></div>
+<p class="ask">Why would testing just the first successful call miss this defect?</p>
+<aside class="notes">Now the first call returns true and the second returns false. Chess finishes at zero. Art still has two seats. Testing both objects catches a different mistake. A static field would give the class a single shared count, even if we created two objects.<p>Video 1:37 · Design a booking class</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Prediction</p>
+<h2>What if we copy the variable?</h2>
+<div class="pair"><img src="booking/08.png" alt="Art starts with 2 seats • backup = art • After booking, how many seats?">
+<div class="steps"><p><strong>Start a fresh trace</strong></p><pre>Booking art = new Booking(2);
+Booking backup = art;
+backup.book();</pre></div></div>
+<p class="ask">What does art.remaining() return? How many constructors ran?</p>
+<aside class="notes">Start with two seats in art. This time, assign art to a variable named backup. There&#x27;s no new constructor call. Book one seat through backup. What will art report, and how many booking objects do these two variables refer to?<p>Video 1:54 · Design a booking class</p></aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Reference assignment</p>
+<h2>Two names can reach one object</h2>
+<div class="pair"><img src="booking/09.png" alt="Both names refer to one object • One booking changes one field • Both calls report 1">
+<div class="steps"><p><strong>Both names reach the same field</strong></p><p>Assignment copies the reference. Booking through backup leaves 1 seat for either name to report. A new constructor call creates a separate object.</p></div></div>
+<p class="ask">What one line would give backup an independent copy of the current seat count?</p>
+<aside class="notes">Assignment copies the reference. Both names lead to the same booking object, so both report one seat left. To start an independent club, call the constructor again. When you trace a program, draw one box for each new object and an arrow for each reference.<p>Video 2:13 · Design a booking class</p></aside></section>
+<section class="lesson"><p class="eyebrow">AP Computer Science A · Transfer</p><h2>Try it on a new case</h2><ol><li>Trace a booking when no seats remain. Record the result and the field value.</li><li>Draw references before and after a reassignment.</li><li>Extend the class so that canceling cannot exceed the original capacity.</li></ol><p class="ask"><a href="https://class.avendano.xyz/ap-computer-science-a/assignments/booking.html">Start Problem Set 3</a> · <a href="https://class.avendano.xyz/ap-computer-science-a/">Return to the course</a></p></section>
+</div></div><script src="/assets/vendor/reveal.js/dist/reveal.js"></script>
+<script src="/assets/vendor/reveal.js/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({hash:true, slideNumber:true, controls:true, progress:true, center:false, width:1280, height:720, margin:0.08,plugins:[RevealNotes]});</script></body></html>

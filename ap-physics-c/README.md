@@ -26,6 +26,16 @@ A cart keeps rolling after the force reverses. Use signed area and an integral t
 2. [Work through Problem Set 2](assignments/work-energy.html) · [Printable PDF](assignments/work-energy.pdf)
 3. [Read the narrated walkthrough](resources/work-energy.html) to check your reasoning.
 
+## Will the cart bounce back?
+
+**Unit 4 · Linear momentum** · Allow 35–45 minutes.
+
+Read a force–time graph to predict whether a bumper stops a cart or sends it back. Find the instant of reversal and compare impulse with work.
+
+1. [Open the illustrated slides](slides/impulse.html) · [Slides PDF](slides/impulse.pdf)
+2. [Work through Problem Set 3](assignments/impulse.html) · [Printable PDF](assignments/impulse.pdf)
+3. [Read the narrated walkthrough](resources/impulse.html) to check your reasoning.
+
 ## 2026–27 course map
 
 | Unit | Topic | Multiple-choice weight |

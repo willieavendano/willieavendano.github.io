@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a smaller file keep every pixel? · Walkthrough</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/archive-lab.css">
+</head>
+<body class="syllabus"><main class="sheet lab">
+<header class="syl-head"><a href="../">← AP Computer Science Principles</a><h1>Can a smaller file keep every pixel?</h1><p>Illustrated transcript · Big Idea 2 · Data</p></header><section><h2>0:00 · Can a shorter message keep every pixel?</h2>
+<img src="../slides/compression/01.png" style="width:100%;max-width:26rem" alt="12 pixels in one row • Two colors, 0 and 1 • Original size = 12 bits">
+<p>Imagine a tiny black and white display. Each pixel needs one bit. This row has twelve pixels, but most neighbors have the same color. Could we send fewer bits and still recover every pixel in its original position?</p></section><section><h2>0:13 · Group consecutive pixels</h2>
+<img src="../slides/compression/02.png" style="width:100%;max-width:26rem" alt="First 5 zeros • Then 4 ones • Finally 3 zeros">
+<p>Read from left to right. Five zeros form the first run. Four ones form the next. Three more zeros finish the row. Keep those two groups of zeros separate. A total of eight zeros and four ones would tell us nothing about their order.</p></section><section><h2>0:28 · Agree on a binary format</h2>
+<img src="../slides/compression/03.png" style="width:100%;max-width:26rem" alt="1 color bit + 3 count bits • Counts run from 1 to 7 • Each record costs 4 bits">
+<p>Here is our encoding rule. Write one bit for the color, then three bits for the count. A count of zero is invalid. The largest count is seven, so split any longer run into records of seven and then the remainder. Count only the bits in the message.</p></section><section><h2>0:44 · Encode the first row</h2>
+<img src="../slides/compression/04.png" style="width:100%;max-width:26rem" alt="0 101 means 5 zeros • 1 100 means 4 ones • 0 011 means 3 zeros">
+<p>Five in binary is one zero one. Add the color bit in front and we have zero, one, zero, one. Encode the other two runs the same way. Three records cost twelve bits. We recovered the pattern without saving any space on this row.</p></section><section><h2>1:00 · Build a decoder in Python</h2>
+<img src="../slides/compression/05.png" style="width:100%;max-width:26rem" alt="Input is a list of bit strings • Read the first bit as color • Read 3 count bits">
+<p>In Visual Studio Code, give the decoder a list of four character strings. Assume each record is valid. The first character gives the color. Slice from index one to the end and convert those three digits to an integer using base two.</p></section><section><h2>1:14 · Reconstruct the row</h2>
+<img src="../slides/compression/06.png" style="width:100%;max-width:26rem" alt="Repeat each color • Append in the original order • Return after the loop">
+<p>Python can repeat a string by multiplying it by an integer. Append each repeated color to our row, then return the result after the loop. The strings make the bit pattern easy to see. Our bit budget describes the message, not the memory that Python uses.</p></section><section><h2>1:31 · Check every position</h2>
+<img src="../slides/compression/07.png" style="width:100%;max-width:26rem" alt="000001111000 • Compare with the original • All 12 match">
+<p>Run the decoder in Ghostty. Compare the entire reconstructed string with the original. They match, including the last three zeros. This example passes. More generally, each record specifies exactly what to append, so decoding every valid encoding restores the original row.</p></section><section><h2>1:49 · Which row takes fewer bits?</h2>
+<img src="../slides/compression/08.png" style="width:100%;max-width:26rem" alt="A has 12 zeros • B alternates 0 and 1 for 12 pixels • How many bits per row?">
+<p>Compare two more rows. The first has twelve zeros. The second alternates zero and one for twelve pixels. Remember that a record can hold at most seven copies. How many bits will each encoded row need?</p></section><section><h2>2:08 · Short runs can cost more</h2>
+<img src="../slides/compression/09.png" style="width:100%;max-width:26rem" alt="A uses 2 records = 8 bits • B uses 12 records = 48 bits • Both decode exactly">
+<p>Split twelve zeros into seven and five. Two records use eight bits, saving four. Alternating colors create twelve runs of one. That costs forty eight bits, four times the original size. Lossless tells you what you can recover. The pattern determines whether this method saves space.</p></section><footer><a href="https://class.avendano.xyz/ap-computer-science-principles/assignments/compression.html">Open Problem Set 3</a></footer></main></body></html>

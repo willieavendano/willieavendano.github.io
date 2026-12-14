@@ -28,6 +28,18 @@ A weather station reports both dry days and missing days. Trace an ArrayList, fi
 
 [Download Rain.java](resources/Rain.java) and open a copy in VS Code. In Ghostty, run `javac Rain.java` and then `java Rain` from the folder containing the file. The download includes the repair shown in the video.
 
+## Design a booking class
+
+**Unit 3 · Class creation** · Allow 35–45 minutes.
+
+Two clubs use the same booking system. Repair a method that sells one seat too many, then trace what changes when two variables refer to the same object.
+
+1. [Open the illustrated slides](slides/booking.html) · [Slides PDF](slides/booking.pdf)
+2. [Work through Problem Set 3](assignments/booking.html) · [Printable PDF](assignments/booking.pdf)
+3. [Read the narrated walkthrough](resources/booking.html) to check your reasoning.
+
+[Download Booking.java](resources/Booking.java) and open a copy in VS Code. In Ghostty, run `javac Booking.java` and then `java Booking` from the folder containing the file. The download includes the repair shown in the video.
+
 ## 2026–27 course map
 
 | Unit | Topic | Multiple-choice weight |
