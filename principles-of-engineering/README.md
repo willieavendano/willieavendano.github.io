@@ -6,6 +6,15 @@
 
 ---
 
+## Spring robotics studio
+
+Open your project for the build log, parts list, printable CAD, wiring diagrams, Python lab and final test sheets.
+
+- [Joey · BrickSort](/principles-of-engineering/robots/joey/) — Measure and sort three LEGO brick sizes with a tabletop arm.
+- [Gustavo · Cleanup rover](/principles-of-engineering/robots/gustavo/) — Collect paper with a lifting scoop and deliver it to a marked tray.
+- [Download the shared Block 1 build calendar](/principles-of-engineering/robots/sessions.ics) · January 5–April 27, 2027
+- [Teacher parts desk and order checklist](/principles-of-engineering/robots/order.html)
+
 ## Overview
 
 A project-based survey of mechanical, civil, and electrical engineering — the second course in Cushman's **PLTW engineering pathway** ([Engineering Fundamentals](/engineering-fundamentals/) → [Intro to Engineering Design](/intro-to-engineering-design/) → this course). Students work as engineering teams through four build arcs — mechanisms & energy, statics & materials, control systems, and statistics & kinematics — then integrate all four in an open-ended capstone. Assessment is what you built and how you documented it: demos, load tests, competitions, and the engineering notebook.

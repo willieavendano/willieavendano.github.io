@@ -1,0 +1,228 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cushman//PoE Robot Sessions//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:PoE Robot Build Sessions
+X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+DTSTART:20070311T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+END:DAYLIGHT
+BEGIN:STANDARD
+DTSTART:20071104T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:poe-robots-20270105@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270105T081300
+DTEND;TZID=America/New_York:20270105T090800
+SUMMARY:PoE Robot Kickoff
+DESCRIPTION:Joey: Sketch the Pi 3 arm with three servo axes\, parallel grip
+ per\, fixed brick stop and VL53L0X. Turn in a labeled sketch and a test ca
+ rd for 27 correct sorts out of 30 within 10 s per cycle.\nGustavo: Sketch 
+ the Pi 3 two-wheel-drive rover with USB camera\, colored paper and dock\, 
+ short servo-lift scoop\, keeper and obstacle range sensor. Turn in a label
+ ed sketch and a pickup-to-dock flowchart.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270107@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270107T081300
+DTEND;TZID=America/New_York:20270107T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Mock up the stop and gripper in cardboard if parts are la
+ te. Submit a dimensioned sensor-to-stop layout and hand-measured lengths f
+ or 2x2\, 2x4 and 2x6 bricks.\nGustavo: Mock up the scoop and keeper in pap
+ er or cardboard. Photograph the paper and dock colors under two lighting c
+ onditions and save labeled images for offline training if parts are late.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270112@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270112T081300
+DTEND;TZID=America/New_York:20270112T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Replay simulated VL53L0X distances through the length cla
+ ssifier while waiting for hardware. Submit a CSV with predicted and expect
+ ed brick sizes and boundary cases for 2x2\, 2x4 and 2x6.\nGustavo: Train a
+  paper-versus-dock color model offline from labeled images. Submit the mod
+ el\, a held-out confusion matrix and examples of missed detections.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270120@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270120T081300
+DTEND;TZID=America/New_York:20270120T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Build the base and three servo joints. Submit a photo wit
+ h the axes labeled and record each joint’s free travel and any interfere
+ nce.\nGustavo: Assemble the 2WD chassis and mount the USB camera. Submit a
+  labeled photo and a camera frame showing the floor ahead and the scoop ap
+ proach area.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270126@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270126T081300
+DTEND;TZID=America/New_York:20270126T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Fit the parallel jaws and fixed stop. Film a dry run show
+ ing all three brick sizes seated against the stop and held by the jaws.\nG
+ ustavo: Fit the short servo-lift scoop and keeper. Film five manual loadin
+ g and lifting attempts and record how many balls stay in the scoop.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270204@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270204T081300
+DTEND;TZID=America/New_York:20270204T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Wire the Pi 3\, servo power and VL53L0X on I2C. Submit a 
+ wiring diagram\, sensor detection output and a log of each servo respondin
+ g individually.\nGustavo: Wire the Pi 3\, motor driver\, USB camera\, scoo
+ p servo and obstacle range sensor. Submit a wiring diagram and bench resul
+ ts for wheel direction\, video\, servo motion and range readings.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270209@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270209T081300
+DTEND;TZID=America/New_York:20270209T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Calibrate safe joint endpoints and record ten VL53L0X rea
+ dings for each size seated at the stop\, plus empty readings. Submit the r
+ aw data and proposed size thresholds.\nGustavo: Run the trained color mode
+ l on live USB video. Submit labeled frames of paper and dock detections un
+ der two lighting conditions and a count of false detections.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270218@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270218T081300
+DTEND;TZID=America/New_York:20270218T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Program approach\, grip\, sense and release poses. Submit
+  the pose table and a video showing a slow cycle with each brick size.\nGu
+ stavo: Calibrate approach speed\, scoop lift and keeper position. Submit t
+ he settings and a ten-attempt table of pickups and balls retained through
+  a turn.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270223@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270223T081300
+DTEND;TZID=America/New_York:20270223T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Connect the length classifier to the three sort positions
+ . Log ten mixed trials with actual size\, predicted size and destination.\
+ nGustavo: Set the obstacle range threshold and give stop priority over dri
+ ve commands. Log trigger distance and stopping distance in five approach t
+ rials.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270304@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270304T081300
+DTEND;TZID=America/New_York:20270304T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Run ten timed mixed-size sorts. Log classification\, plac
+ ement and elapsed time per cycle\, then identify the most frequent error o
+ r delay.\nGustavo: Integrate paper acquisition\, scoop lift and colored-do
+ ck approach. Film an end-to-end run and log five attempts with pickup\, re
+ tention and docking outcomes.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270309@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270309T081300
+DTEND;TZID=America/New_York:20270309T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Correct the main error or delay and rerun the same ten tr
+ ial conditions. Submit paired results showing accuracy and elapsed time be
+ fore and after the change.\nGustavo: Correct the most frequent pickup or d
+ ocking failure. Repeat the five runs and include an obstacle on the route 
+ to verify the range stop. Submit paired results and a stop video.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270318@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270318T081300
+DTEND;TZID=America/New_York:20270318T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Run a randomized 30-sort baseline with ten bricks of each
+  size. Submit per-trial outcomes and times against 27 correct sorts and th
+ e 10 s per-cycle limit.\nGustavo: Run ten end-to-end trials under two ligh
+ ting conditions. Record paper acquisition\, retention and delivery to the 
+ dock\, plus stop results for trials with an obstacle.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270401@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270401T081300
+DTEND;TZID=America/New_York:20270401T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Adjust alignment\, distance thresholds or motion based on
+  the baseline. Submit the changed setting and a ten-sort check with elapse
+ d times.\nGustavo: Adjust the color model\, keeper or steering based on th
+ e baseline. Submit the changed setting and a before-and-after table under 
+ the same trial conditions.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270408@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270408T081300
+DTEND;TZID=America/New_York:20270408T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Retest with 30 freshly randomized bricks. Submit the raw 
+ trial log\, correct-sort count and the number of cycles over 10 s.\nGustav
+ o: Retest with ten routes using varied paper positions and lighting\, incl
+ uding obstacle trials. Submit the run log and range readings at each stop.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270413@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270413T081300
+DTEND;TZID=America/New_York:20270413T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Recheck remaining misses after a targeted fix. Submit the
+  fix\, retest results and a video of the full Pi 3 measure-and-sort cycle.
+ \nGustavo: Recheck remaining failures after a targeted fix. Submit a video
+  of pickup\, keeper retention and docking\, plus a separate obstacle-stop 
+ clip and the retest counts.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270422@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270422T081300
+DTEND;TZID=America/New_York:20270422T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Run the final balanced 30-sort test and submit the signed
+  log with actual size\, destination and elapsed time per trial. Report whe
+ ther at least 27 sorts were correct and every cycle took 10 s or less.\nGu
+ stavo: Run the final ten-route demonstration and submit the trial log\, fi
+ nal wiring and model settings. Report pickup\, delivery and obstacle-stop 
+ results with video evidence.
+END:VEVENT
+BEGIN:VEVENT
+UID:poe-robots-20270427@willieavendano.github.io
+DTSTAMP:20261214T173629Z
+DTSTART;TZID=America/New_York:20270427T081300
+DTEND;TZID=America/New_York:20270427T090800
+SUMMARY:PoE Robot Build Session
+DESCRIPTION:Joey: Repeat the final protocol after a cold start and any last
+  fix. Submit the 30-row retest log\, correct-sort count and slowest cycle 
+ against the 27/30 and 10 s targets.\nGustavo: Repeat the ten-route protoco
+ l after a cold start and any last fix. Submit the retest log with pickup\,
+  retention\, colored-dock delivery and obstacle range-stop outcomes.
+END:VEVENT
+END:VCALENDAR

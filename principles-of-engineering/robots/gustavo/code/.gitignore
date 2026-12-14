@@ -1,0 +1,8 @@
+# Photos you take can show people and the room, and calibration only fits
+# one robot in one light. Neither belongs in the repository.
+data/
+data_sim/
+sim_frames/
+calibration/
+__pycache__/
+.pytest_cache/

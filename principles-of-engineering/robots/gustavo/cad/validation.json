@@ -1,0 +1,335 @@
+{
+  "robot": "Gustavo",
+  "constraints": {
+    "max_part_envelope_mm": 165.0,
+    "max_assembled_base_mm": 250.0,
+    "max_total_pla_g": 250.0,
+    "max_part_print_hr": 4.0
+  },
+  "assembled_dimensions_mm": {
+    "chassis_base_length": 164.0,
+    "wheel_to_wheel_width": 180.0,
+    "max_length_with_scoop": 242.74,
+    "height_to_webcam_shelf": 122.0,
+    "ground_clearance": 18.0,
+    "wheelbase_axle_to_caster": 122.0,
+    "wheel_track_center_to_center": 154.0
+  },
+  "totals": {
+    "unique_stls": 11,
+    "total_printed_pieces": 15,
+    "total_mass_sliced_est_g": 165.1,
+    "total_mass_100pct_g": 242.8,
+    "max_part_print_time_hr": 3.96
+  },
+  "parts": [
+    {
+      "part": "chassis_base",
+      "qty": 1,
+      "stl": "stl/chassis_base.stl",
+      "extents_mm": [
+        164.0,
+        120.0,
+        29.0
+      ],
+      "watertight": true,
+      "faces": 15868,
+      "volume_cm3": 69.13,
+      "mass_100pct_g": 85.7,
+      "mass_sliced_est_g": 58.3,
+      "print_time_est_hr": 3.96
+    },
+    {
+      "part": "electronics_deck",
+      "qty": 1,
+      "stl": "stl/electronics_deck.stl",
+      "extents_mm": [
+        162.0,
+        116.0,
+        8.0
+      ],
+      "watertight": true,
+      "faces": 17896,
+      "volume_cm3": 50.37,
+      "mass_100pct_g": 62.5,
+      "mass_sliced_est_g": 42.5,
+      "print_time_est_hr": 2.85
+    },
+    {
+      "part": "deck_pillar",
+      "qty": 4,
+      "stl": "stl/deck_pillar.stl",
+      "extents_mm": [
+        9.0,
+        9.0,
+        39.0
+      ],
+      "watertight": true,
+      "faces": 1544,
+      "volume_cm3": 1.75,
+      "mass_100pct_g": 2.2,
+      "mass_sliced_est_g": 1.5,
+      "print_time_est_hr": 0.2
+    },
+    {
+      "part": "skid_caster",
+      "qty": 1,
+      "stl": "stl/skid_caster.stl",
+      "extents_mm": [
+        18.0,
+        43.99,
+        18.0
+      ],
+      "watertight": true,
+      "faces": 7790,
+      "volume_cm3": 5.23,
+      "mass_100pct_g": 6.5,
+      "mass_sliced_est_g": 4.4,
+      "print_time_est_hr": 0.34
+    },
+    {
+      "part": "scoop_mount",
+      "qty": 1,
+      "stl": "stl/scoop_mount.stl",
+      "extents_mm": [
+        28.5,
+        72.5,
+        35.5
+      ],
+      "watertight": true,
+      "faces": 6976,
+      "volume_cm3": 10.71,
+      "mass_100pct_g": 13.3,
+      "mass_sliced_est_g": 9.0,
+      "print_time_est_hr": 0.69
+    },
+    {
+      "part": "lift_arm_right",
+      "qty": 1,
+      "stl": "stl/lift_arm_right.stl",
+      "extents_mm": [
+        48.7,
+        14.4,
+        5.5
+      ],
+      "watertight": true,
+      "faces": 4040,
+      "volume_cm3": 2.59,
+      "mass_100pct_g": 3.2,
+      "mass_sliced_est_g": 2.2,
+      "print_time_est_hr": 0.16
+    },
+    {
+      "part": "lift_arm_left",
+      "qty": 1,
+      "stl": "stl/lift_arm_left.stl",
+      "extents_mm": [
+        47.7,
+        12.4,
+        5.5
+      ],
+      "watertight": true,
+      "faces": 2656,
+      "volume_cm3": 2.29,
+      "mass_100pct_g": 2.8,
+      "mass_sliced_est_g": 1.9,
+      "print_time_est_hr": 0.14
+    },
+    {
+      "part": "upper_link",
+      "qty": 2,
+      "stl": "stl/upper_link.stl",
+      "extents_mm": [
+        54.9,
+        9.6,
+        4.0
+      ],
+      "watertight": true,
+      "faces": 2544,
+      "volume_cm3": 1.62,
+      "mass_100pct_g": 2.0,
+      "mass_sliced_est_g": 1.4,
+      "print_time_est_hr": 0.1
+    },
+    {
+      "part": "scoop_bucket",
+      "qty": 1,
+      "stl": "stl/scoop_bucket.stl",
+      "extents_mm": [
+        49.25,
+        78.0,
+        42.25
+      ],
+      "watertight": true,
+      "faces": 9038,
+      "volume_cm3": 18.44,
+      "mass_100pct_g": 22.9,
+      "mass_sliced_est_g": 15.5,
+      "print_time_est_hr": 1.14
+    },
+    {
+      "part": "retaining_flap",
+      "qty": 1,
+      "stl": "stl/retaining_flap.stl",
+      "extents_mm": [
+        15.5,
+        54.4,
+        30.8
+      ],
+      "watertight": true,
+      "faces": 3388,
+      "volume_cm3": 2.91,
+      "mass_100pct_g": 3.6,
+      "mass_sliced_est_g": 2.5,
+      "print_time_est_hr": 0.24
+    },
+    {
+      "part": "sensor_mast",
+      "qty": 1,
+      "stl": "stl/sensor_mast.stl",
+      "extents_mm": [
+        26.0,
+        56.0,
+        59.0
+      ],
+      "watertight": true,
+      "faces": 6832,
+      "volume_cm3": 23.75,
+      "mass_100pct_g": 29.5,
+      "mass_sliced_est_g": 20.0,
+      "print_time_est_hr": 1.48
+    }
+  ],
+  "kinematics": {
+    "pickup_open": {
+      "theta1_deg": -42.0,
+      "C": [
+        98.753,
+        3.911
+      ],
+      "D": [
+        98.727,
+        21.911
+      ],
+      "phi_deg": 0.08,
+      "alpha2_deg": -39.95,
+      "mu_deg": 130.04,
+      "floor_back_z": 1.41,
+      "tip_x": 140.76,
+      "tip_z": 1.47,
+      "total_length_mm": 234.76,
+      "flap_deg": 55.0,
+      "scoop_z_min": 1.4,
+      "scoop_z_max": 43.71,
+      "flap_z_max": 56.95,
+      "vl53_cone_clearance_at_front_mm": 7.64,
+      "collisions": 0
+    },
+    "pickup_close": {
+      "theta1_deg": -42.0,
+      "C": [
+        98.753,
+        3.911
+      ],
+      "D": [
+        98.727,
+        21.911
+      ],
+      "phi_deg": 0.08,
+      "alpha2_deg": -39.95,
+      "mu_deg": 130.04,
+      "floor_back_z": 1.41,
+      "tip_x": 140.76,
+      "tip_z": 1.47,
+      "total_length_mm": 234.76,
+      "flap_deg": -42.0,
+      "scoop_z_min": 1.4,
+      "scoop_z_max": 43.71,
+      "flap_z_max": 41.95,
+      "vl53_cone_clearance_at_front_mm": 21.44,
+      "collisions": 0
+    },
+    "carry_closed": {
+      "theta1_deg": -15.0,
+      "C": [
+        106.773,
+        18.683
+      ],
+      "D": [
+        106.978,
+        36.681
+      ],
+      "phi_deg": -0.65,
+      "alpha2_deg": -18.43,
+      "mu_deg": 107.78,
+      "floor_back_z": 16.18,
+      "tip_x": 148.74,
+      "tip_z": 15.71,
+      "total_length_mm": 242.74,
+      "flap_deg": -42.0,
+      "scoop_z_min": 15.7,
+      "scoop_z_max": 58.39,
+      "flap_z_max": 56.39,
+      "vl53_cone_clearance_at_front_mm": 3.36,
+      "collisions": 0
+    },
+    "dump_closed": {
+      "theta1_deg": 46.0,
+      "C": [
+        97.008,
+        53.896
+      ],
+      "D": [
+        105.145,
+        69.952
+      ],
+      "phi_deg": -26.88,
+      "alpha2_deg": 24.73,
+      "mu_deg": 38.39,
+      "floor_back_z": 51.67,
+      "tip_x": 133.34,
+      "tip_z": 32.68,
+      "total_length_mm": 227.34,
+      "flap_deg": -42.0,
+      "scoop_z_min": 32.22,
+      "scoop_z_max": 87.54,
+      "flap_z_max": 76.96,
+      "vl53_cone_clearance_at_front_mm": -22.88,
+      "collisions": 0
+    },
+    "dump_open": {
+      "theta1_deg": 46.0,
+      "C": [
+        97.008,
+        53.896
+      ],
+      "D": [
+        105.145,
+        69.952
+      ],
+      "phi_deg": -26.88,
+      "alpha2_deg": 24.73,
+      "mu_deg": 38.39,
+      "floor_back_z": 51.67,
+      "tip_x": 133.34,
+      "tip_z": 32.68,
+      "total_length_mm": 227.34,
+      "flap_deg": 55.0,
+      "scoop_z_min": 32.22,
+      "scoop_z_max": 87.54,
+      "flap_z_max": 84.34,
+      "vl53_cone_clearance_at_front_mm": -28.83,
+      "collisions": 0
+    }
+  },
+  "checks": {
+    "all_stls_watertight": true,
+    "all_parts_within_165mm": true,
+    "assembled_under_250mm": true,
+    "total_pla_under_250g": true,
+    "all_parts_under_4h": true,
+    "static_collisions": 0,
+    "hardware_collisions": 0,
+    "kinematic_pose_collisions": 0
+  }
+}

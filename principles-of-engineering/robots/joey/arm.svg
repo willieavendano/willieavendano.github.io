@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 280" fill="none" stroke="#a9ede3" stroke-width="2.4" stroke-linejoin="round">
+<defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#638387" stroke="none"/></pattern></defs>
+<rect width="460" height="280" fill="url(#p)" stroke="none"/>
+<path d="M18 232H442M94 8V244M378 55V244" stroke-width="1" stroke-dasharray="4 5"/>
+<g fill="#193e52"><path d="M28 231v-12h132v12zM56 219v-42h76v42zM43 177v-9h102v9zM62 168v-45h62v45"/>
+<path d="M84 117L221 19l20 30L104 147z"/><path d="M223 19h168v42H223z"/>
+<path d="M358 61v60h-26v14h91v-14h-26V61M342 135v35h15v-35M399 135v35h15v-35"/></g>
+<g fill="#122940"><circle cx="94" cy="132" r="21"/><circle cx="233" cy="40" r="21"/><circle cx="94" cy="132" r="8"/><circle cx="233" cy="40" r="8"/></g>
+<path d="M139 101l49-34M274 40h61M45 194q50 27 101 0l-10-2M146 194l-4 9"/>
+<g fill="#ffcb7e" stroke="#ffcb7e"><rect x="358" y="149" width="40" height="25" rx="2"/><path d="M363 149v-6h10v6M383 149v-6h10v6"/></g>
+<path d="M320 232v-12h116v12M326 220v-15M426 220v-15M378 184v27m-6-6 6 6 6-6M94 243v15m0-7h284m0-8v15"/>
+<g font-family="monospace" font-size="13" fill="#fff" stroke="none"><text x="22" y="105">01 YAW</text><text x="72" y="25">02 SHOULDER</text><text x="244" y="84">03 ELBOW</text><text x="248" y="160">04 GRIP</text><text x="147" y="271">250 mm · REACH TEST</text></g>
+</svg>

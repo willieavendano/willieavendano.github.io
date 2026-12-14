@@ -1,0 +1,22 @@
+﻿Item,Combined order quantity,BrickSort USD,Link,Status,Variant and checks · 2026-12-14
+PCA9685 · 16-channel assembled PWM board,2 × 1,3.69,https://www.aliexpress.us/item/3256812417431686.html,Cart,"One per build. Angshengda. Verify headers, VCC and V+ are separate. Dec 23–Jan 4."
+"VL53L0X · Black, 3PCS",1 × 3,2.56,https://www.aliexpress.us/item/3256812269824494.html,Cart,One each plus a shared spare. Check 3.3 V supply and bus levels. Fastest 7 days only.
+Female–female jumpers · 20 cm,1 × 40,0.55,https://www.aliexpress.us/item/3256801814340687.html,Cart,Split 20 each. Logic only. Dec 24–31.
+MG90S · 180 Metal positional,3 × 1,3.65,https://www.aliexpress.us/item/3256810343731703.html,Cart,"One jaw, two scoop mechanisms. Confirm arms and screws. Dec 22–30."
+"MG996R · 180° positional, 3PCS",1 × 3,21.65,https://www.aliexpress.us/item/3256811925515531.html,Cart,"Base, shoulder and elbow. Check centering and horn hole pattern. Dec 22–30."
+Servo extension · 300mm-5Pcs,1 × 5,2.99,https://www.aliexpress.us/item/3256811890090734.html,Cart,Use as needed for arm signal routing. Fastest 7 days only.
+Angshengda shipping,1,2.82,https://www.aliexpress.us/p/shoppingcart/index.html,Shipping,Split equally. No final tax or address verified.
+Regulated enclosed 5 V / 10 A supply · Adafruit 658,1,29.95,https://www.adafruit.com/product/658,Separate,2.1 mm DC plug. Power the actuator harness only.
+M2 socket bolts and nuts · M2 total 482pcs,1 kit,2.73,https://www.aliexpress.us/item/3256807086820162.html,Pending,Shared kit. Reference price before welcome deal. Check lengths. Fastest 7 days only.
+M3 socket bolts and nuts · BT3-392pcs,1 kit,6.68,https://www.aliexpress.us/item/3256809030360951.html,Pending,Shared kit. M3 × 4/6/8/10/12/16/18/20 mm. Reference price before welcome deal. Fastest 7 days only.
+Raspberry Pi 3 with header,1 each,0.00,https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/,Verify stock,Provided controller. Check boot and header first.
+Bootable microSD with Raspberry Pi OS,1 each,0.00,,Verify stock,16 GB or larger. Back up existing work before imaging. Assume bundled with Pi.
+Pi power · micro-USB 5.1 V / 2.5 A,1,0.00,https://www.raspberrypi.com/products/micro-usb-power-supply/,Verify stock,Assume included with the Pi.
+Teacher-supplied protected DC harness,1 each,0.00,,Verify stock,"Matching 5.5 × 2.1 female input, inline fuse and holder, enclosed latching NC motor cutoff, insulated distribution and split servo signal leads. See wiring guide for current checks."
+"470–1000 µF, ≥10 V polarized capacitor",1 each,0.00,,Verify stock,Across switched actuator supply at load. Check polarity.
+PLA and classroom tools,1 spool shared,0.00,,Verify stock,"Reserve up to 300 g per robot. Calipers, hex keys, driver, scale, multimeter, ties and mounting tape."
+Deck and jaw hardware,1 set,0.00,,Verify stock,"4 M4×60 bolts, washers and nuts, four rigid 40 mm spacers, two M3×25 bolts, thin washers, four spare locknuts and two spacer stacks. Reserve 16 M3×12, 18 M3 nuts and at least nine M2×10 with nuts from kits. Add 0.5 mm grip pads, two clamps, 160 × 140 scrap board."
+Test station,1,0.00,,Verify stock,"10 g test load, three folded card bins, tape and standard 2×2, 2×4, 2×6 LEGO bricks in different colors."
+Logic bus splitter and ground connections,1 set each,0.00,,Verify stock,"Use a second set of PCA headers if fitted. Check enough signal leads, insulated terminals and a common ground for all boards."
+Shared test equipment,1 set,0.00,,Verify stock,"Servo tester, current-limited bench supply, scale, stopwatch, insulated hand tools. Teacher checks outputs before attaching a motor."
+Priced subtotal USD excluding unknowns,,77.27,,Estimate,Stock and shipping outside the cart require confirmation.

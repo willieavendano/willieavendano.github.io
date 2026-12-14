@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cleanup rover · Gustavo · POE</title><link rel="stylesheet" href="../lab.css"><link rel="icon" href="../../../favicon.ico"></head>
+<body data-student="gustavo">
+<header><div class="wrap">
+<div class="brow"><a href="../../index.html">← Principles of Engineering</a><span>BLOCK 1 / SPRING 2027</span></div>
+<div class="hero"><div><div class="eyebrow">Gustavo’s robotics project · Pi 3</div>
+<h1>Cleanup rover</h1><p>Find a paper ball, catch it with a lifting scoop and deliver it to a marked tray. Stop if the path is blocked.</p><p class="eyebrow">2 driven wheels · 2 servos · 1 paper ball</p>
+<div class="links"><a href="kit.zip" download>Download build kit ↓</a><a href="#schedule">Build periods</a></div></div>
+<figure><img src="rover.svg" alt="Side view of the camera, range sensor and keeper above the lifting scoop"></figure></div></div></header>
+<nav aria-label="Project sections"><div class="wrap"><a href="#schedule">Tracker</a><a href="#parts">Parts</a><a href="#print">CAD &amp; prints</a><a href="#make">Assembly</a><a href="#wire">Wiring</a><a href="#learn">Code &amp; training</a><a href="#score">Test log</a></div></nav>
+<main><section id="schedule">
+<div class="kicker">01 / January 5 – April 27</div><h2>Build log</h2>
+<div class="focus"><div><h3 id="tally"></h3><progress id="progress" aria-label="Completed periods" max="17" value="0"></progress><p>17 sessions · 15 h 35 min</p></div>
+<div><small id="upcoming"></small><p id="brief"></p><button id="jump">Open next session</button></div></div>
+<p>We use the first 55 minutes of each selected block, <b>8:13–9:08 a.m. Eastern</b>. Allow five minutes to set up, forty to build and ten to save evidence and put tools away. On January 5, use the sketch and simulator even if parts are still in transit.</p>
+<p>Open a date to change its stage or record a result. Entries stay in this browser on this device. Save a backup after class for another device or to share with your teacher. Avoid personal information.</p>
+<div class="tools"><label>Show <select id="filter"><option>Open</option><option>All</option><option>To do</option><option>Building</option><option>Blocked</option><option>Done</option></select></label>
+<button class="secondary" id="backup">Download backup</button><label class="load">Import backup<input type="file" id="restore" accept=".json"></label><a href="../sessions.ics" download>Block 1 calendar ↓</a>
+<span role="status" id="save-status">Local notes only</span></div>
+<div id="sessions"></div><noscript>Enable JavaScript for local progress or download the Block 1 calendar for the dates and assignments.</noscript><p id="empty" hidden>No sessions match. Choose All to see the full schedule.</p></section>
+<section id="parts"><div class="kicker">02 / Inventory</div><h2>Parts and cost</h2>
+<p><strong>$79.56 priced so far</strong> against $100 beyond the Pi. December 14, 2026 estimate. The teacher buys shared packs once. Your share includes allocated shipping and provisional hardware. Check every stock line, tax and additional delivery cost before calling it under budget.</p>
+<div class="links"><a href="bom.csv" download>Parts list ↓</a></div>
+<details id="inventory" ><summary>Check quantities, parts and sources</summary><article><div class="scroll" tabindex="0"><table><thead><tr><th>Item / source</th><th>Combined buy</th><th>Your share</th><th>Status</th><th>Selection and checks</th></tr></thead><tbody><tr><td><a href="https://www.aliexpress.us/item/3256812417431686.html">PCA9685 · 16-channel assembled PWM board</a></td><td>2 × 1</td><td>$3.69</td><td>Cart</td><td>One per build. Angshengda. Verify headers, VCC and V+ are separate. Dec 23–Jan 4.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256812269824494.html">VL53L0X · Black, 3PCS</a></td><td>1 × 3</td><td>$2.56</td><td>Cart</td><td>One each plus a shared spare. Check 3.3 V supply and bus levels. Fastest 7 days only.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256801814340687.html">Female–female jumpers · 20 cm</a></td><td>1 × 40</td><td>$0.54</td><td>Cart</td><td>Split 20 each. Logic only. Dec 24–31.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256810343731703.html">MG90S · 180 Metal positional</a></td><td>3 × 1</td><td>$7.30</td><td>Cart</td><td>One jaw, two scoop mechanisms. Confirm arms and screws. Dec 22–30.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256812478852070.html">DRV8833 dual H-bridge · 1PCS</a></td><td>1</td><td>$1.88</td><td>Cart</td><td>Check board marking and sleep pin. Fastest 7 days only.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256808093084021.html">Wired yellow TT motors and wheels · Zone line 1-48 1stes</a></td><td>1 × 4 pairs</td><td>$6.95</td><td>Cart</td><td>Use two pairs. Verify 65 mm wheels and motor current. Dec 22–30.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256812278342927.html">GC0307 USB 2.0 camera · 640 × 480, 60°</a></td><td>1</td><td>$7.05</td><td>Cart</td><td>Check bundled USB lead and Linux capture. Dec 22–30.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256810578788929.html">JCD 4AA · DC5.5x2.1mm switched holder</a></td><td>1</td><td>$5.39</td><td>Cart</td><td>Verify rated current, lead size, switch and polarity before use. Hold if undocumented. Dec 22–30.</td></tr><tr><td><a href="https://www.aliexpress.us/p/shoppingcart/index.html">Angshengda shipping</a></td><td>1</td><td>$2.82</td><td>Shipping</td><td>Split equally. No final tax or address verified.</td></tr><tr><td><a href="https://www.bestbuy.com/product/energizer-max-5000mah-15w-usb-c-3-port-universal-portable-battery-charger-power-bank-w-lcd-screen-for-smartphones-accessories-black/6589873">Energizer UE5035C · 5000 mAh</a></td><td>1</td><td>$12.99</td><td>Separate</td><td>Use the 5 V / 3 A USB-C port alone. Verify cable voltage under camera load and current price.</td></tr><tr><td><a href="https://www.ikea.com/us/en/p/stenkol-ladda-battery-charger-and-4-batteries-s89419631/">STENKOL + four LADDA NiMH AA cells</a></td><td>1 set</td><td>$18.98</td><td>Separate</td><td>Charger included. Charge outside the holder. Use a matched set.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256807086820162.html">M2 socket bolts and nuts · M2 total 482pcs</a></td><td>1 kit</td><td>$2.73</td><td>Pending</td><td>Shared kit. Reference price before welcome deal. Check lengths. Fastest 7 days only.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256809030360951.html">M3 socket bolts and nuts · BT3-392pcs</a></td><td>1 kit</td><td>$6.68</td><td>Pending</td><td>Shared kit. M3 × 4/6/8/10/12/16/18/20 mm. Reference price before welcome deal. Fastest 7 days only.</td></tr><tr><td><a href="https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/">Raspberry Pi 3 with header</a></td><td>1 each</td><td>$0.00</td><td>Verify stock</td><td>Provided controller. Check boot and header first.</td></tr><tr><td>Bootable microSD with Raspberry Pi OS</td><td>1 each</td><td>Stock?</td><td>Verify stock</td><td>16 GB or larger. Back up existing work before imaging. Assume bundled with Pi.</td></tr><tr><td>Short USB-C to micro-B cable</td><td>1</td><td>Stock?</td><td>Verify stock</td><td>For the bank. Use rated 2.5 A or better, verify 5 V at Pi under load.</td></tr><tr><td>Teacher-supplied protected DC harness</td><td>1 each</td><td>Stock?</td><td>Verify stock</td><td>Matching 5.5 × 2.1 female input, inline fuse and holder, enclosed latching NC motor cutoff, insulated distribution and split servo signal leads. See wiring guide for current checks.</td></tr><tr><td>470–1000 µF, ≥10 V polarized capacitor</td><td>1 each</td><td>Stock?</td><td>Verify stock</td><td>Across switched actuator supply at load. Check polarity.</td></tr><tr><td>Normally closed dry contact + 2 logic leads</td><td>1</td><td>Stock?</td><td>Verify stock</td><td>BCM24 to GND. Independent isolated contact on stop or separate normally closed stop switch.</td></tr><tr><td>Motor noise suppression and pulldowns</td><td>2 + 4</td><td>Stock?</td><td>Verify stock</td><td>100 nF ceramic per motor and 10 kΩ per input if missing on board. Header pins as needed.</td></tr><tr><td>PLA and classroom tools</td><td>1 spool shared</td><td>Stock?</td><td>Verify stock</td><td>Reserve up to 300 g per robot. Calipers, hex keys, driver, scale, multimeter, ties and mounting tape.</td></tr><tr><td>M3 long bolts and pivot hardware</td><td>2 × 25, 4 × 30, 4 × 50 mm</td><td>Stock?</td><td>Verify stock</td><td>Also 8 nyloc nuts and 23 washers. Reserve 7 × 10, 4 × 12, 4 × 16, 1 × 20 mm and 18 hex nuts from the shared M3 kit.</td></tr><tr><td>M2.5 board hardware</td><td>2 × 8, 2 × 10, 8 × 12 mm</td><td>Stock?</td><td>Verify stock</td><td>12 nuts. Check low-profile screw heads clear the bank under the deck.</td></tr><tr><td>Check shared M2 kit for servo hardware</td><td>4 × 8, 2 × 10, 2 × 14 mm</td><td>Stock?</td><td>Verify stock</td><td>8 nuts. Buy only missing lengths separately. Confirm that the two servo center screws are included.</td></tr><tr><td>Rover fittings and test lane</td><td>1 set</td><td>Stock?</td><td>Verify stock</td><td>Two thin 8–10 × 250 mm straps, 12 ties (200 mm), insulated camera wedge, two colored papers, card tray and backboard, tape, foam barriers, wheel stand.</td></tr><tr><td>Logic bus splitter and ground connections</td><td>1 set each</td><td>Stock?</td><td>Verify stock</td><td>Use a second set of PCA headers if fitted. Check enough signal leads, insulated terminals and a common ground for all boards.</td></tr><tr><td>Shared test equipment</td><td>1 set</td><td>Stock?</td><td>Verify stock</td><td>Servo tester, current-limited bench supply, scale, stopwatch, insulated hand tools. Teacher checks outputs before attaching a motor.</td></tr></tbody></table></div></article></details></section>
+<section id="print"><div class="kicker">03 / Fabrication</div><h2>Print queue</h2>
+<p><strong>15 parts · 207.7 g · 10 h 42 min</strong> estimated. Longest single part 138 min. Stay below 300 g and 16 hours total, with no part over four hours. Count failed prints too.</p>
+<p><b>Reserve printer time between classes.</b> On January 7 check the TT motors and both batteries against the deck templates. Run the chassis first. After the fit check, print the deck, four pillars, skid and sensor mast by January 20. Print the scoop, mount, flap and links by January 26. Bring a labeled bag of hardware and each finished print to the next build period.</p>
+<p>Bambu Studio · A1 mini · 0.4 mm nozzle · PLA Basic · 0.20 mm Standard · three walls · 15% gyroid · narrow internal solid infill detection off. Minutes round up per separate plate, including startup. Use millimeters and check your own slice before printing. Normal automatic supports at 30° are included in the rover estimates. Remove all support from pivots and slots before assembly.</p>
+<div class="links"><a href="cad/gustavo_assembly.step" download>STEP assembly ↓</a><a href="print.csv" download>Slice record ↓</a></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>STL in print orientation</th><th>Print</th><th>Envelope (mm)</th><th>g each</th><th>min each</th></tr></thead><tbody><tr><td><a href="cad/stl/chassis_base.stl">chassis base</a></td><td>1</td><td>164 × 120 × 29</td><td>67.92</td><td>138</td></tr><tr><td><a href="cad/stl/deck_pillar.stl">deck pillar</a></td><td>4</td><td>9 × 9 × 39</td><td>3.39</td><td>33</td></tr><tr><td><a href="cad/stl/electronics_deck.stl">electronics deck</a></td><td>1</td><td>162 × 116 × 8</td><td>42.56</td><td>77</td></tr><tr><td><a href="cad/stl/lift_arm_left.stl">lift arm left</a></td><td>1</td><td>47.9 × 13.3 × 5.5</td><td>2.17</td><td>12</td></tr><tr><td><a href="cad/stl/lift_arm_right.stl">lift arm right</a></td><td>1</td><td>49.3 × 16.7 × 5.5</td><td>2.55</td><td>13</td></tr><tr><td><a href="cad/stl/retaining_flap.stl">retaining flap</a></td><td>1</td><td>15.5 × 54.4 × 30.8</td><td>3.95</td><td>30</td></tr><tr><td><a href="cad/stl/scoop_bucket.stl">scoop bucket</a></td><td>1</td><td>49.2 × 78 × 42.2</td><td>25.95</td><td>68</td></tr><tr><td><a href="cad/stl/scoop_mount.stl">scoop mount</a></td><td>1</td><td>28.5 × 72.5 × 35.5</td><td>14.0</td><td>46</td></tr><tr><td><a href="cad/stl/sensor_mast.stl">sensor mast</a></td><td>1</td><td>26 × 56 × 59</td><td>27.93</td><td>84</td></tr><tr><td><a href="cad/stl/skid_caster.stl">skid caster</a></td><td>1</td><td>18 × 44 × 18</td><td>3.56</td><td>20</td></tr><tr><td><a href="cad/stl/upper_link.stl">upper link</a></td><td>2</td><td>54.9 × 9.6 × 4</td><td>1.77</td><td>11</td></tr></tbody></table></div><p>The kit includes editable CAD source. The assembly shows a reference pose. Model checks cannot establish physical fit, holding strength or sensor visibility.</p></section>
+<section id="make"><div class="kicker">04 / Mechanical build</div><h2>From parts to motion</h2>
+<figure style="max-width:780px;margin:20px auto"><a href="cad/view.svg"><img src="cad/view.svg" alt="Cleanup rover assembly from the STEP model in the carry position"></a><figcaption>Open the drawing to enlarge it. The hardware outlines are simplified. Check clearances with the parts you receive.</figcaption></figure>
+<div class="callout"><b>Before the first powered test</b><br>Work with your teacher. Support the mechanism, clear the sweep and test physical power removal. Keep hands and loose leads outside moving parts. Use factory-enclosed power supplies and dry, lightweight payloads only.</div>
+<details id="assembly" open><summary>Read the assembly guide</summary><article><h1>Assemble the cleanup rover</h1>
+<p><strong>First make a cardboard fit model.</strong> Draw a 164 × 120 mm lower deck. The tires extend the width to 180 mm. In the five modeled poses the scoop reaches up to about 243 mm overall length. Leave extra room for steering, connectors and cables.</p>
+<ul>
+<li>Front is +X, left is +Y and height above the floor is Z. The axle sits at X = 44 mm. A 65 mm wheel puts its center 32.5 mm above the floor.</li>
+<li>Print four deck pillars, two upper links and one of every other STL. Use the Bambu Studio figures in the print queue. The CAD validation file uses a simpler estimate without supports.</li>
+<li>Inspect the mesh and support preview. Check for supports in the bucket pod, sensor bridge, narrow pivot holes and horn recesses. Remove supports fully. Use only the printed skid for the first build.</li>
+<li>The STEP assembly shows simplified hardware. Collision checks cover the printed parts at five poses and selected drive and battery envelopes. Check the full sweep by hand with horns disconnected. Include heads, nuts, wires, a 25 mm ball and a 35 mm ball.</li>
+</ul>
+<h2>Check the real parts</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Nominal fit</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TT gearmotors</td>
+<td>70 × 18.8 × 22.5 mm with 17.5 mm hole spacing</td>
+<td>Check mounting slots 19.7 mm behind each axle. Test both 65 × 26 mm wheels for rubbing.</td>
+</tr>
+<tr>
+<td>Covered AA holder</td>
+<td>69 × 65 × 20 mm clearance model</td>
+<td>Measure the actual holder with the lid and switch. The case must clear the TT shaft stubs and the fasteners.</td>
+</tr>
+<tr>
+<td>USB power bank</td>
+<td><a href="https://files.bbystatic.com/achS7V1WMlJLa0Hod4VPqA%3D%3D/93dbcd59-72f5-434d-89f8-f6297c24a930">UE5035C</a> · 105 × 69 × 15.15 mm</td>
+<td>Narrow fit. Test a paper template between the two rear pillars and motor ends before printing.</td>
+</tr>
+<tr>
+<td>Pi 3 B/B+</td>
+<td>58 × 49 mm hole pattern</td>
+<td>USB and Ethernet face left. Keep the microSD end accessible.</td>
+</tr>
+<tr>
+<td>PCA9685 and DRV8833</td>
+<td>55.88 × 19.05 mm holes and 26 × 28 mm driver space</td>
+<td>Check your board. Use insulated spacers and ties for a variant.</td>
+</tr>
+<tr>
+<td>MG90S</td>
+<td>23.3 × 12.7 mm opening, 27.5 mm mounting pitch</td>
+<td>Match a single-arm horn to the 2 mm pocket. Keep the spline screw accessible.</td>
+</tr>
+<tr>
+<td>VL53L0X and camera</td>
+<td>10–22 mm mounting range, 52 × 26 mm camera shelf</td>
+<td>Aim the beam over the raised load and keep the USB board insulated.</td>
+</tr>
+</tbody></table></div>
+<h2>Trace the motion before using power</h2>
+<p>The lower link runs 36 mm from the powered pivot A to bucket pivot C. The 45.3 mm upper link runs from B to D. C and D are 18 mm apart. Trace the linkage in the STEP file. Each arm turns around A while the upper links change the pitch of the bucket.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Link / flap angle relative to CAD zero</th>
+<th>Lip above floor</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Approach</td>
+<td>−42° / +55°</td>
+<td>1.5 mm</td>
+<td>Open mouth, no dragging</td>
+</tr>
+<tr>
+<td>Capture</td>
+<td>−42° / −42°</td>
+<td>1.5 mm</td>
+<td>Keep the ball inside without crushing it</td>
+</tr>
+<tr>
+<td>Carry</td>
+<td>−15° / −42°</td>
+<td>15.7 mm</td>
+<td>Test the range sensor. The modeled clearance is only about 3.4 mm.</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>+46° / +55°</td>
+<td>32.7 mm</td>
+<td>At rest, tip nose down about 27° into a flush-entry tray. Open the keeper and check that the ball leaves.</td>
+</tr>
+</tbody></table></div>
+<p>These are <strong>link angles</strong>, not servo commands. The servo zero changes with the horn spline. Calibrate with small increments from center. A tall scoop may block the range sensor during release. Keep both wheels stopped until the arm is clear. If the tilted range sensor sees the floor in place of the wall, shim it toward level and repeat the checks.</p>
+<p>For a first torque estimate, weigh the bucket, keeper, keeper servo, links and hardware, then add a 5 g paper ball. A 60 g moving assembly with its center 6 cm from the pivot produces 0.36 kg·cm before friction and linkage effects. Recalculate at the least favorable angle and compare with your own servo data. A stall figure is not a continuous working rating. Lift the empty bucket first and stop immediately for chatter, heat or binding.</p>
+<h2>Gather the hardware</h2>
+<h3>By Assembly Location</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Assembly Joint</th>
+<th>Fastener Spec</th>
+<th align="right">Qty</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2× TT Motors → <code>chassis_base</code></td>
+<td>M3 × 30 mm bolt + M3 hex nut + M3 washer</td>
+<td align="right">4</td>
+<td>Through gearbox &amp; inner bulkhead</td>
+</tr>
+<tr>
+<td><code>skid_caster</code> (or 16 mm ball caster) → <code>chassis_base</code></td>
+<td>M3 × 10 mm bolt + M3 hex nut</td>
+<td align="right">2</td>
+<td>Slotted 25–33 mm Y spacing</td>
+</tr>
+<tr>
+<td><code>scoop_mount</code> → <code>chassis_base</code></td>
+<td>M3 × 10 mm bolt + M3 hex nut</td>
+<td align="right">4</td>
+<td>Rear <code>(51.5, ±20)</code>, front <code>(65, -2/+18)</code></td>
+</tr>
+<tr>
+<td>4× <code>deck_pillar</code> (<code>chassis_base</code> ↔ <code>electronics_deck</code>)</td>
+<td>M3 × 50 mm bolt + M3 hex nut + M3 washer</td>
+<td align="right">4</td>
+<td><code>3.0 + 39.0 + 3.0 = 45.0 mm</code> stack</td>
+</tr>
+<tr>
+<td><code>sensor_mast</code> → <code>electronics_deck</code></td>
+<td>M3 × 12 mm bolt + M3 hex nut</td>
+<td align="right">4</td>
+<td><code>4.5 + 3.0 = 7.5 mm</code> stack</td>
+</tr>
+<tr>
+<td>4-bar Pivot <code>A</code> (left passive coaxial)</td>
+<td>M3 × 20 mm bolt + M3 nyloc nut + 2× M3 washers</td>
+<td align="right">1</td>
+<td>Leave snug-free for smooth rotation</td>
+</tr>
+<tr>
+<td>4-bar Pivots <code>B</code> (left &amp; right upper)</td>
+<td>M3 × 14 mm bolt + M3 nyloc nut + 2× M3 washers</td>
+<td align="right">2</td>
+<td>Leave snug-free</td>
+</tr>
+<tr>
+<td>4-bar Pivots <code>C</code> (left &amp; right lower scoop)</td>
+<td>M3 × 22 mm (or 25 mm) bolt + M3 nyloc nut + 2× M3 washers</td>
+<td align="right">2</td>
+<td>Leave snug-free</td>
+</tr>
+<tr>
+<td>4-bar Pivots <code>D</code> (left &amp; right upper scoop)</td>
+<td>M3 × 14 mm bolt + M3 nyloc nut + 2× M3 washers</td>
+<td align="right">2</td>
+<td>Leave snug-free</td>
+</tr>
+<tr>
+<td>Retaining flap right passive pivot</td>
+<td>M3 × 10 mm bolt + M3 nyloc nut + 1× M3 washer</td>
+<td align="right">1</td>
+<td>Leave snug-free</td>
+</tr>
+<tr>
+<td>Lift MG90S → <code>scoop_mount</code></td>
+<td>M2 × 10 mm bolt + M2 nut</td>
+<td align="right">2</td>
+<td>Through 3.5 mm wall + 2.5 mm flange</td>
+</tr>
+<tr>
+<td>Flap MG90S → <code>scoop_bucket</code></td>
+<td>M2 × 14 mm bolt + M2 nut</td>
+<td align="right">2</td>
+<td>Through 8.0 mm pod + 2.5 mm flange</td>
+</tr>
+<tr>
+<td>2× MG90S nylon horns → <code>lift_arm_right</code> &amp; <code>retaining_flap</code></td>
+<td>M2 × 8 mm screw + M2 nut <em>(or included Ø1.5 mm horn screws)</em></td>
+<td align="right">4</td>
+<td>Plus 2× included MG90S center spline screws</td>
+</tr>
+<tr>
+<td>Raspberry Pi 3 → <code>electronics_deck</code></td>
+<td>M2.5 × 12 mm bolt + M2.5 nut</td>
+<td align="right">4</td>
+<td>Through 5 mm standoffs</td>
+</tr>
+<tr>
+<td>PCA9685 → <code>electronics_deck</code></td>
+<td>M2.5 × 12 mm bolt + M2.5 nut</td>
+<td align="right">4</td>
+<td>Through 4 mm standoffs</td>
+</tr>
+<tr>
+<td>DRV8833 → <code>electronics_deck</code></td>
+<td>M2.5 × 8 mm bolt + M2.5 nut <em>(or zip tie)</em></td>
+<td align="right">2</td>
+<td>Fits universal M2.5 bay slots</td>
+</tr>
+<tr>
+<td>VL53L0X → <code>sensor_mast</code></td>
+<td>M2.5 × 10 mm bolt + M2.5 nut</td>
+<td align="right">2</td>
+<td>Fits 10–22 mm horizontal hole spacing</td>
+</tr>
+<tr>
+<td>Optional tripod USB webcam → <code>sensor_mast</code></td>
+<td><code>1/4&quot;-20 × 1/2&quot;</code> tripod screw <em>(optional if clip-on)</em></td>
+<td align="right">0–1</td>
+<td>Standard clip-on webcams need 0 screws</td>
+</tr>
+<tr>
+<td>Battery retention &amp; wire management</td>
+<td><code>8–10 mm × 250 mm</code> thin straps (<code>×2</code>) + <code>200 mm</code> ties (<code>×12</code>)</td>
+<td align="right">14</td>
+<td>4×AA pack, USB power bank, motor/servo leads</td>
+</tr>
+</tbody></table></div>
+<h3>Consolidated Fastener Shopping List (Totals)</h3>
+<ul>
+<li><strong>M3 Hardware</strong>: <code>7×</code> M3×10 mm, <code>4×</code> M3×12 mm, <code>4×</code> M3×14 mm (or M3×16 mm), <code>1×</code> M3×20 mm, <code>2×</code> M3×22/25 mm, <code>4×</code> M3×30 mm, <code>4×</code> M3×50 mm; <strong><code>18×</code> standard M3 hex nuts</strong>, <strong><code>8×</code> M3 nyloc (lock) nuts</strong>, <strong><code>23×</code> M3 flat washers</strong>.</li>
+<li><strong>M2.5 Hardware</strong>: <code>2×</code> M2.5×8 mm, <code>2×</code> M2.5×10 mm, <code>8×</code> M2.5×12 mm; <strong><code>12×</code> M2.5 hex nuts</strong>.</li>
+<li><strong>M2 Hardware</strong>: <code>4×</code> M2×8 mm, <code>2×</code> M2×10 mm, <code>2×</code> M2×14 mm; <strong><code>8×</code> M2 hex nuts</strong> (plus the 2× center spline screws included with the MG90S servos).</li>
+</ul>
+<hr>
+<h2>Build in this order</h2>
+<ol>
+<li><strong>Dry-Fit &amp; Ream Pivot Bores</strong>: Pass an M3 bolt through the pivot holes on <code>lift_arm_right</code>, <code>lift_arm_left</code>, <code>upper_link</code> (×2), <code>scoop_mount</code>, <code>scoop_bucket</code>, and <code>retaining_flap</code>. Every hinge bore (<code>Ø3.35 mm</code>) should spin freely on an M3 shank with zero binding; chase lightly with a <code>3.3–3.4 mm</code> drill bit if elephant&#39;s foot tightens the first layer.</li>
+<li><strong>Lower Drivetrain (<code>chassis_base.stl</code>)</strong>:<ul>
+<li>Bolt <code>skid_caster.stl</code> (or a 16 mm ball caster) to the rear underside with <code>2× M3×10 mm</code>.</li>
+<li>Seat both yellow TT motors against the outer faces of the inner bulkheads (wire tabs facing <code>-X</code>, shafts aligned with the Ø10 mm holes) and bolt with <code>4× M3×30 mm</code> + washers + nuts inside.</li>
+<li>Press both Ø65 mm wheels onto the outer TT shafts and verify <code>≥ 4 mm</code> clearance to the chassis.</li>
+</ul>
+</li>
+<li><strong>Install Batteries on Lower Deck</strong>:<ul>
+<li>Secure the AA case first in the center bay with two thin ties through the floor slots. Its rear edge fits under the bank. Place the USB bank crosswise on the two raised saddles, ports facing out. Thread two thin 8–10 mm wide bands through the saddle openings. Check that straps and fasteners never press into the bank. Keep 1 mm of clearance over the AA case. Use low-profile screw heads underneath the electronics deck and check clearance before tightening.</li>
+</ul>
+</li>
+<li><strong>Pre-Center Both MG90S Servos Before Mounting Horns!</strong> <em>(Critical)</em>:<ul>
+<li>With teacher supervision use a servo tester to center each unloaded servo at about 1500 µs. Disconnect actuator power before fitting horns. Follow the wiring guide for separate Pi and actuator supplies.</li>
+<li><strong>Lift MG90S</strong>: Mount into the right wall of <code>scoop_mount.stl</code> from the inside (cable pointing <code>-X</code> into the chassis, spline pointing outward <code>-Y</code>) using <code>2× M2×10 mm</code> + nuts.</li>
+<li>Seat a single-arm nylon MG90S horn into the recessed pocket on <code>lift_arm_right.stl</code> and lock it with <code>2× M2×8 mm</code> screws (or included horn screws).</li>
+<li>Bolt <code>scoop_mount.stl</code> onto the front of <code>chassis_base.stl</code> (<code>4× M3×10 mm</code>).</li>
+<li><strong>Flap MG90S</strong>: Mount into the left pod of <code>scoop_bucket.stl</code> from the outside (cable pointing <code>-x_s</code> back toward the rover, spline pointing inward <code>-Y</code>) with <code>2× M2×14 mm</code> + nuts.</li>
+<li>Seat the second single-arm nylon horn into the pocket on <code>retaining_flap.stl</code> and lock it with <code>2× M2×8 mm</code> screws.</li>
+</ul>
+</li>
+<li><strong>Assemble Retaining Flap &amp; 4-Bar Scoop Linkage</strong>:<ul>
+<li>Slide <code>retaining_flap.stl</code> into <code>scoop_bucket.stl</code>: engage the right arm onto the right wall passive pivot (<code>1× M3×10 mm</code> + washer + nyloc nut), and press the left arm horn onto the Flap MG90S spline at <strong>neutral (<code>ψ ≈ 0°</code>, crossbar straight forward)</strong>, then install the MG90S center spline screw through the <code>Ø5.6 mm</code> access bore.</li>
+<li>Connect <code>upper_link.stl</code> (×2) to <code>scoop_mount</code> pivots <code>B</code> (<code>2× M3×14 mm</code> + washers + nyloc nuts) and to <code>scoop_bucket</code> pivots <code>D</code> (<code>2× M3×14 mm</code> + washers + nyloc nuts).</li>
+<li>Connect <code>lift_arm_left.stl</code> to <code>scoop_mount</code> left pivot <code>A</code> (<code>1× M3×20 mm</code>) and <code>scoop_bucket</code> left pivot <code>C</code> (<code>1× M3×22/25 mm</code>).</li>
+<li>Connect <code>lift_arm_right.stl</code> to <code>scoop_bucket</code> right pivot <code>C</code> (<code>1× M3×22/25 mm</code>), hold the lower arms horizontal (<code>θ₁ ≈ 0°</code>, or mid-stroke <code>θ₁ = +2°</code>), press the horn onto the Lift MG90S spline, and tighten the MG90S center spline screw through the <code>Ø5.6 mm</code> access bore.</li>
+<li>Route the Flap MG90S lead back along the left <code>upper_link</code> with 2 loose zip ties (leave a small service loop at pivots <code>D</code> and <code>B</code> so the wire flexes freely through the full <code>-42°</code> to <code>+46°</code> stroke!).</li>
+</ul>
+</li>
+<li><strong>Upper Electronics Deck &amp; Sensor Mast</strong>:<ul>
+<li>Mount <strong>Raspberry Pi 3</strong> (<code>4× M2.5×12 mm</code>), <strong>PCA9685</strong> (<code>4× M2.5×12 mm</code>), and <strong>DRV8833</strong> (<code>2× M2.5×8 mm</code>) onto <code>electronics_deck.stl</code>.</li>
+<li>Mount <strong>VL53L0X</strong> onto the front angled faceplate of <code>sensor_mast.stl</code> (<code>2× M2.5×10 mm</code>, optical chip centered in the <code>8×5.5 mm</code> window).</li>
+<li>Bolt <code>sensor_mast.stl</code> onto <code>electronics_deck.stl</code> (<code>4× M3×12 mm</code>).</li>
+<li>Join <code>electronics_deck.stl</code> to <code>chassis_base.stl</code> through the 4× <code>deck_pillar.stl</code> columns using <code>4× M3×50 mm</code> bolts + washers + nuts.</li>
+<li>Route power, motor, servo, and I2C wires cleanly through the deck pass-through slots; fix the GC0307 camera on a small insulated wedge aimed down at the floor with two ties on the top shelf of <code>sensor_mast.stl</code> and route its USB cord through the rear cable slot into a Pi 3 USB-A port.</li>
+</ul>
+</li>
+<li><strong>Software Servo End-Stop Calibration</strong>:<ul>
+<li>Slowly step the Lift MG90S from midpoint (<code>0°</code>) down to <strong>Pickup</strong> (<code>~-42°</code>, stop when beveled lip is <code>1–2 mm</code> above floor without pressing hard into the floor!) and up to <strong>Low Floor Tray Dump</strong> (<code>~+46°</code>, scoop pitched <code>-27°</code> nose-down).</li>
+<li>Step the Flap MG90S between <strong>Closed</strong> (<code>~-42°</code>, fingers clear a 35 mm ball and trap a 25 mm ball) and <strong>Open</strong> (<code>~+55°</code>, crossbar lifted clear for ball entry/exit).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>Regenerate the CAD</h2>
+<p>To rebuild all 11 STLs, the full STEP assembly (<code>gustavo_assembly.step</code>), and the automated verification report (<code>validation.json</code>):</p>
+<pre><code class="language-bash">uv run --no-project --python 3.12 --with cadquery --with trimesh python build_gustavo.py
+</code></pre>
+<h3>Files in This Directory</h3>
+<ul>
+<li><code>build_gustavo.py</code> — Parametric CadQuery CAD source, kinematic solver, mesh exporter, and automated verification suite.</li>
+<li><code>stl/*.stl</code> — 11 individual print-ready, watertight STLs.</li>
+<li><code>gustavo_assembly.step</code> — Full assembled 3D STEP model (Carry pose) including simplified hardware envelopes (<code>REF_*</code>).</li>
+<li><code>validation.json</code> — Machine-readable summary of bounding boxes, volumes, PLA mass, print time estimates, kinematics, and collision checks.</li>
+<li><code>README.md</code> — This engineering, BOM interface, and assembly manual.</li>
+</ul>
+</article></details></section>
+<section id="wire"><div class="kicker">05 / Electronics</div><h2>Power and signals</h2><details id="pins" open><summary>Pin map and first-power checks</summary><article><h1>Cleanup rover wiring</h1>
+<p>First prove that a physical stop can disconnect both the wheels and the arm while the Pi stays alive. Use a teacher-approved protected harness. Keep the rover on a stand until you have checked wheel directions and the cutoff.</p>
+<pre><code>5 V / 3 A USB-C bank → micro-B → Pi 3 → USB camera
+Pi I²C → PCA9685 0x40 + VL53L0X 0x29
+Pi GPIO → DRV8833 inputs → left and right motors
+4 matched NiMH AA cells → fuse → latching stop ┬→ DRV8833 VM
+                                              └→ servo power
+Separate dry stop contact → BCM 24 and GND only
+</code></pre>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pi physical pin</th>
+<th>BCM or rail</th>
+<th>Connect to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>3.3 V</td>
+<td>PCA9685 VCC and 3.3 V-compatible VL53L0X VIN</td>
+</tr>
+<tr>
+<td>3 / 5</td>
+<td>BCM 2 / 3</td>
+<td>SDA / SCL on both boards via the second PCA header or splitter</td>
+</tr>
+<tr>
+<td>6</td>
+<td>GND</td>
+<td>PCA and sensor grounds, driver GND and pack negative at common block</td>
+</tr>
+<tr>
+<td>11 / 13</td>
+<td>BCM 17 / 27</td>
+<td>AIN1 / AIN2, left TT motor on AOUT1 / AOUT2</td>
+</tr>
+<tr>
+<td>15 / 16</td>
+<td>BCM 22 / 23</td>
+<td>BIN1 / BIN2, right TT motor on BOUT1 / BOUT2</td>
+</tr>
+<tr>
+<td>18 / 14</td>
+<td>BCM 24 / GND</td>
+<td>Isolated normally closed stop contact. Closed to GND means RUN. Never attach battery voltage here.</td>
+</tr>
+<tr>
+<td>USB A</td>
+<td>Camera</td>
+<td>Secure lead away from wheels. Verify device 0 before mounting.</td>
+</tr>
+</tbody></table></div>
+<h2>Make and check each connection</h2>
+<ol>
+<li>Power the Pi from the 5 V / 3 A output alone with a short rated USB-C to micro-B cable. Check the bank stays awake. Check <code>vcgencmd get_throttled</code> under camera load. The <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Pi 3 calls for a 2.5 A supply</a>.</li>
+<li>With everything unplugged, verify the <a href="https://www.ti.com/product/DRV8833">DRV8833</a> marking, VM, GND and both output pairs. If the board exposes nSLEEP without a pull-up, pull it high to 3.3 V per its schematic. Check each input defaults LOW, adding 10 kΩ to GND if needed. Use a prepared motor with a 100 nF ceramic across its terminals for noise suppression. Have the teacher handle any missing headers or terminations.</li>
+<li>Four matched rechargeable NiMH cells provide nominal 4.8 V. Charge outside the holder in the matching charger. Check full-charge and loaded voltage against <strong>both</strong> motors and servo limits. Check the holder, plugs and leads for documented current capability. The holder switch alone is insufficient. Use a protected, enclosed latching DC cutoff and a separate isolated sensing contact. Size the fuse to protect the weakest part. Consider 3 A only if every upstream component is rated accordingly. Measure motor current with a current-limited bench supply under teacher supervision. If a start or jam could exceed the actual driver&#39;s capability, change the drive hardware before running. Never hold a wheel stalled.</li>
+<li>Feed VM and both servo power pairs from the switched distribution block with a polarized 470–1000 µF, ≥10 V capacitor, plus to the switched positive. The red wires take power, brown/black return to the block. Use signal-only leads from PCA channel 0 for lift and 1 for keeper. Leave PCA V+ unconnected with this harness. Join all grounds while keeping the Pi and motor positives isolated. Never use a breadboard or thin logic jumpers for motor current.</li>
+<li>With the actuator battery disconnected, enable I²C. Install <code>i2c-tools</code> and run <code>i2cdetect -y 1</code> with control programs stopped. Check for 29 and 40. Verify 3.3 V bus pull-ups and the real carrier pinout against the <a href="https://www.pololu.com/product/2490">sensor reference</a> and <a href="https://learn.adafruit.com/16-channel-pwm-servo-driver/hooking-it-up">PCA wiring</a>.</li>
+<li>Test the cutoff with a meter and no loads. Repeat on a stand with a spotter and one motor connected at a time. Check both the independent power cut and the software stop. After any stop, switch the pack off, clear the area, inspect the mechanism and restart the control program before rearming. Do not restore power while old commands could still be active.</li>
+</ol>
+<h2>Set up the lane</h2>
+<p>Use a closed, flat floor area with matte walls and foam stops. No ledges, people, animals or trailing leads. Start with one brightly colored 25–35 mm paper ball weighing at most 5 g and a different saturated dock color. Keep the camera on the floor area. Put a 300 × 200 mm card backboard behind a 300 × 180 mm flush-entry tray. Mark the lip position on the floor. At the calibrated stop, the lip must overhang the tray, with room for the wheels to coast.</p>
+<p>Measure from the <strong>sensor face</strong> to the leading edge in every pose. Set the obstacle distance above that maximum plus worst measured coast distance and at least 20 mm spare. The software starts at 120 mm. Increase it as needed and retrain the dock at least 20 mm farther away. Verify against dark and pale boxes in five tests. A missing reading, including 8190, must stop a real run. Bring walls closer if needed to obtain reliable returns. A single forward sensor misses low and side obstacles. Watch every turn and keep the entire rear path clear.</p>
+</article></details></section>
+<section id="learn"><div class="kicker">06 / Python lab</div><h2>Train the robot</h2><p>Use the Pi 3 to learn two colors from camera frames, one for paper and one for the dock. Start with a supervised floor lane. A color model alone cannot tell safe objects from other clutter.</p>
+<p>Extract the build kit and open a terminal in <code>gustavo/code</code>. Begin with the simulator. Install any dependencies while online.</p><pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python step1_sim.py
+python step1_sim.py --fault obstacle</code></pre>
+<details id="python" ><summary>Open the full programming and training lab</summary><article><h1>Scoop robot lab</h1>
+<p>A Raspberry Pi 3 robot that finds one crumpled ball of bright paper on the
+floor, scoops it up, carries it to a coloured dock and drops it in the tray.
+It does this once per run, in a small arena, with a person at the kill switch.</p>
+<p>You work through four steps. Each step has one script.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Script</th>
+<th>Where</th>
+<th>What moves</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>step1_sim.py</code></td>
+<td>laptop or Pi</td>
+<td>nothing (simulator)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>step2_colors.py</code></td>
+<td>Pi</td>
+<td>nothing (camera only)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>step3_calibrate.py</code></td>
+<td>Pi, teacher present</td>
+<td>servos; each wheel once on a stand; one timed spin</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>step4_run_cycle.py</code></td>
+<td>Pi, teacher present</td>
+<td>one autonomous cycle</td>
+</tr>
+</tbody></table></div>
+<p>Steps 3 and 4 and the file <code>scoopbot/hardware.py</code> have not been run on a real
+robot yet. The tests exercise the simulator, vision, calibration and stop logic. Treat step 3, with the
+wheels off the ground, as the first hardware test.</p>
+<h2>What this robot does not do</h2>
+<ul>
+<li>It is not remote controlled. No script steers it, and nothing listens on the
+network. During a cycle the only human input is the kill switch.</li>
+<li>It does not explore a room. It works in a clear arena about 1.5 m across
+where the paper and the dock can both be seen by spinning on the spot.</li>
+<li>It does not know whether it picked up or delivered the paper. &quot;DONE&quot; means
+the sequence finished. You look in the tray and record the result.</li>
+<li>It has no rear sensor and no bump sensor. The front distance sensor sits
+above the paper, so it does not see low things on the floor.</li>
+</ul>
+<h2>Wiring this code expects</h2>
+<p>Pin numbers are BCM numbers. They are all in <code>scoopbot/config.py</code>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Connection</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DRV8833 IN1, IN2</td>
+<td>BCM 17, 27: left TT motor (motor A)</td>
+</tr>
+<tr>
+<td>DRV8833 IN3, IN4</td>
+<td>BCM 22, 23: right TT motor (motor B)</td>
+</tr>
+<tr>
+<td>VL53L0X</td>
+<td>I2C bus 1 (SDA BCM 2, SCL BCM 3), address 0x29, facing forward</td>
+</tr>
+<tr>
+<td>PCA9685</td>
+<td>I2C bus 1, address 0x40, 50 Hz</td>
+</tr>
+<tr>
+<td>MG90S scoop lift</td>
+<td>PCA9685 channel 0</td>
+</tr>
+<tr>
+<td>MG90S keeper flap</td>
+<td>PCA9685 channel 1</td>
+</tr>
+<tr>
+<td>USB camera</td>
+<td>any UVC webcam, device 0</td>
+</tr>
+<tr>
+<td>Kill switch sense</td>
+<td>BCM 24 to the switch to GND</td>
+</tr>
+</tbody></table></div>
+<p>Assumptions about the build. Check each one against the real robot:</p>
+<ol>
+<li><strong>Kill switch.</strong> A latching switch you can reach without touching the
+robot&#39;s moving parts. One pole cuts the motor and servo battery. That is
+the real stop, and it works even if the Pi has crashed. A second pole (or a
+second switch moved together with the first) closes BCM 24 to GND when in
+RUN. The Pi reads an open loop or a broken wire as STOP.</li>
+<li><strong>Power.</strong> Motors and servos run from their own battery (4 AA cells is
+typical), not from the Pi&#39;s 5 V pin. All grounds are joined.</li>
+<li><strong>Distance sensor height.</strong> The VL53L0X is mounted above the paper ball and
+above the raised scoop, so it sees walls, legs and the dock backboard but
+not the paper or the scoop. Step 3 tests this.</li>
+<li><strong>Camera.</strong> It points forward and slightly down, fixed to the chassis, and
+sees the floor from just in front of the scoop outward. A paper ball about
+to enter the scoop appears in the bottom third of the picture.</li>
+<li><strong>Scoop and keeper.</strong> With the scoop down, creeping forward slides a paper
+ball onto it. The keeper flap closes over the ball. The scoop has a third
+pose that tips the ball out forward.</li>
+<li><strong>Dock.</strong> A flat backboard about 20 cm tall and 30 cm wide in one bright
+colour, with a shallow tray on the floor in front of it. The tray&#39;s lip is
+low enough for the scoop to pass over. The backboard is tall enough for the
+distance sensor to see it.</li>
+<li><strong>Colours.</strong> The paper, the backboard, the floor and the walls are four
+clearly different colours. The paper and backboard are vivid, the floor is
+not.</li>
+<li><strong>Boot state.</strong> While the Pi boots, BCM 17, 27, 22 and 23 are inputs and the
+DRV8833 holds its inputs low, so the motors stay off.</li>
+</ol>
+<p>Keep the actuator supply off during boot. Start a new held-out folder for each lighting session. Rename the previous data/heldout folder to archive it. The oldest test image determines score age. Practice photos cannot arm the rover.</p>
+<h2>Setup</h2>
+<p>On a laptop (for step 1 and the tests):</p>
+<pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+</code></pre>
+<p>Copy the extracted <code>gustavo</code> folder to your Pi home folder. Use a teacher-approved wireless terminal for floor tests so the rover has no trailing cables. From the Pi terminal, run <code>cd ~/gustavo/code</code>. When you start a new terminal, reactivate the environment with <code>source .venv/bin/activate</code> after changing directories.</p>
+<p>On the Pi, also enable I2C (<code>sudo raspi-config</code>, Interface Options, I2C), then:</p>
+<pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-pi.txt
+</code></pre>
+<p>Run the tests any time. They need no robot:</p>
+<pre><code>python -m pytest
+</code></pre>
+<h2>Step 1: the simulator</h2>
+<pre><code>python step1_sim.py
+</code></pre>
+<p>You should see the states go by in order and a result of <code>DONE</code> with the paper
+in the tray. Then break things on purpose:</p>
+<pre><code>python step1_sim.py --fault kill
+python step1_sim.py --fault camera
+python step1_sim.py --fault range
+python step1_sim.py --fault obstacle
+python step1_sim.py --fault nopaper
+python step1_sim.py --save-frames sim_frames
+</code></pre>
+<p>For each run, write down which state the robot was in, what stopped it, and
+which rule at the top of <code>scoopbot/body.py</code> did the stopping. Open the saved
+frames to see what a 160 by 120 picture gives the robot to work with.</p>
+<p>The simulator is a cartoon: no wheel slip, no motion blur, no shadows. It
+checks the logic. It does not predict how well the real robot will do.</p>
+<h2>Step 2: teach the colours</h2>
+<p>The robot does not get its colours typed in. It measures them from your
+photos, then has to prove them on photos it has never seen.</p>
+<p>Take all photos with the robot&#39;s own camera, in the arena, in the light you
+will run in. If you can lock the camera&#39;s auto white balance and auto
+exposure, do it first.</p>
+<p><strong>2a. Training photos.</strong> Take at least 8 of each.</p>
+<pre><code>python step2_colors.py capture paper
+python step2_colors.py capture dock
+python step2_colors.py capture background
+</code></pre>
+<p>For <code>paper</code> and <code>dock</code>, the target must fill the small centre box. Open
+<code>data/preview.png</code> after a shot to check your aim. Change something between
+shots: distance, angle, shade, direct light. For <code>background</code>, photograph the
+arena with neither target in view, including anything colourful nearby.</p>
+<p><strong>2b. Learn.</strong></p>
+<pre><code>python step2_colors.py learn
+</code></pre>
+<p>Read what it prints. If a colour matches more than 1% of the background, or
+the two hue ranges overlap, choose different paper or a different backboard.
+Changing the materials fixes this. Editing numbers does not.</p>
+<p><strong>2c. Held-out scenes.</strong> Take at least 10 new photos from where the robot
+would sit, with the targets at ordinary distances. Include at least 5 with
+the paper, 3 without it, 5 with the dock and 3 without it. Put a distractor
+(a shoe, a book, a different colour of paper) in some of them. For each photo
+you tell the script where each target is: left, centre, right or not there.</p>
+<pre><code>python step2_colors.py heldout
+</code></pre>
+<p><strong>2d. Score.</strong></p>
+<pre><code>python step2_colors.py score
+</code></pre>
+<p>To pass, each colour must be found in at least 90% of the scenes that contain
+it, in the correct third of the picture, with zero false alarms in the scenes
+that do not. The score refuses a held-out photo that is a copy of a training
+photo. A pass is good for 8 hours, because the light changes.</p>
+<p>Questions to answer in your notebook: Why must the held-out photos be new?
+What happened to the score when you added a distractor close to the paper&#39;s
+colour? What would a false alarm make the robot do?</p>
+<p>To practise 2b and 2d with no robot, use the pretend photos:</p>
+<pre><code>python step2_colors.py --data data_sim --colors calibration/colors_sim.json sim-data
+python step2_colors.py --data data_sim --colors calibration/colors_sim.json learn
+python step2_colors.py --data data_sim --colors calibration/colors_sim.json score
+</code></pre>
+<h2>Step 3: calibrate the robot</h2>
+<p>A teacher is present. The robot starts on a stand with both wheels off the
+ground. Keep one hand near the kill switch.</p>
+<pre><code>python step3_calibrate.py
+</code></pre>
+<p>The script walks you through six parts and saves nothing unless all pass:</p>
+<ol>
+<li><strong>Kill switch.</strong> You flip it to STOP and back. The Pi must read both.</li>
+<li><strong>Servo poses.</strong> You type <code>ARM</code>, then set five poses by typing angles:
+keeper open, keeper closed, scoop down, scoop carry, scoop drop. Start each
+servo near 90 and move in small steps. Keep the lowered lip 1–2 mm off the floor. CAD angles are relative to a horizontal link. They are not servo commands. The first move of each servo is a
+jump, so keep fingers out.</li>
+<li><strong>Sensor view.</strong> With the scoop raised, the distance sensor must read more
+than 40 cm to a matte target about 60–80 cm ahead. Check for a blocked beam, floor reflection or bad return if it fails.</li>
+<li><strong>Wheels.</strong> Each wheel runs once for 0.4 s. You say whether the correct
+wheel turned forward. The script records the fix. Nothing ahead of the
+sensor within 12 cm, or it will refuse.</li>
+<li><strong>Turn speed.</strong> You put the robot on the floor, type <code>ARM</code> again, and it
+spins right for one second. You measure the angle.</li>
+<li><strong>Dock distance.</strong> You place the robot by hand where it should drop. The
+script records the distance to the backboard and how much of the picture
+the dock fills. Nothing moves.</li>
+</ol>
+<p>With power to the wheels and servos cut, set a paper ball at the entry mark. Step clear. During a supervised cycle check that one
+<code>capture_push_s</code> of creeping (0.6 s, in <code>config.py</code>) is enough to slide it
+fully onto the scoop. Change that number if not.</p>
+<h2>Step 4: one supervised cycle</h2>
+<pre><code>python step4_run_cycle.py --check
+</code></pre>
+<p>This checks the files and the sensors and moves nothing. When it passes:</p>
+<pre><code>python step4_run_cycle.py
+</code></pre>
+<p>You answer a six-line checklist, type <code>ARM</code>, and the robot runs one cycle and
+the program exits. The person at the kill switch watches the robot, not the
+screen, for the whole cycle.</p>
+<p>Flip the kill switch at once if the robot heads for a person, a wall or the
+edge of the arena, if it touches anything, or if it does something you cannot
+explain. After a fault the program must be restarted. That is deliberate.</p>
+<p>Run at least five cycles. For each, record the start position, the result
+word, the time, and whether the paper really ended up in the tray.</p>
+<h2>How the robot stays safe</h2>
+<p>These are the rules the code enforces. Each has a test in <code>tests/</code>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>In the code</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nothing moves until armed. Arming needs a passing preflight, both calibration files, and a typed <code>ARM</code>.</td>
+<td><code>Body.arm</code>, <code>Body.preflight</code></td>
+</tr>
+<tr>
+<td>Any fault latches the motors off until the program restarts.</td>
+<td><code>Body.trip</code>, <code>WatchedMotors.latch_off</code></td>
+</tr>
+<tr>
+<td>The kill switch is read every 50 ms, by the main loop and by a background thread.</td>
+<td><code>Body.check</code>, <code>Body.guard_poll</code></td>
+</tr>
+<tr>
+<td>Wheels move in pulses of at most 1 s, then stop.</td>
+<td><code>Body.drive_pulse</code></td>
+</tr>
+<tr>
+<td>Forward motion stops when the distance sensor reads 12 cm or less.</td>
+<td><code>Body.drive_pulse</code></td>
+</tr>
+<tr>
+<td>A wheel pulse must be based on a picture under 0.5 s old.</td>
+<td><code>STALE_FRAME</code></td>
+</tr>
+<tr>
+<td>A camera that gives no picture, or the same picture three times, is a fault.</td>
+<td><code>Body.look</code></td>
+</tr>
+<tr>
+<td>A distance sensor error is a fault.</td>
+<td><code>Body.range_mm</code></td>
+</tr>
+<tr>
+<td>Servos move only with the wheels stopped, in 3 degree steps.</td>
+<td><code>Body.move_servo</code></td>
+</tr>
+<tr>
+<td>If the program stops refreshing the motors for 0.3 s, they are cut.</td>
+<td><code>WatchedMotors.poll</code></td>
+</tr>
+<tr>
+<td>Searching is limited to 1.25 turns, each approach to 15 s of wheel time, the whole cycle to 120 s.</td>
+<td><code>scoopbot/cycle.py</code></td>
+</tr>
+<tr>
+<td>Reversing has no sensor behind it, so it is limited to 0.6 s.</td>
+<td><code>Body.drive_pulse</code></td>
+</tr>
+</tbody></table></div>
+<p>Things the code cannot protect against, and why a person must be there:</p>
+<ul>
+<li>If the Pi is killed with <code>kill -9</code> or loses power mid-pulse, the motor pins
+can stay as they were. Only the battery pole of the kill switch stops that.</li>
+<li>The distance sensor has a narrow view. It misses things beside the robot,
+behind it, low on the floor, and some dark or shiny surfaces.</li>
+<li>A servo may drop when the code exits or the physical cutoff opens. Keep hands clear. The scoop may block the distance sensor while dumping, so the wheels stay stopped through release.</li>
+<li>The simulator knows the wall distance. On real hardware, an out-of-range code such as 8190 blocks movement. Start with a pale wall 60–90 cm ahead. Shim the sensor closer to level if the floor gives a false return. Retest all poses.</li>
+</ul>
+<h2>The cycle</h2>
+<p>The robot stops, takes a picture, makes one small move, and stops again.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What it does</th>
+<th>Leaves when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SEARCH</td>
+<td>spins left in small steps</td>
+<td>paper colour seen, or the turn budget is spent</td>
+</tr>
+<tr>
+<td>ALIGN</td>
+<td>turns toward the paper</td>
+<td>paper within 20% of centre</td>
+</tr>
+<tr>
+<td>CREEP</td>
+<td>forward 0.2 s at a time</td>
+<td>paper is low in the picture and centred</td>
+</tr>
+<tr>
+<td>CAPTURE</td>
+<td>one last creep, stop, close keeper, raise scoop</td>
+<td>servos finish</td>
+</tr>
+<tr>
+<td>CARRY</td>
+<td>scoop is up</td>
+<td>at once</td>
+</tr>
+<tr>
+<td>FIND_DOCK</td>
+<td>spins left in small steps</td>
+<td>dock colour seen, or the budget is spent</td>
+</tr>
+<tr>
+<td>DOCK_APPROACH</td>
+<td>centres the dock and creeps</td>
+<td>sensor reads the calibrated drop distance and the dock fills the view</td>
+</tr>
+<tr>
+<td>DROP</td>
+<td>stop, tip scoop, open keeper, close keeper and return to carry without driving</td>
+<td>servos finish</td>
+</tr>
+<tr>
+<td>DONE</td>
+<td>wheels stopped, disarmed</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Result words: <code>DONE</code>, <code>PAPER_NOT_FOUND</code>, <code>DOCK_NOT_FOUND</code>, <code>OBSTACLE</code>,
+<code>APPROACH_BUDGET</code>, <code>TIMEOUT</code>, and the faults <code>KILL</code>, <code>CAMERA_FAULT</code>,
+<code>CAMERA_FROZEN</code>, <code>RANGE_FAULT</code>, <code>STALE_FRAME</code>, <code>WATCHDOG</code>.</p>
+<h2>Files</h2>
+<pre><code>scoopbot/config.py       pins, channels, every tunable number
+scoopbot/vision.py       learn a colour, find it, score it
+scoopbot/body.py         the safety layer
+scoopbot/cycle.py        the cycle
+scoopbot/sim.py          the simulator
+scoopbot/hardware.py     the real Pi drivers
+scoopbot/calibration.py  the two calibration files and their checks
+scoopbot/calibrate.py    the guided calibration
+tests/                   run with: python -m pytest
+</code></pre>
+<p><code>data/</code> and <code>calibration/</code> are created as you work and are not committed:
+photos can show people, and a calibration fits one robot in one light.</p>
+</article></details></section>
+<section id="score"><div class="kicker">07 / April demonstration</div><h2>Trial by trial</h2><p>Count deliveries by looking in the tray. Score the five obstacle stops separately.</p><div class="links"><a href="trials.csv" download>Download trial log ↓</a></div>
+<details id="protocol" open><summary>Test protocol and acceptance criteria</summary><article><h1>What counts as a delivery?</h1>
+<p>For the first build, collect one brightly colored, loosely crumpled piece of clean paper in a bounded lane. A known dock color stands in for the bin location. This lets you test pickup and navigation separately before trying scattered scraps or more rooms. A color match cannot identify arbitrary trash.</p>
+<ol>
+<li><strong>Prove the stop first.</strong> On a stand, open the stop loop and verify the wheel outputs cease. Test actual power removal independently. In the lane, approach an empty cardboard box from five positions. Record starting speed, detection distance and remaining clearance. Require five stops without contact. A failed stop ends the run.</li>
+<li><strong>Prove vision.</strong> Use separate photos for training and testing. Include paper alone, dock alone, both and neither. For each target record true detections, misses, false alarms and left/center/right mistakes. Change the lighting and repeat. Report a failure even when the other target was right.</li>
+<li><strong>Prove pickup.</strong> Mark the starting point and move the ball left, center and right. In ten tries record how often it gets on the scoop and stays on through a turn. If the ball is pushed ahead, flatten the entry edge or reduce approach speed. If the camera loses it, check the camera tilt and capture threshold.</li>
+<li><strong>Prove delivery.</strong> Run ten independent routes, five in each of two lighting conditions. Use a fresh vision score for the current lighting. Vary the starting heading and ball position. Record the actual pickup, retention through the turn and final resting place inside the tray. A human touch, collision, timeout or drop outside the tray fails that delivery. Keep failure videos.</li>
+<li><strong>Proposed April target.</strong> Deliver at least 8 of 10 without help within 120 seconds per route and pass all five separate stop tests. Count a protective stop as a successful stop, never a delivery. After a cold start repeat the full protocol. These targets give the open-ended pitch measurable criteria.</li>
+</ol>
+<p>Use the advance from one paper ball to two as an extension only after the single-object trial works. New rooms, arbitrary objects, stairs and unattended operation are outside this build.</p>
+</article></details></section></main>
+<footer><div class="wrap"><a href="../../index.html">← Principles of Engineering</a> · <a href="#schedule">Back to build log ↑</a></div></footer>
+<script src="../sessions.js"></script><script src="../tracker.js"></script></body></html>

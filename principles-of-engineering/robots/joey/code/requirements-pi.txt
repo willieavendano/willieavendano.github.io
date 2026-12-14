@@ -1,0 +1,4 @@
+# Only needed on the Raspberry Pi. The simulator and tests need nothing extra.
+adafruit-blinka
+adafruit-circuitpython-pca9685
+adafruit-circuitpython-vl53l0x

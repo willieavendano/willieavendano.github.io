@@ -1,0 +1,29 @@
+﻿Item,Combined order quantity,Cleanup USD,Link,Status,Variant and checks · 2026-12-14
+PCA9685 · 16-channel assembled PWM board,2 × 1,3.69,https://www.aliexpress.us/item/3256812417431686.html,Cart,"One per build. Angshengda. Verify headers, VCC and V+ are separate. Dec 23–Jan 4."
+"VL53L0X · Black, 3PCS",1 × 3,2.56,https://www.aliexpress.us/item/3256812269824494.html,Cart,One each plus a shared spare. Check 3.3 V supply and bus levels. Fastest 7 days only.
+Female–female jumpers · 20 cm,1 × 40,0.54,https://www.aliexpress.us/item/3256801814340687.html,Cart,Split 20 each. Logic only. Dec 24–31.
+MG90S · 180 Metal positional,3 × 1,7.30,https://www.aliexpress.us/item/3256810343731703.html,Cart,"One jaw, two scoop mechanisms. Confirm arms and screws. Dec 22–30."
+DRV8833 dual H-bridge · 1PCS,1,1.88,https://www.aliexpress.us/item/3256812478852070.html,Cart,Check board marking and sleep pin. Fastest 7 days only.
+Wired yellow TT motors and wheels · Zone line 1-48 1stes,1 × 4 pairs,6.95,https://www.aliexpress.us/item/3256808093084021.html,Cart,Use two pairs. Verify 65 mm wheels and motor current. Dec 22–30.
+"GC0307 USB 2.0 camera · 640 × 480, 60°",1,7.05,https://www.aliexpress.us/item/3256812278342927.html,Cart,Check bundled USB lead and Linux capture. Dec 22–30.
+JCD 4AA · DC5.5x2.1mm switched holder,1,5.39,https://www.aliexpress.us/item/3256810578788929.html,Cart,"Verify rated current, lead size, switch and polarity before use. Hold if undocumented. Dec 22–30."
+Angshengda shipping,1,2.82,https://www.aliexpress.us/p/shoppingcart/index.html,Shipping,Split equally. No final tax or address verified.
+Energizer UE5035C · 5000 mAh,1,12.99,https://www.bestbuy.com/product/energizer-max-5000mah-15w-usb-c-3-port-universal-portable-battery-charger-power-bank-w-lcd-screen-for-smartphones-accessories-black/6589873,Separate,Use the 5 V / 3 A USB-C port alone. Verify cable voltage under camera load and current price.
+STENKOL + four LADDA NiMH AA cells,1 set,18.98,https://www.ikea.com/us/en/p/stenkol-ladda-battery-charger-and-4-batteries-s89419631/,Separate,Charger included. Charge outside the holder. Use a matched set.
+M2 socket bolts and nuts · M2 total 482pcs,1 kit,2.73,https://www.aliexpress.us/item/3256807086820162.html,Pending,Shared kit. Reference price before welcome deal. Check lengths. Fastest 7 days only.
+M3 socket bolts and nuts · BT3-392pcs,1 kit,6.68,https://www.aliexpress.us/item/3256809030360951.html,Pending,Shared kit. M3 × 4/6/8/10/12/16/18/20 mm. Reference price before welcome deal. Fastest 7 days only.
+Raspberry Pi 3 with header,1 each,0.00,https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/,Verify stock,Provided controller. Check boot and header first.
+Bootable microSD with Raspberry Pi OS,1 each,0.00,,Verify stock,16 GB or larger. Back up existing work before imaging. Assume bundled with Pi.
+Short USB-C to micro-B cable,1,0.00,,Verify stock,"For the bank. Use rated 2.5 A or better, verify 5 V at Pi under load."
+Teacher-supplied protected DC harness,1 each,0.00,,Verify stock,"Matching 5.5 × 2.1 female input, inline fuse and holder, enclosed latching NC motor cutoff, insulated distribution and split servo signal leads. See wiring guide for current checks."
+"470–1000 µF, ≥10 V polarized capacitor",1 each,0.00,,Verify stock,Across switched actuator supply at load. Check polarity.
+Normally closed dry contact + 2 logic leads,1,0.00,,Verify stock,BCM24 to GND. Independent isolated contact on stop or separate normally closed stop switch.
+Motor noise suppression and pulldowns,2 + 4,0.00,,Verify stock,100 nF ceramic per motor and 10 kΩ per input if missing on board. Header pins as needed.
+PLA and classroom tools,1 spool shared,0.00,,Verify stock,"Reserve up to 300 g per robot. Calipers, hex keys, driver, scale, multimeter, ties and mounting tape."
+M3 long bolts and pivot hardware,"2 × 25, 4 × 30, 4 × 50 mm",0.00,,Verify stock,"Also 8 nyloc nuts and 23 washers. Reserve 7 × 10, 4 × 12, 4 × 16, 1 × 20 mm and 18 hex nuts from the shared M3 kit."
+M2.5 board hardware,"2 × 8, 2 × 10, 8 × 12 mm",0.00,,Verify stock,12 nuts. Check low-profile screw heads clear the bank under the deck.
+Check shared M2 kit for servo hardware,"4 × 8, 2 × 10, 2 × 14 mm",0.00,,Verify stock,8 nuts. Buy only missing lengths separately. Confirm that the two servo center screws are included.
+Rover fittings and test lane,1 set,0.00,,Verify stock,"Two thin 8–10 × 250 mm straps, 12 ties (200 mm), insulated camera wedge, two colored papers, card tray and backboard, tape, foam barriers, wheel stand."
+Logic bus splitter and ground connections,1 set each,0.00,,Verify stock,"Use a second set of PCA headers if fitted. Check enough signal leads, insulated terminals and a common ground for all boards."
+Shared test equipment,1 set,0.00,,Verify stock,"Servo tester, current-limited bench supply, scale, stopwatch, insulated hand tools. Teacher checks outputs before attaching a motor."
+Priced subtotal USD excluding unknowns,,79.56,,Estimate,Stock and shipping outside the cart require confirmation.

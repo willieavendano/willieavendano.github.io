@@ -1,0 +1,24 @@
+# OPTIONAL. Logs VL53L0X readings at boot. It runs the "sense" command only:
+# that command never imports servo code, so this service cannot move the arm.
+# Never point ExecStart at teach, play, or anything that drives servos.
+#
+# Edit User= and the two paths if your username or folder differ, then:
+#   sudo cp systemd/joey-sense.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now joey-sense.service
+# Stop it before calibrating or playing (they share the sensor):
+#   sudo systemctl stop joey-sense.service
+[Unit]
+Description=Joey arm sense-only logger (VL53L0X, no servos)
+After=multi-user.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/joey/code
+ExecStart=/home/pi/joey/code/.venv/bin/python -m joey sense --hardware --interval 5 --log /home/pi/joey/code/data/sense_log.csv
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

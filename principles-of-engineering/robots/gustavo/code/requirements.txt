@@ -1,0 +1,7 @@
+# Laptop and Pi: everything the simulator, the colour tools and the tests need.
+numpy
+opencv-python-headless
+pytest
+
+# Pi only (the real robot). Install these on the Raspberry Pi as well:
+#   pip install -r requirements-pi.txt

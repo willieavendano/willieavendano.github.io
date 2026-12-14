@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrickSort · Joey · POE</title><link rel="stylesheet" href="../lab.css"><link rel="icon" href="../../../favicon.ico"></head>
+<body data-student="joey">
+<header><div class="wrap">
+<div class="brow"><a href="../../index.html">← Principles of Engineering</a><span>BLOCK 1 / SPRING 2027</span></div>
+<div class="hero"><div><div class="eyebrow">Joey’s robotics project · Pi 3</div>
+<h1>BrickSort</h1><p>Measure one LEGO brick against a stop, pick it up and deliver it to the small, medium or large bin.</p><p class="eyebrow">3 brick sizes · 27 of 30 · 10 s per cycle</p>
+<div class="links"><a href="kit.zip" download>Download build kit ↓</a><a href="#schedule">Build periods</a></div></div>
+<figure><img src="arm.svg" alt="Arm with two long links, base rotation and parallel gripper over the cradle"></figure></div></div></header>
+<nav aria-label="Project sections"><div class="wrap"><a href="#schedule">Tracker</a><a href="#parts">Parts</a><a href="#print">CAD &amp; prints</a><a href="#make">Assembly</a><a href="#wire">Wiring</a><a href="#learn">Code &amp; training</a><a href="#score">Test log</a></div></nav>
+<main><section id="schedule">
+<div class="kicker">01 / January 5 – April 27</div><h2>Build log</h2>
+<div class="focus"><div><h3 id="tally"></h3><progress id="progress" aria-label="Completed periods" max="17" value="0"></progress><p>17 sessions · 15 h 35 min</p></div>
+<div><small id="upcoming"></small><p id="brief"></p><button id="jump">Open next session</button></div></div>
+<p>We use the first 55 minutes of each selected block, <b>8:13–9:08 a.m. Eastern</b>. Allow five minutes to set up, forty to build and ten to save evidence and put tools away. On January 5, use the sketch and simulator even if parts are still in transit.</p>
+<p>Open a date to change its stage or record a result. Entries stay in this browser on this device. Save a backup after class for another device or to share with your teacher. Avoid personal information.</p>
+<div class="tools"><label>Show <select id="filter"><option>Open</option><option>All</option><option>To do</option><option>Building</option><option>Blocked</option><option>Done</option></select></label>
+<button class="secondary" id="backup">Download backup</button><label class="load">Import backup<input type="file" id="restore" accept=".json"></label><a href="../sessions.ics" download>Block 1 calendar ↓</a>
+<span role="status" id="save-status">Local notes only</span></div>
+<div id="sessions"></div><noscript>Enable JavaScript for local progress or download the Block 1 calendar for the dates and assignments.</noscript><p id="empty" hidden>No sessions match. Choose All to see the full schedule.</p></section>
+<section id="parts"><div class="kicker">02 / Inventory</div><h2>Parts and cost</h2>
+<p><strong>$77.27 priced so far</strong> against $100 beyond the Pi. December 14, 2026 estimate. The teacher buys shared packs once. Your share includes allocated shipping and provisional hardware. Check every stock line, tax and additional delivery cost before calling it under budget.</p>
+<div class="links"><a href="bom.csv" download>Parts list ↓</a></div>
+<details id="inventory" ><summary>Check quantities, parts and sources</summary><article><div class="scroll" tabindex="0"><table><thead><tr><th>Item / source</th><th>Combined buy</th><th>Your share</th><th>Status</th><th>Selection and checks</th></tr></thead><tbody><tr><td><a href="https://www.aliexpress.us/item/3256812417431686.html">PCA9685 · 16-channel assembled PWM board</a></td><td>2 × 1</td><td>$3.69</td><td>Cart</td><td>One per build. Angshengda. Verify headers, VCC and V+ are separate. Dec 23–Jan 4.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256812269824494.html">VL53L0X · Black, 3PCS</a></td><td>1 × 3</td><td>$2.56</td><td>Cart</td><td>One each plus a shared spare. Check 3.3 V supply and bus levels. Fastest 7 days only.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256801814340687.html">Female–female jumpers · 20 cm</a></td><td>1 × 40</td><td>$0.55</td><td>Cart</td><td>Split 20 each. Logic only. Dec 24–31.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256810343731703.html">MG90S · 180 Metal positional</a></td><td>3 × 1</td><td>$3.65</td><td>Cart</td><td>One jaw, two scoop mechanisms. Confirm arms and screws. Dec 22–30.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256811925515531.html">MG996R · 180° positional, 3PCS</a></td><td>1 × 3</td><td>$21.65</td><td>Cart</td><td>Base, shoulder and elbow. Check centering and horn hole pattern. Dec 22–30.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256811890090734.html">Servo extension · 300mm-5Pcs</a></td><td>1 × 5</td><td>$2.99</td><td>Cart</td><td>Use as needed for arm signal routing. Fastest 7 days only.</td></tr><tr><td><a href="https://www.aliexpress.us/p/shoppingcart/index.html">Angshengda shipping</a></td><td>1</td><td>$2.82</td><td>Shipping</td><td>Split equally. No final tax or address verified.</td></tr><tr><td><a href="https://www.adafruit.com/product/658">Regulated enclosed 5 V / 10 A supply · Adafruit 658</a></td><td>1</td><td>$29.95</td><td>Separate</td><td>2.1 mm DC plug. Power the actuator harness only.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256807086820162.html">M2 socket bolts and nuts · M2 total 482pcs</a></td><td>1 kit</td><td>$2.73</td><td>Pending</td><td>Shared kit. Reference price before welcome deal. Check lengths. Fastest 7 days only.</td></tr><tr><td><a href="https://www.aliexpress.us/item/3256809030360951.html">M3 socket bolts and nuts · BT3-392pcs</a></td><td>1 kit</td><td>$6.68</td><td>Pending</td><td>Shared kit. M3 × 4/6/8/10/12/16/18/20 mm. Reference price before welcome deal. Fastest 7 days only.</td></tr><tr><td><a href="https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/">Raspberry Pi 3 with header</a></td><td>1 each</td><td>$0.00</td><td>Verify stock</td><td>Provided controller. Check boot and header first.</td></tr><tr><td>Bootable microSD with Raspberry Pi OS</td><td>1 each</td><td>Stock?</td><td>Verify stock</td><td>16 GB or larger. Back up existing work before imaging. Assume bundled with Pi.</td></tr><tr><td><a href="https://www.raspberrypi.com/products/micro-usb-power-supply/">Pi power · micro-USB 5.1 V / 2.5 A</a></td><td>1</td><td>Stock?</td><td>Verify stock</td><td>Assume included with the Pi.</td></tr><tr><td>Teacher-supplied protected DC harness</td><td>1 each</td><td>Stock?</td><td>Verify stock</td><td>Matching 5.5 × 2.1 female input, inline fuse and holder, enclosed latching NC motor cutoff, insulated distribution and split servo signal leads. See wiring guide for current checks.</td></tr><tr><td>470–1000 µF, ≥10 V polarized capacitor</td><td>1 each</td><td>Stock?</td><td>Verify stock</td><td>Across switched actuator supply at load. Check polarity.</td></tr><tr><td>PLA and classroom tools</td><td>1 spool shared</td><td>Stock?</td><td>Verify stock</td><td>Reserve up to 300 g per robot. Calipers, hex keys, driver, scale, multimeter, ties and mounting tape.</td></tr><tr><td>Deck and jaw hardware</td><td>1 set</td><td>Stock?</td><td>Verify stock</td><td>4 M4×60 bolts, washers and nuts, four rigid 40 mm spacers, two M3×25 bolts, thin washers, four spare locknuts and two spacer stacks. Reserve 16 M3×12, 18 M3 nuts and at least nine M2×10 with nuts from kits. Add 0.5 mm grip pads, two clamps, 160 × 140 scrap board.</td></tr><tr><td>Test station</td><td>1</td><td>Stock?</td><td>Verify stock</td><td>10 g test load, three folded card bins, tape and standard 2×2, 2×4, 2×6 LEGO bricks in different colors.</td></tr><tr><td>Logic bus splitter and ground connections</td><td>1 set each</td><td>Stock?</td><td>Verify stock</td><td>Use a second set of PCA headers if fitted. Check enough signal leads, insulated terminals and a common ground for all boards.</td></tr><tr><td>Shared test equipment</td><td>1 set</td><td>Stock?</td><td>Verify stock</td><td>Servo tester, current-limited bench supply, scale, stopwatch, insulated hand tools. Teacher checks outputs before attaching a motor.</td></tr></tbody></table></div></article></details></section>
+<section id="print"><div class="kicker">03 / Fabrication</div><h2>Print queue</h2>
+<p><strong>9 parts · 99.9 g · 5 h 05 min</strong> estimated. Longest single part 65 min. Stay below 300 g and 16 hours total, with no part over four hours. Count failed prints too.</p>
+<p><b>Reserve printer time between classes.</b> On January 7 check the horn and servo case against the deck. Print 01 first. After the fit check, run 02–04 by January 20, then 05–08 with a second jaw by January 26. Bring a labeled bag of hardware and each finished print to the next build period.</p>
+<p>Bambu Studio · A1 mini · 0.4 mm nozzle · PLA Basic · 0.20 mm Standard · three walls · 15% gyroid · narrow internal solid infill detection off. Minutes round up per separate plate, including startup. Use millimeters and check your own slice before printing. No supports in estimate.</p>
+<div class="links"><a href="cad/pickup.step" download>STEP assembly ↓</a><a href="print.csv" download>Slice record ↓</a></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>STL in print orientation</th><th>Print</th><th>Envelope (mm)</th><th>g each</th><th>min each</th></tr></thead><tbody><tr><td><a href="cad/01-deck.stl">01-deck</a></td><td>1</td><td>96 × 76 × 5</td><td>18.72</td><td>41</td></tr><tr><td><a href="cad/02-turret.stl">02-turret</a></td><td>1</td><td>76 × 52 × 64</td><td>22.34</td><td>65</td></tr><tr><td><a href="cad/03-upper.stl">03-upper</a></td><td>1</td><td>169 × 34 × 5</td><td>12.56</td><td>32</td></tr><tr><td><a href="cad/04-forearm.stl">04-forearm</a></td><td>1</td><td>154 × 50 × 16</td><td>14.92</td><td>37</td></tr><tr><td><a href="cad/05-palm.stl">05-palm</a></td><td>1</td><td>84 × 64 × 3.6</td><td>12.31</td><td>30</td></tr><tr><td><a href="cad/06-jaw.stl">06-jaw</a></td><td>2</td><td>24 × 7 × 32</td><td>2.27</td><td>26</td></tr><tr><td><a href="cad/07-yoke.stl">07-yoke</a></td><td>1</td><td>40 × 24.5 × 3</td><td>1.29</td><td>11</td></tr><tr><td><a href="cad/08-cradle.stl">08-cradle</a></td><td>1</td><td>122 × 34 × 24</td><td>13.23</td><td>37</td></tr></tbody></table></div><p>The kit includes editable CAD source. The assembly shows a reference pose. Model checks cannot establish physical fit, holding strength or sensor visibility.</p></section>
+<section id="make"><div class="kicker">04 / Mechanical build</div><h2>From parts to motion</h2>
+<figure style="max-width:780px;margin:20px auto"><a href="cad/view.svg"><img src="cad/view.svg" alt="BrickSort assembly from the STEP model in the pickup position"></a><figcaption>Open the drawing to enlarge it. The hardware outlines are simplified. Check clearances with the parts you receive.</figcaption></figure>
+<div class="callout"><b>Before the first powered test</b><br>Work with your teacher. Support the mechanism, clear the sweep and test physical power removal. Keep hands and loose leads outside moving parts. Use factory-enclosed power supplies and dry, lightweight payloads only.</div>
+<details id="assembly" open><summary>Read the assembly guide</summary><article><h1>BrickSort assembly</h1>
+<p>This original arm borrows the base, shoulder and elbow arrangement from <a href="https://www.thingiverse.com/thing:2838859">EEZYbotARM</a>. The servo directly drives each joint. There is no automatic wrist leveling. Teach the elbow to keep the palm level at pickup and above the bins. EEZY parts and poses are not interchangeable with these.</p>
+<h2>1 · Make a full-size mock-up</h2>
+<p>Draw two 130 mm lines joined at the elbow on card. Mark a point 69 mm below the free end for the fingertips. Measure <strong>250 mm horizontally from the yaw axis</strong>, then check whether the fingers can reach it at table height without touching the deck. A 130 mm upper link dropping 35 mm projects about 125 mm. A level forearm adds another 130 mm. The side offset and the thickness of the horn affect the final mark. Trace the swept area with tape. Keep the entire sweep and its surroundings clear.</p>
+<p>Use a clamped 160 × 140 mm scrap board under the robot. The cradle and three shallow folded-card bins sit separately on the table, outside the base. Leave roughly 750 × 450 mm clear for the complete station. Label the bins <strong>2×2 • 2×4 • 2×6</strong> from left to right. Start with 85 mm square openings, 15 mm rims and about 25° spacing on an arc. Put the cradle at one end of that arc. Fit everything inside your measured yaw limits before fixing any bin.</p>
+<h2>2 · Fit before printing the full set</h2>
+<ul>
+<li>Slice in millimeters at 100%. Use PLA for the stiff links and accurate slots. Keep prints away from hot windows. Leave the parts in their supplied orientations. Print 06 twice and every other part once. Add a brim for the jaws if needed. Check the layer preview at the turret roots, palm slots and forearm foot.</li>
+<li>Check real parts with calipers. The standard servo pocket is 41.4 × 21.4 mm, with mounting slots centered 49.4 × 10 mm apart. The micro pocket is 24 × 13.6 mm with 28 mm screw spacing. Standard shaft offset is about 10 mm from case center. The included horns must reach a pair of opposite slots at 7–13 mm radius. Print 01 first, compare the servo and its horn with the STEP drawing and edit the source if needed. Never force a spline or scale a whole part to fix one hole.</li>
+<li>Set out 12 M3×12 servo ear bolts, four M3×12 for the palm and fixed jaw, two M3×25 for the slider, 18 M3 nuts plus four spare locknuts, thin M3 washers and two matching spacer stacks. Use the nearest working length with full nut engagement and free rotation. Set out at least nine M2×10 bolts with nuts for horns, micro tabs and drive pin, the supplied spline screws, four M4×60 bolts with washers and nuts, four rigid 40 mm spacers and two clamps. Measure the board thickness before choosing the long bolts.</li>
+</ul>
+<h2>3 · Assemble from the base out</h2>
+<ol>
+<li><strong>Index each shaft.</strong> With the horn removed and teacher present, center one unloaded servo at a time using the electronics guide. Label the shaft direction and channel. Cut actuator power before fitting any horn. Never turn a powered joint by hand.</li>
+<li><strong>01 → 02.</strong> Put the yaw servo through deck 01 from above, shaft nearest the central cross of the deck. Mark the four corner holes on the board (80 × 60 mm pattern). With teacher supervision, mount the deck above the board on the spacers. Give the cable a free exit. Bolt a cross or double horn to the underside of 02 via opposing slots with thin, flush hardware. Insert the manufacturer&#39;s center screw through the 7 mm opening. Check that the horn bolts clear the servo body throughout the sweep.</li>
+<li><strong>02 → 03.</strong> Seat the shoulder in the U-shaped tower with its shaft facing across the horizontal platform, aligned over yaw. Put a horn on the round end of 03 and bolt through two or four slots. Keep the smooth side toward the case. Fit the elbow servo in the far opening with the shaft toward the far end, facing the same way as the shoulder. Check 130 mm center to center. Leave a strain-relieved loop at each pivot.</li>
+<li><strong>03 → 04 → 05.</strong> Secure 04 to the elbow horn with the long beam pointing forward and its short return flange down. Bolt the plain edge of palm 05 underneath that flange, using the pair of holes 48 mm apart. The jaw slots face the tip. The palm projects away from the arm. Look along the two joint shafts to check they are parallel.</li>
+<li><strong>05 → 06.</strong> Put the two jaws under the palm, fingers down. The fixed jaw uses the two round holes. The moving jaw uses both long slots. Use low-profile heads against the jaw base, with the two shanks projecting up. Add identical washer stacks above the slots. Leave about 0.3 mm of sliding play. Use locking hardware so the guides cannot back out. The moving jaw must slide freely without twisting.</li>
+<li><strong>Drive 07.</strong> Mount the MG90S below the palm with the shaft toward the jaws and pointing up. Fit the arm of its horn toward the tip with an M2 pin pointing up at roughly 14 mm radius. Fit the two yoke holes over the sliding bolts. The transverse slot at the other end receives that pin. Adjust both spacer stacks so the tongue runs just above the horn and below the pin retainer. Lock the guide bolts without squeezing the palm. Check by moving the disconnected linkage first. About ±24° of horn swing gives ±5.7 mm of motion. Trim the actual pulse range for a 21–22 mm opening and a light grip on the 15.8 mm width. Add 0.5 mm foam pads to both cheeks. Stop at the first firm contact, well before a hard stop.</li>
+<li><strong>08.</strong> Mount the sensor vertically with removable tape and ties through the saddle. Point the lens straight down the <strong>length</strong> of the cradle, about 5 mm above the brick floor. Shim until the optical face is 105 mm from the stop. Remove any shipping film. The short rails locate the brick near its end. Set the finger centers 9 mm from the stop so the 9.6 mm tips clear the rails. Test all three sizes with the jaws stopped 1–2 mm above the floor.</li>
+</ol>
+<h2>4 · Prove it can hold the load</h2>
+<p>For a horizontal arm, add mass in kg × horizontal distance in cm for <strong>every</strong> downstream part. A worked shoulder estimate is 0.055×13 for the elbow servo, 0.020×6.5 for the upper link, 0.045×20 for the forearm and palm, 0.025×24 for the micro servo and hardware, and 0.010×25 for the test mass. That is about <strong>2.60 kg·cm</strong>. Weigh the real assembly and redo the sum. Compare with the <a href="https://towerpro.com.tw/product/mg996R/">manufacturer&#39;s 4.8 V stall figure</a> of 9.4 kg·cm. This is a static screening calculation. Clone specifications vary and stall torque cannot be sustained.</p>
+<p>Support the arm over a padded surface. Start unloaded, then 2 g, 5 g and finally 10 g at the 250 mm mark. Measure tip sag after three seconds and inspect the tower for cracks. Stop at any buzzing, heat, excessive sag, shifted clamp or power dip. Shorten reach for troubleshooting and record any miss against the original requirement.</p>
+<h2>5 · If the three lengths overlap</h2>
+<p>Check the 105 mm datum, seating, lighting and sensor height first. The sensor can see the floor and stop around a small brick. Try a removable lightweight sliding target made from a folded 30 mm white card square with a narrow foot. Rest the foot against the near end of each brick at the same offset, then remove it before lifting. Retrain and test it as a <strong>measurement-only</strong> experiment. For automatic operation, use a captive, low-friction follower that returns clear, or fix the optics and restore the bare station. Never reach into the active arm. Label assisted tests separately.</p>
+</article></details></section>
+<section id="wire"><div class="kicker">05 / Electronics</div><h2>Power and signals</h2><details id="pins" open><summary>Pin map and first-power checks</summary><article><h1>BrickSort wiring</h1>
+<p><strong>Two independent supplies share a ground.</strong> Put the physical cutoff in reach of a second person. Use a school-approved, pre-assembled, fused low-voltage distribution harness with separate servo signal leads. Leave the arm supported and the servo supply disconnected during setup.</p>
+<pre><code>Pi micro-USB ← 5.1 V / 2.5 A adapter
+Pi 3V3, GND, SDA, SCL ──┬── PCA9685 logic
+                         └── VL53L0X carrier
+PCA signals 0 / 1 / 2 / 3 → yaw / shoulder / elbow / jaw
+5 V brick → fuse → latching cutoff → servo distribution
+Supply negative ── servo returns ── common logic ground
+</code></pre>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Check before energizing</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pi pin 1 · 3.3 V</td>
+<td>PCA VCC, VL53L0X VIN</td>
+<td>Confirm a 3.3 V compatible carrier. Leave PCA V+ empty with the split harness.</td>
+</tr>
+<tr>
+<td>Pi pin 3 · BCM 2</td>
+<td>SDA on both boards</td>
+<td>Use the second PCA I²C header or a 3.3 V splitter.</td>
+</tr>
+<tr>
+<td>Pi pin 5 · BCM 3</td>
+<td>SCL on both boards</td>
+<td>Both bus lines must idle at about 3.3 V.</td>
+</tr>
+<tr>
+<td>Pi pin 6 · ground</td>
+<td>Both logic grounds and negative of servo supply</td>
+<td>Return motor current directly to the distribution block.</td>
+</tr>
+<tr>
+<td>PCA signals 0–3</td>
+<td>Orange, yellow or white lead on each labelled channel</td>
+<td>Match the <strong>S</strong> marking. Check pin order with the board disconnected.</td>
+</tr>
+<tr>
+<td>Protected 5 V block</td>
+<td>Each servo red to +, black/brown to −</td>
+<td>Check polarity and continuity at every unplugged socket.</td>
+</tr>
+</tbody></table></div>
+<h2>First power with the teacher</h2>
+<ol>
+<li>Use a factory-enclosed <a href="https://www.adafruit.com/product/658">5 V, 10 A brick</a>. Keep all mains connections factory finished. Use a low-voltage harness rated for the source with protected branches. The teacher must check the <strong>DC</strong> switch rating, connector, wire, polarity and fuse against the weakest component. A 7.5 A main fuse is only a candidate for a suitably rated harness. Never raise a fuse rating to cure trips. Never carry servo current on Dupont jumpers, a breadboard, or through the Pi. A <a href="https://www.servocity.com/servo-power-board-assembled-with-pins-and-male-servo-leads/">split servo power board</a> illustrates the separate feed. Check per-channel and total ratings.</li>
+<li>With all power off, check that positive rails are isolated. Put a correctly polarized 470–1000 µF, ≥10 V capacitor across the switched actuator rail at the block. If the plugs, ratings or protection are uncertain, stay with simulation until the teacher supplies a compatible assembly.</li>
+<li>Power only the Pi. Enable I²C and scan once with motion programs stopped. Expect 29 and 40 in hexadecimal. A PCA may also answer at 70. If either board is missing, shut down before moving wires. Try each alone. Keep XSHUT and GPIO1 on the range board disconnected.</li>
+<li>With no horns attached, test the cutoff using a meter, then one unloaded servo. Confirm the cutoff removes actuator voltage while the Pi stays up. Reconnect only with power off. Center each shaft, mark it, shut down the actuator supply and attach the horn. Support links when power is removed. After a crash cut power first and clear PWM before rearming.</li>
+<li>With a spotter at the cutoff, test a single 10 µs nudge. Record the direction and pulse. Stop for buzzing, hot wiring, resets or slipping. Check <code>vcgencmd get_throttled</code> for Pi power warnings. Correct the source of a voltage drop before adding load.</li>
+</ol>
+<p>Compare your board labels against <a href="https://learn.adafruit.com/16-channel-pwm-servo-driver/hooking-it-up">Adafruit&#39;s PCA9685 wiring</a>, <a href="https://www.pololu.com/product/2490">the VL53L0X carrier reference</a> and <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Pi power requirements</a>. Do not assume that an unbranded board has the same regulator or pin order.</p>
+</article></details></section>
+<section id="learn"><div class="kicker">06 / Python lab</div><h2>Train the robot</h2><p>Use the Pi 3 to learn distance bands from real bricks. A single length identifies standard 2×2, 2×4 and 2×6 bricks when they are seated correctly. Use a different sensor or camera for mixed shapes.</p>
+<p>Extract the build kit and open a terminal in <code>joey/code</code>. Begin with the simulator. Install any dependencies while online.</p><pre><code>python3 -m joey sim</code></pre>
+<details id="python" ><summary>Open the full programming and training lab</summary><article><h1>Joey&#39;s brick-sorting arm: Pi 3 Python lab</h1>
+<p>This code runs a Raspberry Pi 3 arm that sorts LEGO 2x2, 2x4, and 2x6 bricks.</p>
+<ul>
+<li>A <strong>VL53L0X</strong> distance sensor measures how far each brick reaches toward it.</li>
+<li>A <strong>PCA9685</strong> board drives four servos at 50 Hz:</li>
+</ul>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Joint</th>
+<th>Servo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>base yaw</td>
+<td>MG996R</td>
+</tr>
+<tr>
+<td>1</td>
+<td>shoulder</td>
+<td>MG996R</td>
+</tr>
+<tr>
+<td>2</td>
+<td>elbow</td>
+<td>MG996R</td>
+</tr>
+<tr>
+<td>3</td>
+<td>parallel jaw</td>
+<td>MG90S</td>
+</tr>
+</tbody></table></div>
+<p>You teach the arm its poses by hand, then it plays them back.</p>
+<p>Everything runs offline in a simulator first. The tests need only Python 3.9 or newer, no extra packages, and no hardware.</p>
+<h2>Quick start (any computer, no hardware)</h2>
+<pre><code class="language-bash">cd joey/code  # from the folder where you extracted the kit
+python3 -m joey sim                      # the whole pipeline, offline; saves nothing
+python3 -m unittest discover -s tests    # 44 tests, under a second
+python3 -m joey --help                   # every command
+</code></pre>
+<p>Without <code>--hardware</code>, every command uses the simulator. It sends no I2C traffic and no servo pulses, and nothing moves. Simulated runs save their files under <code>data/sim/</code>, so they never mix with your real data in <code>data/</code>.</p>
+<h2>Safety rules (read before wiring)</h2>
+<ol>
+<li><strong>The motors get their own power, on a switch you can reach.</strong><ul>
+<li>Use the enclosed regulated 5 V / 10 A supply (three MG996Rs can each pull about 2.5 A when stalled).</li>
+<li>Use a teacher-checked fused servo distribution harness with a physical DC cutoff. Feed servo red and ground wires from that block. Only the signal leads go to PCA channels. Leave PCA V+ disconnected with this split harness.</li>
+<li>Put a 470–1000 µF capacitor across the switched 5 V rail and GND at the distribution block, observing polarity.</li>
+<li>The Pi has its own USB power supply.</li>
+<li>Join the grounds (the Pi, the PCA9685, and the motor supply share one GND).</li>
+<li>Never power servos from the Pi&#39;s 5 V pin.</li>
+</ul>
+</li>
+<li><strong>Turning the Pi on moves nothing.</strong><ul>
+<li>Keep actuator power off while the Pi boots. A warm restart can leave the PCA9685 powered with old outputs. Wait for the control program to clear all channels before enabling actuator power.</li>
+<li>No program, including the optional boot service, sends a servo pulse at start-up.</li>
+</ul>
+</li>
+<li><strong>Nothing has a default pose.</strong><ul>
+<li>A limp joint only starts when you type <code>enable JOINT US</code> with a pulse you choose, or when playback starts after you type <code>MOVE</code>.</li>
+<li>That first command may make the joint jump, so keep your hands clear.</li>
+</ul>
+</li>
+<li><strong>Every joint has explicit limits.</strong> They are set in <a href="code/joey/config.py"><code>joey/config.py</code></a>, the <code>JOINTS</code> table.<ul>
+<li>A command outside a joint&#39;s limits is refused, not quietly clipped.</li>
+<li>Jogging stops at a limit and says <code>AT LIMIT</code>.</li>
+<li>The code never goes outside 600–2400 µs at all.</li>
+<li>The limits start narrow (1200–1800 µs).</li>
+<li>To widen a limit, first check that the joint still moves freely at the current limit, with no buzzing, binding, or collision. Then widen it by no more than 25 µs and test again.</li>
+</ul>
+</li>
+<li><strong>One brick at a time.</strong><ul>
+<li>The arm moves only after the sensor gives a confident label.</li>
+<li><code>empty</code> and <code>reject</code> both mean <strong>do not move</strong>.</li>
+<li>After the grab, the station must read empty, or the arm safely stops.</li>
+</ul>
+</li>
+<li><strong>To stop safely:</strong><ul>
+<li>Press <strong>Ctrl+C</strong>, or type <strong><code>s</code></strong> at any prompt. Stopping the service also works (systemd sends SIGTERM).</li>
+<li>Every servo signal turns off, the servos go limp, and <strong>the arm sags</strong>. So teach a <code>home</code> pose that rests low.</li>
+<li>Then <strong>switch OFF the motor supply</strong>.</li>
+<li>If a program crashes, cut actuator power immediately. With it off, run <code>python3 -m joey stop --hardware</code> to turn off all 16 outputs.</li>
+</ul>
+</li>
+</ol>
+<p>For the January 12 practice log, run <code>python3 -m joey calibrate</code> and then <code>python3 -m joey score</code> without hardware flags. Inspect <code>data/sim/holdout.csv</code>. Add three gap readings to your notes and predict what should happen between bands.</p>
+<h2>Pi setup</h2>
+<pre><code class="language-bash">sudo raspi-config                 # Interface Options -&gt; I2C -&gt; Enable, then reboot
+sudo apt install -y python3-venv i2c-tools
+i2cdetect -y 1                    # expect 29 (VL53L0X) and 40 (PCA9685)
+cd ~/joey/code                    # wherever this folder lives on the Pi
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -r requirements-pi.txt
+python3 -m joey check --hardware  # prints settings; moves nothing
+</code></pre>
+<h2>The sensing station</h2>
+<ul>
+<li>Mount the VL53L0X so it looks straight at a backstop, <strong>105 mm</strong> from the lens to the backstop&#39;s face (<code>SENSOR_TO_STOP_MM</code>).</li>
+<li>Push each brick flat against the backstop with its <strong>long side pointing at the sensor</strong>. The sensor then reads 105 mm minus the brick&#39;s length:</li>
+</ul>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Brick</th>
+<th>Length</th>
+<th>Ideal reading</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>empty</td>
+<td>—</td>
+<td>105.0 mm</td>
+</tr>
+<tr>
+<td>2x2</td>
+<td>15.8 mm</td>
+<td>89.2 mm</td>
+</tr>
+<tr>
+<td>2x4</td>
+<td>31.8 mm</td>
+<td>73.2 mm</td>
+</tr>
+<tr>
+<td>2x6</td>
+<td>47.8 mm</td>
+<td>57.2 mm</td>
+</tr>
+</tbody></table></div>
+<p>Real sensors read a few mm off. That is why you calibrate.</p>
+<h3>How calibration works (<code>joey/calibration.py</code>)</h3>
+<ul>
+<li><strong>Median groups.</strong> One reading is 9 raw readings, and the code keeps the median, so a stray reading or two cannot fool it.<ul>
+<li>Readings outside 20–300 mm are thrown away.</li>
+<li>A group counts as <em>unstable</em> if it has fewer than 7 valid readings, or if they jump around (median absolute deviation over 2 mm). Unstable groups are retried until the 10 s limit.</li>
+</ul>
+</li>
+<li><strong>Labelled placements.</strong><ul>
+<li>You place each label (<code>empty</code>, <code>2x2</code>, <code>2x4</code>, <code>2x6</code>) 10 times, in a shuffled order, re-seating the brick every time.</li>
+<li>Each label&#39;s <strong>centre</strong> is the median of its 10 group medians. Its <strong>spread</strong> is how far the furthest placement landed from the centre.</li>
+</ul>
+</li>
+<li><strong>Accept bands with reject gaps.</strong><ul>
+<li>Each label accepts readings within centre ± (spread + 2 mm).</li>
+<li>Neighbouring bands must leave a <strong>gap of at least 3 mm</strong>. A reading in a gap, or past either end, is a <strong>reject</strong>: the arm does not move, and you re-seat the brick.</li>
+<li>If two labels are too close to leave a gap, or the labels come out in the wrong physical order, calibration <strong>fails on purpose</strong> and tells you why.</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-bash">python3 -m joey calibrate --hardware      # follow the prompts; about 40 placements
+python3 -m joey calibrate --from-csv data/calibration_raw.csv   # refit without re-placing
+</code></pre>
+<h3>Hold-out test for the sensor alone</h3>
+<p>The test uses fresh placements made <strong>after</strong> calibration, never the calibration data:</p>
+<ul>
+<li>30 trials, 10 of each brick, in a shuffled order;</li>
+<li><strong>at least 27 of 30 correct</strong>;</li>
+<li>each decision must come <strong>within 10 s</strong> of you pressing Enter, or that trial counts as wrong.</li>
+</ul>
+<p>A reject is safe but does not count as correct. The report lists wrong labels separately, because those would put a brick in the wrong bin.</p>
+<pre><code class="language-bash">python3 -m joey score --hardware          # exit code 0 = PASS, 2 = not yet
+</code></pre>
+<h2>Teach, then play back</h2>
+<pre><code class="language-bash">python3 -m joey teach --hardware
+</code></pre>
+<ol>
+<li>Switch the motor supply <strong>OFF</strong>. Support the links and align to the marked neutral positions without forcing the gears.</li>
+<li>Start teach with actuator power <strong>OFF</strong>. Confirm the prompt with <code>YES</code>. At the teach prompt the outputs are clear. With the area clear, the teacher may switch actuator power on.</li>
+<li>Type <code>enable base 1500</code> (then the shoulder, elbow, and jaw), choosing pulses near where each joint already sits.</li>
+<li>Jog the joints:<ul>
+<li><code>base +</code> or <code>base -</code> moves 10 µs;</li>
+<li><code>base ++</code> or <code>base --</code> moves 50 µs;</li>
+<li><code>base = 1600</code> steps safely to that pulse.</li>
+</ul>
+</li>
+<li>Type <code>show</code> to read every joint&#39;s pulse and limits.</li>
+<li>Save these poses. Arm poses hold the base, shoulder, and elbow; jaw poses hold only the jaw.</li>
+</ol>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pose</th>
+<th>Save it with</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>home</code> (rests low)</td>
+<td><code>save home base shoulder elbow</code></td>
+</tr>
+<tr>
+<td><code>station_above</code></td>
+<td><code>save station_above base shoulder elbow</code></td>
+</tr>
+<tr>
+<td><code>station</code></td>
+<td><code>save station base shoulder elbow</code></td>
+</tr>
+<tr>
+<td><code>bin_2x2</code>, <code>bin_2x4</code>, <code>bin_2x6</code></td>
+<td><code>save bin_2x2 base shoulder elbow</code> and so on</td>
+</tr>
+<tr>
+<td><code>jaw_open</code>, <code>jaw_closed</code></td>
+<td><code>save jaw_open jaw</code>, <code>save jaw_closed jaw</code></td>
+</tr>
+</tbody></table></div>
+<ol start="7">
+<li>Check your poses with <code>goto NAME</code>. Then type <code>quit</code>, which saves <code>data/poses.json</code> and releases the servos.</li>
+</ol>
+<pre><code class="language-bash">python3 -m joey check --hardware   # lists any pose still to teach
+python3 -m joey play --hardware    # type YES, then MOVE; one brick per Enter
+</code></pre>
+<p>Start play with actuator power OFF. Confirm that the arm is already supported near home. Wait for the prompt before powering the actuators. To start, playback jumps to <code>home</code> with the jaw open. For each brick:</p>
+<ol>
+<li>sense the brick;</li>
+<li>open the jaw;</li>
+<li>move to <code>station_above</code>, then <code>station</code>;</li>
+<li>close the jaw;</li>
+<li>lift back to <code>station_above</code> and <strong>check the brick lifted</strong>;</li>
+<li>move to <code>bin_&lt;label&gt;</code>;</li>
+<li>open the jaw and go <code>home</code>.</li>
+</ol>
+<p>The FULL CYCLE timer runs from Enter through the return home. Record the actual bin by eye. A sensor pass by itself cannot prove the 10 s mechanical goal.</p>
+<p>Each joint moves in small steps at its <code>speed_us_per_s</code>. The real arm only plays a pose file taught on the real arm. It refuses simulation poses, and it refuses any pose outside the current limits.</p>
+<p>To change what the arm does, edit <code>routine_for()</code> in <a href="code/joey/playback.py"><code>joey/playback.py</code></a>. It is a plain list of steps.</p>
+<h2>Optional: log readings at boot (sense only)</h2>
+<p><a href="code/systemd/joey-sense.service"><code>systemd/joey-sense.service</code></a> runs <code>python -m joey sense --hardware</code> at boot and adds readings to <code>data/sense_log.csv</code>.</p>
+<p>The <code>sense</code> command never imports the servo code, and a test checks this, so the service cannot move the arm.</p>
+<ol>
+<li><p>Edit <code>User=</code> and the paths in the file if yours differ.</p>
+</li>
+<li><p>Install it:</p>
+<pre><code class="language-bash">sudo cp systemd/joey-sense.service /etc/systemd/system/
+sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now joey-sense.service
+sudo systemctl stop joey-sense.service    # before calibrate, score, or play
+</code></pre>
+</li>
+</ol>
+<h2>Accessibility</h2>
+<ul>
+<li>Every program speaks in plain lines of text: no colours, full-screen menus, or symbols that carry meaning alone. It works with a screen reader, braille display, or large-print terminal.</li>
+<li>Each status line starts with a word: <code>SENSED</code>, <code>REJECT</code>, <code>NO BRICK</code>, <code>DONE</code>, <code>REFUSED</code>, <code>STOPPED</code>, or <code>SAFE STOP</code>.</li>
+<li>Every prompt says exactly what to type, and nothing depends on timing your keypresses. The only timed part is the 10 s hold-out clock, which starts after you press Enter.</li>
+</ul>
+<h2>Files</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>joey/config.py</code></td>
+<td><strong>Every number you might change:</strong> geometry, thresholds, pass criteria, the joint table</td>
+</tr>
+<tr>
+<td><code>joey/sensors.py</code></td>
+<td>The real VL53L0X, the simulated bench, and median groups</td>
+</tr>
+<tr>
+<td><code>joey/calibration.py</code></td>
+<td>Fits the bands and gaps; classifies; saves and loads</td>
+</tr>
+<tr>
+<td><code>joey/scoring.py</code></td>
+<td>The hold-out plan, timed trials, and the 27/30 and 10 s report</td>
+</tr>
+<tr>
+<td><code>joey/servos.py</code></td>
+<td>The PCA9685 and simulated drivers, poses, and the limit-checked <code>Arm</code></td>
+</tr>
+<tr>
+<td><code>joey/teach.py</code></td>
+<td>The typed teach session</td>
+</tr>
+<tr>
+<td><code>joey/playback.py</code></td>
+<td>Required poses, the routine, and <code>Sorter.sort_one()</code></td>
+</tr>
+<tr>
+<td><code>joey/cli.py</code></td>
+<td>The commands: <code>sim</code>, <code>check</code>, <code>calibrate</code>, <code>score</code>, <code>sense</code>, <code>teach</code>, <code>play</code>, <code>stop</code></td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>Offline tests for all of the above</td>
+</tr>
+<tr>
+<td><code>data/</code></td>
+<td>Your calibration, raw placements, hold-out trials, poses, and logs (made on first run)</td>
+</tr>
+</tbody></table></div>
+</article></details></section>
+<section id="score"><div class="kicker">07 / April demonstration</div><h2>Trial by trial</h2><p>Count actual bins and full-cycle time. Keep drops and rejects in the denominator.</p><div class="links"><a href="trials.csv" download>Download trial log ↓</a></div>
+<details id="protocol" open><summary>Test protocol and acceptance criteria</summary><article><h1>What counts as a successful sort?</h1>
+<p>In January, sort a shuffled pile by hand. How often does the longer end face the wrong way? Now seat the same bricks against the stop, studs up and two studs across. The long dimension is the only feature the robot measures. A plate, a sloped brick and a regular brick of the same length can fool it. Keep those pieces out of this test.</p>
+<ol>
+<li><strong>Separate the labels.</strong> Use 40 training placements including empty, then 30 new placements, changing colors and reseating between trials. Plot the median distance by label. Overlapping groups mean the fixture needs work. Keep the last test set out of tuning.</li>
+<li><strong>Separate gripping from sensing.</strong> With the safe poses taught, test three lifts of each size. Record drops and whether the cradle reads empty after lifting. A brick on the floor also leaves an empty cradle. Watch where it goes.</li>
+<li><strong>Run the final trial.</strong> Download a fresh trial log. Present one brick at a time in the order shown. Start timing when the station is loaded and the operator starts the cycle. Stop when the brick has been released and the arm has returned home. Use a stopwatch to cross-check the printed time. Keep every rejection, retry and drop as a failed row. A trial that never completes misses the time goal.</li>
+<li><strong>Report both outcomes.</strong> The original goals are at least 27 correct physical placements in 30 attempts and every full cycle at most 10 seconds. Count correct bins and late cycles separately. Also report the number meeting both conditions. Keep the 10 g at 250 mm load result and a cold-start video alongside the table. After any changes, use a fresh order.</li>
+<li><strong>Diagnose one miss.</strong> Wrong label with a good grip suggests alignment or calibration. Right label with a wrong bin suggests a pose error. Right bin but late suggests excessive travel or repeated sensor reads. Change one variable and rerun the same conditions before the final test.</li>
+</ol>
+<p>The optional startup service logs sensor readings without a laptop. Motion requires explicit supervised arming. For an eventual standalone demo, design a guarded physical start input with your teacher and test it separately. Unattended sorting is outside this prototype.</p>
+</article></details></section></main>
+<footer><div class="wrap"><a href="../../index.html">← Principles of Engineering</a> · <a href="#schedule">Back to build log ↑</a></div></footer>
+<script src="../sessions.js"></script><script src="../tracker.js"></script></body></html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 280" fill="none" stroke="#ffce93" stroke-width="2.4" stroke-linejoin="round">
+<defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#908073" stroke="none"/></pattern></defs>
+<rect width="460" height="280" fill="url(#p)" stroke="none"/>
+<path d="M14 227h436M223 61l195 128M223 61l99 138M221 114h220" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g fill="#183449"><path d="M34 190v-11h215v11zM34 137v-10h215v10zM51 137v42h11v-42M198 137v42h11v-42M68 179v-32h76v32M86 127v-23h77v23M174 127V48h44v79"/>
+<rect x="183" y="42" width="42" height="36" rx="5"/><circle cx="204" cy="60" r="11"/>
+<rect x="190" y="103" width="44" height="21" rx="3"/><circle cx="224" cy="113" r="4"/>
+<path d="M233 144l79 45-8 14-79-46zM299 185l26-38 46 25-6 11-37-19-19 27M293 188l85 37h-96v-40z"/>
+<circle cx="229" cy="151" r="12"/><circle cx="299" cy="190" r="11"/><circle cx="171" cy="184" r="42"/><circle cx="171" cy="184" r="29"/><circle cx="171" cy="184" r="10"/><path d="M42 190v23q12 24 24 0v-23"/></g>
+<path d="M384 214l3-19 14-8 19 10 2 16-15 12-16-3z" fill="#a9ede3" stroke="#a9ede3"/>
+<g font-family="monospace" font-size="13" fill="#fff" stroke="none"><text x="24" y="64">01 USB CAMERA</text><text x="279" y="104">02 RANGE</text><text x="271" y="135">03 KEEPER</text><text x="108" y="252">04 DRIVE</text><text x="278" y="252">05 LIFT</text></g>
+<path d="M133 59h43M269 109h-31M161 239v-8M316 239v-8" stroke-width="1"/>
+</svg>
