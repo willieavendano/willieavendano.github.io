@@ -31,18 +31,17 @@ This course follows the five official **PLTW Principles of Engineering** units a
 | **3 · Energy in Action** | 3.1 Electrical Circuits | Series and parallel circuits; Ohm's law; measurement and circuit analysis | Feb 1 – Feb 12 |
 |  | 3.2 Fluid Power | Pneumatics and hydraulics; pressure, force, and flow; fluid-power system design | Feb 15 – Feb 26 |
 |  | 3.3 Kinematics | Projectile and linear motion; kinematic analysis; regression on launch data | Mar 1 – Mar 12 |
-| — | TRIP WEEK | no new content | Mar 15 – Mar 19 |
+| **4 · Designing Infrastructure and Developing Sustainability** | 4.3 Transportation | Transportation systems; efficiency, safety, and infrastructure constraints | Mar 15 – Mar 19 |
 | **3 · Energy in Action** | 3.4 Integration of Circuits, Fluid Power, and Kinematics | Integrated systems challenge combining electrical, fluid, and mechanical subsystems | Mar 29 – Apr 16 |
 | **4 · Designing Infrastructure and Developing Sustainability** | 4.1 Statics | Free-body diagrams; trusses and load paths; structural analysis and testing | Apr 19 – Apr 30 |
-|  | 4.2 Renewable Energy | Energy sources and conversion; efficiency; designing a renewable energy device | May 3 – May 7 |
-|  | 4.3 Transportation | Transportation systems; efficiency, safety, and infrastructure constraints | May 10 – May 14 |
+|  | 4.2 Renewable Energy | Energy sources and conversion; efficiency; designing a renewable energy device | May 3 – May 14 |
 |  | 4.4 Infrastructure Redesign | Capstone: redesign a piece of local infrastructure for sustainability; model, justify, and present | May 17 – Jun 3 |
 
-Every unit closes with a build, demo, or presentation, and the engineering notebook is graded throughout. TRIP week (Mar 15–19) and midterm week carry no new content. Full week-by-week pacing is in the Year Calendar below.
+Every unit closes with a build, demo, or presentation, and the engineering notebook is graded throughout. Midterm week carries no new content. Lesson 4.3 Transportation (a one-week lesson with no build) runs the week of Mar 15, ahead of 3.4, so the three-week integrated systems challenge starts fresh after spring break instead of straddling it; that frees a week in May, which goes to 4.2 Renewable Energy (now two weeks). Full week-by-week pacing is in the Year Calendar below.
 
 ## How This Course Works
 
-- **Builds are the assessments.** Every PLTW lesson closes with something you can point at — a gear-train demo, an autonomous robot challenge, a fluid-power system, a truss loaded to failure. The only written exam all year is the midterm.
+- **Builds are the assessments.** Every PLTW lesson closes with something you can point at — a gear-train demo, an autonomous robot challenge, a fluid-power system, a truss loaded to failure. The robotic arm pitch is the midterm assessment.
 - **The engineering notebook is the thread.** Daily documentation — sketches, calculations, test data, decisions — graded at every milestone. It's the professional habit the course exists to build.
 - **Each unit feeds the last one.** Mechanical Design gives your system moving parts; Applications of Robotics gives it a brain; Energy in Action gives it power and the data discipline to prove it works. **4.4 Infrastructure Redesign** requires all of them.
 - **Tools & materials:** VEX kits and gear systems, microcontrollers with sensors and actuators, pneumatics and circuit benches, basswood/balsa and the structural test rig, and the maker space for fabrication.
@@ -57,6 +56,12 @@ Every unit closes with a build, demo, or presentation, and the engineering noteb
 [**Read the syllabus**](syllabus.html) &nbsp;·&nbsp; [**Download PDF**](syllabus.pdf)
 
 Grading, routines, late-work and resubmission policy, and the signature page. **Signed acknowledgement due by midnight, Sunday, August 30, 2026.**
+
+## Q2 opening week — November 2–6
+
+We are starting **Unit 2**. The original year outline below is a baseline; later pacing will be revised after the opening-week checkpoint.
+
+[**Q2 launch activity and submission checklist**](assignments/q2-launch.html) — original classroom bridge; unit/lesson sequence verified in myPLTW; use official activities for their required deliverables.
 
 ## Midterm — Pitch Your Robotic Arm (Raspberry Pi 3)
 
@@ -90,7 +95,7 @@ The midterm is a cumulative **solo research and design proposal** for the roboti
 
 ## Resources
 
-- [PLTW POE](https://www.pltw.org/our-programs/pltw-engineering/engineering-courses#course-poe) — course framework
+- [PLTW POE](https://www.pltw.org/curriculum/pltw-engineering) — course framework
 - [VEX Robotics Knowledge Base](https://kb.vex.com/) — kit and mechanism reference
 - [Arduino Documentation](https://docs.arduino.cc/) — control-systems reference
 - [PhET Simulations](https://phet.colorado.edu/) — physics and engineering interactive sims
@@ -117,12 +122,12 @@ _Last updated: 2026-05-19_
 | 8 | Oct 12 | `Mon 10/12 (41m)` · `Tue 10/13 (80m)` · `Thu 10/15 (80m)` | 1 | 1.1 Simple and Compound Machines — Levers, pulleys, inclined planes; mechanical advantage; compound machine analysis (week 2 of 2) | **Mechanical advantage problem set + build** |
 | 9 | Oct 19 | `Mon 10/19 (41m)` · `Tue 10/20 (80m)` · `Thu 10/22 (80m)` | 1 | 1.2 Mechanisms — Gear trains and ratios; cams, linkages, and motion transfer (week 1 of 2) |  |
 | 10 | Oct 26 | `Tue 10/27 (80m)` · `Thu 10/29 (80m)` | 1 | 1.2 Mechanisms — Gear trains and ratios; cams, linkages, and motion transfer (week 2 of 2) | **Gear-train demo** |
-| 11 | Nov 2 | `Mon 11/2 (41m)` · `Tue 11/3 (55m)` · `Thu 11/5 (80m)` | 1 | 1.3 Agricultural Solutions — Applying mechanical design to an agricultural problem; team build and test (week 1 of 2) |  |
-| 12 | Nov 9 | `Tue 11/10 (80m)` · `Thu 11/12 (80m)` | 1 | 1.3 Agricultural Solutions — Applying mechanical design to an agricultural problem; team build and test (week 2 of 2) | **Agricultural mechanism build + test** |
-| 13 | Nov 16 | `Mon 11/16 (41m)` · `Tue 11/17 (80m)` · `Thu 11/19 (80m)` | 2 | 2.1 Introduction to Robotics — Robot anatomy; sensors, actuators, and controllers; programming fundamentals |  |
-| 14 | Nov 30 | `Mon 11/30 (41m)` · `Tue 12/1 (72m)` · `Thu 12/3 (80m)` | 2 | 2.2 Robots in Action — Autonomous behavior; sensor-driven control; a robot that completes a defined task (week 1 of 2) |  |
-| 15 | Dec 7 | `Mon 12/7 (41m)` · `Tue 12/8 (80m)` · `Thu 12/10 (80m)` | 2 | 2.2 Robots in Action — Autonomous behavior; sensor-driven control; a robot that completes a defined task (week 2 of 2) | **Autonomous robot challenge** |
-| 16 | Dec 14 | `Mon 12/14 (41m)` · `Tue 12/15 (80m)` · `Thu 12/17 (80m)` | — | MIDTERM WEEK — no new content: cumulative review, engineering notebook portfolio audit, midterm assessment | **Written midterm & notebook audit** |
+| 11 | Nov 2 | `Mon 11/2 (41m)` · `Tue 11/3 (55m)` · `Thu 11/5 (80m)` | 2 | Q2 reset — Unit 2 Applications of Robotics; 2.1 Introduction to Robotics (verified myPLTW sequence) |  |
+| 12 | Nov 9 | `Tue 11/10 (80m)` · `Thu 11/12 (80m)` | 2 | Robotics — inputs, outputs and control |  |
+| 13 | Nov 16 | `Mon 11/16 (41m)` · `Tue 11/17 (80m)` · `Thu 11/19 (80m)` | 2 | Robotic arm — design brief and research |  |
+| 14 | Nov 30 | `Mon 11/30 (41m)` · `Tue 12/1 (72m)` · `Thu 12/3 (80m)` | 2 | Robotic arm — concepts, subsystems and mechanical analysis |  |
+| 15 | Dec 7 | `Mon 12/7 (41m)` · `Tue 12/8 (80m)` · `Thu 12/10 (80m)` | 2 | Robotic arm — control logic, inference and build plan |  |
+| 16 | Dec 14 | `Mon 12/14 (41m)` · `Tue 12/15 (80m)` · `Thu 12/17 (80m)` | 2 | Midterm — robotic arm pitch and notebook review | **Robotic arm pitch** (Tue); Backup pitch and notebook review (Thu) |
 | 17 | Jan 4 | `Tue 1/5 (72m)` · `Thu 1/7 (80m)` | 2 | 2.3 Artificial Intelligence — Machine learning concepts in engineering; training and evaluating a simple model; AI ethics in design (week 1 of 2) |  |
 | 18 | Jan 11 | `Mon 1/11 (41m)` · `Tue 1/12 (80m)` · `Thu 1/14 (80m)` | 2 | 2.3 Artificial Intelligence — Machine learning concepts in engineering; training and evaluating a simple model; AI ethics in design (week 2 of 2) | **AI-in-engineering case study** |
 | 19 | Jan 18 | `Tue 1/19 (41m)` · `Wed 1/20 (80m)` | 2 | 2.4 An Electronic Ensemble — Integrating electronics, sensing, and control into a working system (week 1 of 2) | End of Semester 1 (Fri) |
@@ -133,14 +138,14 @@ _Last updated: 2026-05-19_
 | 24 | Feb 22 | `Mon 2/22 (41m)` · `Tue 2/23 (80m)` · `Thu 2/25 (80m)` | 3 | 3.2 Fluid Power — Pneumatics and hydraulics; pressure, force, and flow; fluid-power system design (week 2 of 2) | **Fluid-power system build** |
 | 25 | Mar 1 | `Mon 3/1 (41m)` · `Tue 3/2 (55m)` · `Thu 3/4 (80m)` | 3 | 3.3 Kinematics — Projectile and linear motion; kinematic analysis; regression on launch data (week 1 of 2) |  |
 | 26 | Mar 8 | `Mon 3/8 (41m)` · `Tue 3/9 (80m)` · `Thu 3/11 (80m)` | 3 | 3.3 Kinematics — Projectile and linear motion; kinematic analysis; regression on launch data (week 2 of 2) | **Kinematics launch investigation** |
-| 27 | Mar 15 | `Mon 3/15 (41m)` · `Tue 3/16 (80m)` · `Thu 3/18 (80m)` | — | TRIP WEEK — no new content |  |
+| 27 | Mar 15 | `Mon 3/15 (41m)` · `Tue 3/16 (80m)` · `Thu 3/18 (80m)` | 4 | 4.3 Transportation — Transportation systems; efficiency, safety, and infrastructure constraints |  |
 | 28 | Mar 29 | `Tue 3/30 (80m)` · `Thu 4/1 (80m)` | 3 | 3.4 Integration of Circuits, Fluid Power, and Kinematics — Integrated systems challenge combining electrical, fluid, and mechanical subsystems (week 1 of 3) |  |
 | 29 | Apr 5 | `Mon 4/5 (41m)` · `Tue 4/6 (72m)` · `Thu 4/8 (80m)` | 3 | 3.4 Integration of Circuits, Fluid Power, and Kinematics — Integrated systems challenge combining electrical, fluid, and mechanical subsystems (week 2 of 3) |  |
 | 30 | Apr 12 | `Mon 4/12 (41m)` · `Tue 4/13 (80m)` · `Thu 4/15 (80m)` | 3 | 3.4 Integration of Circuits, Fluid Power, and Kinematics — Integrated systems challenge combining electrical, fluid, and mechanical subsystems (week 3 of 3) | **Integrated systems challenge** |
 | 31 | Apr 19 | `Mon 4/19 (41m)` · `Tue 4/20 (80m)` · `Thu 4/22 (80m)` | 4 | 4.1 Statics — Free-body diagrams; trusses and load paths; structural analysis and testing (week 1 of 2) |  |
 | 32 | Apr 26 | `Mon 4/26 (41m)` · `Tue 4/27 (80m)` · `Thu 4/29 (80m)` | 4 | 4.1 Statics — Free-body diagrams; trusses and load paths; structural analysis and testing (week 2 of 2) | **Truss design + load test to failure** |
-| 33 | May 3 | `Mon 5/3 (41m)` · `Tue 5/4 (72m)` · `Thu 5/6 (80m)` | 4 | 4.2 Renewable Energy — Energy sources and conversion; efficiency; designing a renewable energy device | **Renewable energy device demo** |
-| 34 | May 10 | `Mon 5/10 (41m)` · `Tue 5/11 (80m)` · `Thu 5/13 (80m)` | 4 | 4.3 Transportation — Transportation systems; efficiency, safety, and infrastructure constraints |  |
+| 33 | May 3 | `Mon 5/3 (41m)` · `Tue 5/4 (72m)` · `Thu 5/6 (80m)` | 4 | 4.2 Renewable Energy — Energy sources and conversion; efficiency; designing a renewable energy device (week 1 of 2) |  |
+| 34 | May 10 | `Mon 5/10 (41m)` · `Tue 5/11 (80m)` · `Thu 5/13 (80m)` | 4 | 4.2 Renewable Energy — Energy sources and conversion; efficiency; designing a renewable energy device (week 2 of 2) | **Renewable energy device demo** |
 | 35 | May 17 | `Mon 5/17 (41m)` · `Tue 5/18 (80m)` · `Thu 5/20 (80m)` | 4 | 4.4 Infrastructure Redesign — Capstone: redesign a piece of local infrastructure for sustainability; model, justify, and present (week 1 of 3) |  |
 | 36 | May 24 | `Mon 5/24 (41m)` · `Tue 5/25 (80m)` · `Thu 5/27 (80m)` | 4 | 4.4 Infrastructure Redesign — Capstone: redesign a piece of local infrastructure for sustainability; model, justify, and present (week 2 of 3) |  |
 | 37 | May 31 | `Tue 6/1 (72m)` · `Thu 6/3 (55m)` | 4 | 4.4 Infrastructure Redesign — Capstone: redesign a piece of local infrastructure for sustainability; model, justify, and present (week 3 of 3) | **Infrastructure redesign showcase**; Last day (Thu) |

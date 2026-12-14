@@ -119,8 +119,7 @@ function meetingsForCourse(days, period, override) {
   return out;
 }
 
-// Courses that do not sit in the Cushman bell schedule (e.g. the virtual
-// section) declare explicit meetings instead of a period: a weekday plus
+// Courses that do not sit in the Cushman bell schedule declare explicit meetings instead of a period: a weekday plus
 // wall-clock start/end. Duration comes from those times, so early-dismissal
 // and noon-dismissal days do not shorten them — but "no academics" days and
 // holidays still cancel the session.

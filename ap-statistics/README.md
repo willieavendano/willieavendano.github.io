@@ -6,6 +6,19 @@
 
 ---
 
+## Q2 launch — week of November 2, 2026
+
+**Topic 2.4 review — Introduction to Probability.** Focus on sample spaces, equally likely outcomes, probability bounds, and complements.
+
+- **Monday, Nov 2 (44 min):** study guide and review questions 1–6.
+- **Tuesday, Nov 3 (55 min):** practice questions 7–10; correct and explain errors.
+- **Wednesday, Nov 4:** independent study; redo two missed questions.
+- **Thursday, Nov 5:** **Topic 2.4 quiz** in class.
+
+[**Open the printable Topic 2.4 study guide and review packet**](/ap-statistics/assignments/q2-2-4-probability-review.html)
+
+The [Introduction to Probability deck](/ap-statistics/slides/u2-w2-intro-probability.html) includes later 2.5 material; use its sample-space, basic-rule, and complement sections for this quiz.
+
 ## Up next — Casino Lab, week of November 9, 2026
 
 A two-day lab on simulation, independence, and expected value: play three casino games by hand, simulate thousands of rounds in Google Sheets, and compare both to the exact probabilities. No class Monday (B-day) or Wednesday (Veterans Day).
@@ -30,11 +43,11 @@ Follows the College Board AP Statistics framework effective Fall 2026 (five unit
 | 2 | Probability, Random Variables, and Probability Distributions | 15–25% | Oct 5 – Nov 20 |
 | 3 | Inference for Categorical Data: Proportions | 15–25% | Jan 5 – Feb 26 |
 | 5 | Regression Analysis | 10–20% | Mar 1 – Mar 11 |
-| 4 | Inference for Quantitative Data: Means | 10–20% | Mar 30 – Apr 22 |
-| — | AP review → **exam Tue May 11, 12:00 PM** | | Apr 26 – May 14 |
+| 4 | Inference for Quantitative Data: Means | 10–20% | Mar 15 – Apr 15 |
+| — | AP review → **exam Tue May 11, 12:00 PM** | | Apr 19 – May 14 |
 | — | Post-exam capstone data project | | May 17 – Jun 3 |
 
-Unit 5 is taught before Unit 4: regression has no inference prerequisites, and this keeps means inference unbroken after spring break. Midterm week (Dec 14–18) and TRIP week (Mar 15–19) carry no new content. Full week-by-week pacing is in the Year Calendar at the bottom of this page.
+Unit 5 is taught before Unit 4: regression has no inference prerequisites, so means inference runs as one block from Mar 15. Topics 4.1–4.3 (sampling distributions for means and one-sample confidence intervals) close before spring break, and tests for a mean pick up when classes resume Tue Mar 30. Starting Unit 4 in the week of Mar 15 moves the Unit 4 Test to Thu Apr 15 and gives AP review four weeks (from Apr 19). Midterm week (Dec 14–18) carries no new content. Full week-by-week pacing is in the Year Calendar at the bottom of this page.
 
 ## Materials
 
@@ -87,9 +100,9 @@ Unit 5 is taught before Unit 4: regression has no inference prerequisites, and t
 
 ### AP Review
 
-- [Week 1 — Mixed MC &amp; FRQ Practice (slides)](/ap-statistics/slides/ur-w1-mixed-mc-frq.html)
-- [Week 2 — Bluebook Practice Exam (slides)](/ap-statistics/slides/ur-w2-bluebook-practice-exam.html)
-- [Week 3 — Targeted Gap Review (slides)](/ap-statistics/slides/ur-w3-gap-review.html)
+- [Week 2 — Mixed MC &amp; FRQ Practice (slides)](/ap-statistics/slides/ur-w1-mixed-mc-frq.html)
+- [Week 3 — Bluebook Practice Exam (slides)](/ap-statistics/slides/ur-w2-bluebook-practice-exam.html)
+- [Week 4 — Targeted Gap Review (slides)](/ap-statistics/slides/ur-w3-gap-review.html)
 
 ### Capstone Data Project
 
@@ -157,12 +170,12 @@ _Last updated: 2026-05-19_
 | 8 | Oct 12 | `Mon 10/12 (44m)` · `Tue 10/13 (80m)` · `Thu 10/15 (80m)` | 2 | 2.4–2.5 — Introduction to probability; mutually exclusive events |  |
 | 9 | Oct 19 | `Mon 10/19 (44m)` · `Tue 10/20 (80m)` · `Thu 10/22 (80m)` | 2 | 2.6–2.7 — Conditional probability; independence and unions of events |  |
 | 10 | Oct 26 | `Tue 10/27 (80m)` · `Thu 10/29 (80m)` | 2 | 2.8–2.9 — Random variables, probability distributions, and their parameters |  |
-| 11 | Nov 2 | `Mon 11/2 (44m)` · `Tue 11/3 (55m)` · `Thu 11/5 (80m)` | 2 | 2.10–2.11 — The binomial distribution; the normal distribution begins |  |
+| 11 | Nov 2 | `Mon 11/2 (44m)` · `Tue 11/3 (55m)` · `Thu 11/5 (80m)` | 2 | Q2 reset — finish 2.4 Introduction to Probability; review Mon/Tue; 2.4 quiz Thu Nov 5 | **Section 2.4 Quiz** (Thu) |
 | 12 | Nov 9 | `Tue 11/10 (80m)` · `Thu 11/12 (80m)` | 2 | Casino Lab — simulation, independence, and expected value (2.2, 2.4–2.7; previews 2.8–2.9) | **Casino Lab** Day 1 (Tue); **Casino Lab** Day 2 (Thu) |
-| 13 | Nov 16 | `Mon 11/16 (44m)` · `Tue 11/17 (80m)` · `Thu 11/19 (80m)` | 2 | Progress Check 2; Unit 2 review | **Unit 2 Test** (Thu) |
-| 14 | Nov 30 | `Mon 11/30 (44m)` · `Tue 12/1 (72m)` · `Thu 12/3 (80m)` | 1–2 | FRQ practice (10-point format); data investigation — design and data collection |  |
-| 15 | Dec 7 | `Mon 12/7 (44m)` · `Tue 12/8 (80m)` · `Thu 12/10 (80m)` | 1–2 | Data investigation — analysis and presentations |  |
-| 16 | Dec 14 | `Mon 12/14 (44m)` · `Tue 12/15 (80m)` · `Thu 12/17 (80m)` | — | Midterm exam week — cumulative review and midterms (no new content) |  |
+| 13 | Nov 16 | `Mon 11/16 (44m)` · `Tue 11/17 (80m)` · `Thu 11/19 (80m)` | 2 | Probability models and random variables |  |
+| 14 | Nov 30 | `Mon 11/30 (44m)` · `Tue 12/1 (72m)` · `Thu 12/3 (80m)` | 2 | Normal distributions and the normal curve |  |
+| 15 | Dec 7 | `Mon 12/7 (44m)` · `Tue 12/8 (80m)` · `Thu 12/10 (80m)` | 2 | Unit 2 review and cumulative practice |  |
+| 16 | Dec 14 | `Mon 12/14 (44m)` · `Tue 12/15 (80m)` · `Thu 12/17 (80m)` | 1–2 | Midterm week — Unit 2 and cumulative assessment |  |
 | 17 | Jan 4 | `Tue 1/5 (72m)` · `Thu 1/7 (80m)` | 3 | 3.1–3.2 — Estimators; sampling distributions for sample proportions |  |
 | 18 | Jan 11 | `Mon 1/11 (44m)` · `Tue 1/12 (80m)` · `Thu 1/14 (80m)` | 3 | 3.3–3.4 — Confidence intervals for a population proportion; justifying claims |  |
 | 19 | Jan 18 | `Tue 1/19 (44m)` · `Wed 1/20 (80m)` | 3 | 3.5–3.6 — Setting up a test for a population proportion; p-values | End of Semester 1 |
@@ -173,12 +186,12 @@ _Last updated: 2026-05-19_
 | 24 | Feb 22 | `Mon 2/22 (44m)` · `Tue 2/23 (80m)` · `Thu 2/25 (80m)` | 3 | Progress Check 3; Unit 3 review | **Unit 3 Test** (Thu) |
 | 25 | Mar 1 | `Mon 3/1 (44m)` · `Tue 3/2 (55m)` · `Thu 3/4 (80m)` | 5 | 5.1–5.3 — Scatterplots; correlation; linear regression models |  |
 | 26 | Mar 8 | `Mon 3/8 (44m)` · `Tue 3/9 (80m)` · `Thu 3/11 (80m)` | 5 | 5.4–5.5 — Residuals; least-squares regression; Progress Check 5 | **Unit 5 Test** (Thu) |
-| 27 | Mar 15 | `Mon 3/15 (44m)` · `Tue 3/16 (80m)` · `Thu 3/18 (80m)` | — | TRIP week (no new content) |  |
-| 28 | Mar 29 | `Tue 3/30 (80m)` · `Thu 4/1 (80m)` | 4 | 4.1–4.3 — Sampling distributions for means; confidence intervals; justifying claims |  |
-| 29 | Apr 5 | `Mon 4/5 (44m)` · `Tue 4/6 (72m)` · `Thu 4/8 (80m)` | 4 | 4.4–4.6 — Tests for a population mean; two-sample sampling distributions |  |
-| 30 | Apr 12 | `Mon 4/12 (44m)` · `Tue 4/13 (80m)` · `Thu 4/15 (80m)` | 4 | 4.7–4.9 — Two means: confidence intervals; setting up tests |  |
-| 31 | Apr 19 | `Mon 4/19 (44m)` · `Tue 4/20 (80m)` · `Thu 4/22 (80m)` | 4 | 4.10 — Carrying out two-mean tests; Progress Check 4; Unit 4 review | **Unit 4 Test** (Thu) |
-| 32 | Apr 26 | `Mon 4/26 (44m)` · `Tue 4/27 (80m)` · `Thu 4/29 (80m)` | R | AP review I — mixed multiple choice; FRQ practice in the new 10-point format | AP review begins |
+| 27 | Mar 15 | `Mon 3/15 (44m)` · `Tue 3/16 (80m)` · `Thu 3/18 (80m)` | 4 | 4.1–4.3 — Sampling distributions for means; confidence intervals; justifying claims |  |
+| 28 | Mar 29 | `Tue 3/30 (80m)` · `Thu 4/1 (80m)` | 4 | 4.4–4.6 — Tests for a population mean; two-sample sampling distributions |  |
+| 29 | Apr 5 | `Mon 4/5 (44m)` · `Tue 4/6 (72m)` · `Thu 4/8 (80m)` | 4 | 4.7–4.9 — Two means: confidence intervals; setting up tests |  |
+| 30 | Apr 12 | `Mon 4/12 (44m)` · `Tue 4/13 (80m)` · `Thu 4/15 (80m)` | 4 | 4.10 — Carrying out two-mean tests; Progress Check 4; Unit 4 review | **Unit 4 Test** (Thu) |
+| 31 | Apr 19 | `Mon 4/19 (44m)` · `Tue 4/20 (80m)` · `Thu 4/22 (80m)` | R | AP review kickoff — cumulative retrieval of the units furthest back (1–3, 5); Unit 4 test corrections | AP review begins |
+| 32 | Apr 26 | `Mon 4/26 (44m)` · `Tue 4/27 (80m)` · `Thu 4/29 (80m)` | R | AP review I — mixed multiple choice; FRQ practice in the new 10-point format |  |
 | 33 | May 3 | `Mon 5/3 (44m)` · `Tue 5/4 (72m)` · `Thu 5/6 (80m)` | R | AP review II — full digital practice exam in Bluebook |  |
 | 34 | May 10 | `Mon 5/10 (44m)` · `Tue 5/11 (80m)` · `Thu 5/13 (80m)` | R | AP review III — targeted gap review; exam window | **AP Statistics Exam — Tue May 11, 12:00 PM** |
 | 35 | May 17 | `Mon 5/17 (44m)` · `Tue 5/18 (80m)` · `Thu 5/20 (80m)` | P | Capstone data project — question, design, and data collection |  |

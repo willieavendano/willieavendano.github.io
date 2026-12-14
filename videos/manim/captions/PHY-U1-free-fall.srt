@@ -1,0 +1,359 @@
+1
+00:00:00,000 --> 00:00:01,632
+Nineteen seventy one.
+
+2
+00:00:01,632 --> 00:00:02,798
+Apollo fifteen.
+
+3
+00:00:02,798 --> 00:00:10,105
+Astronaut David Scott stands on the Moon, a hammer in one hand, a falcon feather in the other.
+
+4
+00:00:10,105 --> 00:00:10,960
+He lets go.
+
+5
+00:00:10,960 --> 00:00:12,203
+No air up there.
+
+6
+00:00:12,203 --> 00:00:13,680
+They land together.
+
+7
+00:00:14,867 --> 00:00:18,985
+On Earth the feather lags, but only because of the air.
+
+8
+00:00:18,985 --> 00:00:26,174
+Remove the air, and the hammer, the feather, a bowling ball, you, all fall exactly the same way.
+
+9
+00:00:26,174 --> 00:00:27,747
+Mass does not matter.
+
+10
+00:00:28,933 --> 00:00:29,808
+One sentence.
+
+11
+00:00:29,808 --> 00:00:31,759
+Free fall is not a new topic.
+
+12
+00:00:31,759 --> 00:00:36,266
+It is uniform acceleration with the acceleration already filled in.
+
+13
+00:00:36,266 --> 00:00:42,388
+Near Earth's surface, g is about nine point eight meters per second squared, pointing down.
+
+14
+00:00:42,388 --> 00:00:43,733
+Same for everything.
+
+15
+00:00:44,933 --> 00:00:47,198
+Let me make that number visible.
+
+16
+00:00:47,198 --> 00:00:50,453
+Drop a ball, and take a snapshot every second.
+
+17
+00:00:50,850 --> 00:00:55,307
+After one second, it has fallen four point nine meters.
+
+18
+00:00:55,307 --> 00:00:57,738
+After two, nineteen point six.
+
+19
+00:00:57,738 --> 00:01:00,494
+After three, forty four point one.
+
+20
+00:01:00,494 --> 00:01:01,871
+Look at the gaps.
+
+21
+00:01:01,871 --> 00:01:03,330
+They keep growing.
+
+22
+00:01:03,717 --> 00:01:05,308
+Now the velocity arrow.
+
+23
+00:01:05,308 --> 00:01:10,082
+Every second it grows by the same nine point eight meters per second.
+
+24
+00:01:10,082 --> 00:01:14,303
+Nine point eight, nineteen point six, twenty nine point four.
+
+25
+00:01:14,303 --> 00:01:18,523
+Velocity against time is a straight ramp, and its slope is g.
+
+26
+00:01:18,523 --> 00:01:21,637
+That is what meters per second squared means.
+
+27
+00:01:22,833 --> 00:01:28,279
+So the four kinematic equations from week two still work, exactly as written.
+
+28
+00:01:28,279 --> 00:01:30,896
+a becomes g, delta x becomes delta y.
+
+29
+00:01:30,896 --> 00:01:37,473
+Same selection rule: find the variable you do not have, pick the equation that leaves it out.
+
+30
+00:01:38,667 --> 00:01:41,035
+Pick a direction before you start.
+
+31
+00:01:41,035 --> 00:01:42,916
+I recommend up is positive.
+
+32
+00:01:42,916 --> 00:01:48,769
+Then g is negative nine point eight meters per second squared for the entire flight.
+
+33
+00:01:48,769 --> 00:01:50,092
+Going up, negative.
+
+34
+00:01:50,092 --> 00:01:51,555
+At the top, negative.
+
+35
+00:01:51,555 --> 00:01:53,506
+Coming down, still negative.
+
+36
+00:01:53,506 --> 00:01:55,875
+Velocity changes sign at the peak.
+
+37
+00:01:55,875 --> 00:01:57,547
+Acceleration never does.
+
+38
+00:01:58,733 --> 00:01:59,660
+Let's run it.
+
+39
+00:01:59,660 --> 00:02:05,508
+An egg, thrown straight up at fourteen point oh meters per second from the ground.
+
+40
+00:02:05,508 --> 00:02:06,934
+How high does it go?
+
+41
+00:02:06,934 --> 00:02:08,789
+How long is it in the air?
+
+42
+00:02:08,789 --> 00:02:11,213
+Two questions, two K D E A passes.
+
+43
+00:02:11,600 --> 00:02:12,183
+Part a.
+
+44
+00:02:12,183 --> 00:02:13,847
+K, what do you know?
+
+45
+00:02:13,847 --> 00:02:17,758
+v initial, fourteen point oh meters per second.
+
+46
+00:02:17,758 --> 00:02:20,171
+g, negative nine point eight.
+
+47
+00:02:20,171 --> 00:02:24,915
+And the piece students miss: at the top, v final is zero.
+
+48
+00:02:24,915 --> 00:02:26,080
+Write it down.
+
+49
+00:02:26,467 --> 00:02:28,361
+D, what don't you know?
+
+50
+00:02:28,361 --> 00:02:29,925
+Delta y, in meters.
+
+51
+00:02:29,925 --> 00:02:31,408
+E, which equation?
+
+52
+00:02:31,408 --> 00:02:35,525
+Nobody gave you a time, so pick the one with no t.
+
+53
+00:02:35,525 --> 00:02:40,467
+v final squared equals v initial squared plus two g delta y.
+
+54
+00:02:40,850 --> 00:02:41,981
+A, the algebra.
+
+55
+00:02:41,981 --> 00:02:47,111
+Symbols first: delta y equals negative v initial squared over two g.
+
+56
+00:02:47,111 --> 00:02:48,016
+Now numbers.
+
+57
+00:02:48,016 --> 00:02:51,863
+Negative fourteen squared, negative one ninety six.
+
+58
+00:02:51,863 --> 00:02:56,765
+Two times negative nine point eight, negative nineteen point six.
+
+59
+00:02:56,765 --> 00:03:01,970
+Negative over negative is positive: ten point oh meters, straight up.
+
+60
+00:03:02,367 --> 00:03:03,148
+Now freeze.
+
+61
+00:03:03,148 --> 00:03:04,711
+The egg is at the top.
+
+62
+00:03:04,711 --> 00:03:05,777
+Velocity, zero.
+
+63
+00:03:05,777 --> 00:03:07,767
+So what is the acceleration?
+
+64
+00:03:07,767 --> 00:03:10,111
+Most missed question in the unit.
+
+65
+00:03:10,111 --> 00:03:11,177
+It is not zero.
+
+66
+00:03:11,177 --> 00:03:13,877
+It is still negative nine point eight.
+
+67
+00:03:13,877 --> 00:03:20,272
+If acceleration were zero, velocity would stay zero, and the egg would hang there forever.
+
+68
+00:03:20,272 --> 00:03:21,054
+It doesn't.
+
+69
+00:03:21,054 --> 00:03:22,972
+Gravity never took a break.
+
+70
+00:03:22,972 --> 00:03:23,967
+Down it comes.
+
+71
+00:03:24,350 --> 00:03:24,977
+Part b.
+
+72
+00:03:24,977 --> 00:03:26,230
+Start K fresh.
+
+73
+00:03:26,230 --> 00:03:28,827
+v initial, fourteen point oh.
+
+74
+00:03:28,827 --> 00:03:31,423
+g, negative nine point eight.
+
+75
+00:03:31,423 --> 00:03:36,705
+New known: delta y is zero, the egg lands where it started.
+
+76
+00:03:36,705 --> 00:03:38,407
+D, time in seconds.
+
+77
+00:03:38,407 --> 00:03:45,390
+E, no v final this time: delta y equals v initial t plus one half g t squared.
+
+78
+00:03:45,783 --> 00:03:45,943
+A.
+
+79
+00:03:45,943 --> 00:03:50,321
+Zero equals fourteen t minus four point nine t squared.
+
+80
+00:03:50,321 --> 00:03:51,515
+Factor out a t.
+
+81
+00:03:51,515 --> 00:03:52,470
+Two answers.
+
+82
+00:03:52,470 --> 00:03:54,539
+t equals zero, the launch.
+
+83
+00:03:54,539 --> 00:04:00,748
+And t equals fourteen over four point nine, about two point eight six seconds.
+
+84
+00:04:00,748 --> 00:04:01,703
+The landing.
+
+85
+00:04:02,900 --> 00:04:03,326
+Recap.
+
+86
+00:04:03,326 --> 00:04:08,148
+Free fall is uniform acceleration with the number already filled in.
+
+87
+00:04:08,148 --> 00:04:12,687
+Up is positive, g is negative nine point eight the whole flight.
+
+88
+00:04:12,687 --> 00:04:14,176
+Mass does not matter.
+
+89
+00:04:14,176 --> 00:04:16,587
+Same four equations, same K D E A.
+
+90
+00:04:16,587 --> 00:04:19,140
+One new number, and now you know it.

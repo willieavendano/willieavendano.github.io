@@ -1,0 +1,131 @@
+1
+00:00:00,000 --> 00:00:09,733
+Every GPS route, every airplane heading, every pass a quarterback throws comes down to one move: taking an arrow, and breaking it into two pieces.
+
+2
+00:00:09,733 --> 00:00:11,200
+Let's learn that move.
+
+3
+00:00:11,600 --> 00:00:19,593
+A delivery drone lifts off from South Beach and flies five kilometers, in a straight line, thirty-seven degrees north of east.
+
+4
+00:00:19,593 --> 00:00:24,160
+That arrow is its displacement: how far it went, and in which direction.
+
+5
+00:00:24,550 --> 00:00:26,612
+Now ask a different question.
+
+6
+00:00:26,612 --> 00:00:28,959
+How far east did it actually get?
+
+7
+00:00:28,959 --> 00:00:30,239
+And how far north?
+
+8
+00:00:30,239 --> 00:00:39,768
+Drop a line straight down from the tip, and the arrow splits into two pieces: an east piece, which we'll call x, and a north piece, y.
+
+9
+00:00:39,768 --> 00:00:41,901
+And notice what just appeared.
+
+10
+00:00:41,901 --> 00:00:43,110
+A right triangle.
+
+11
+00:00:43,517 --> 00:00:47,142
+A right triangle means your old friend SOH CAH TOA is back.
+
+12
+00:00:47,142 --> 00:00:49,968
+But don't think of it as formulas to memorize.
+
+13
+00:00:49,968 --> 00:00:53,162
+Those are just names for the sides of this triangle.
+
+14
+00:00:53,162 --> 00:00:55,866
+The side touching the angle is the adjacent.
+
+15
+00:00:55,866 --> 00:00:58,753
+The side across from the angle is the opposite.
+
+16
+00:00:58,753 --> 00:01:02,317
+And the arrow itself, the longest side, is the hypotenuse.
+
+17
+00:01:02,717 --> 00:01:04,477
+Start with the east piece.
+
+18
+00:01:04,477 --> 00:01:08,132
+It's adjacent to the angle, and adjacent means cosine.
+
+19
+00:01:08,132 --> 00:01:12,126
+Cosine of thirty-seven degrees is adjacent over hypotenuse.
+
+20
+00:01:12,126 --> 00:01:17,609
+So the adjacent side is five kilometers times the cosine of thirty-seven degrees.
+
+21
+00:01:17,609 --> 00:01:19,437
+About four kilometers east.
+
+22
+00:01:19,833 --> 00:01:24,475
+The north piece sits opposite the angle, and opposite means sine.
+
+23
+00:01:24,475 --> 00:01:28,402
+Five kilometers times the sine of thirty-seven degrees.
+
+24
+00:01:28,402 --> 00:01:30,473
+About three kilometers north.
+
+25
+00:01:30,867 --> 00:01:32,163
+Four, three, five.
+
+26
+00:01:32,163 --> 00:01:40,371
+That's the famous three four five right triangle, and it's exactly why physics teachers love thirty-seven degrees.
+
+27
+00:01:40,371 --> 00:01:45,123
+One arrow pointing off at an angle just became two simple numbers.
+
+28
+00:01:45,123 --> 00:01:45,843
+Four east.
+
+29
+00:01:45,843 --> 00:01:46,707
+Three north.
+
+30
+00:01:47,117 --> 00:01:48,347
+Remember this move.
+
+31
+00:01:48,347 --> 00:01:55,473
+Any time something travels at an angle, a kicked ball, a launched coconut, you break it into components first.
+
+32
+00:01:55,473 --> 00:01:58,259
+Cosine for the side that touches the angle.
+
+33
+00:01:58,259 --> 00:02:00,397
+Sine for the side across from it.

@@ -137,7 +137,7 @@
         }
       ],
       "texts": [
-        "PLTW Engineering Online Student Textbook (via Clever)",
+        "PLTW Engineering Online Student Textbook (via ClassLink)",
         "PLTW Engineering Notebook",
         "Autodesk Fusion 360 (free education license)"
       ],
@@ -231,7 +231,7 @@
         }
       ],
       "texts": [
-        "PLTW Engineering Online Student Textbook (via Clever)",
+        "PLTW Engineering Online Student Textbook (via ClassLink)",
         "PLTW Engineering Notebook",
         "VEX robotics platform and course-issued electronics kits"
       ],
@@ -250,7 +250,7 @@
         "MD Solids Web (mechanics of materials)",
         "Google Sheets / Excel (test data and analysis)"
       ],
-      "summative": "builds, demos, competitions, design reports, presentations, and the written midterm",
+      "summative": "builds, demos, competitions, design reports, presentations, and the robotic arm pitch",
       "formative": "engineering notebook entries, in-class activities, calculation sets, lab data collection, class discussions, and unannounced quizzes",
       "assessments": [
         {
@@ -262,8 +262,8 @@
           "b": "is a graded, ongoing record: sketches, calculations, test data, and design decisions, dated and in ink. It is scored at every milestone and audited at midterm."
         },
         {
-          "t": "The written midterm",
-          "b": "is the one traditional written exam in this course. Everything else is assessed through what you built and how you documented it."
+          "t": "The midterm",
+          "b": "is an individual robotic arm pitch. Explain your design choices and support them with calculations and notebook evidence."
         }
       ],
       "makerspace": true
@@ -318,7 +318,7 @@
         }
       ],
       "texts": [
-        "PLTW Engineering Essentials Online Student Textbook (via Clever)",
+        "PLTW Engineering Essentials Online Student Textbook (via ClassLink)",
         "PLTW Engineering Notebook",
         "Tinkercad (browser-based 3D design and circuits)"
       ],
@@ -489,7 +489,7 @@
       "ap": true,
       "description": [
         "AP Statistics follows the College Board's **Fall 2026 Course and Exam Description**. Students learn to collect, analyze, and draw conclusions from data across four big ideas: exploring data, sampling and experimentation, probability and simulation, and statistical inference.",
-        "The course is investigative: nearly every topic begins with a question worth answering and real data to answer it with. The AP Exam is fully digital, taken in the Bluebook application, on **Tuesday, May 11, 2027 at 12:00 PM**."
+        "The course is investigative: nearly every topic begins with a question worth answering and real data to answer it with. The AP Exam is fully digital, taken in the Bluebook application (via ClassLink), on **Tuesday, May 11, 2027 at 12:00 PM**."
       ],
       "units": [
         {
@@ -545,7 +545,7 @@
         "Skew The Script — lessons and YouTube channel",
         "JMP (statistical software)",
         "R / RStudio",
-        "AP Classroom (Progress Checks and unit reviews)"
+        "AP Classroom (Progress Checks and unit reviews, via ClassLink)"
       ],
       "materials": [
         "**TI-84 graphing calculator (required — the AP Exam allows it; bring every day)**",
@@ -558,7 +558,7 @@
       "software": [
         "Skew the Script (lessons and data sets)",
         "Desmos",
-        "[AP Classroom](https://myap.collegeboard.org) — join code X229AM"
+        "[AP Classroom](https://myap.collegeboard.org) — join code X229AM (also via ClassLink)"
       ],
       "summative": "unit tests, the December data investigation, the AP-style practice exam, and the post-exam capstone project",
       "formative": "problem sets, FRQ practice, AP Classroom Progress Checks, class discussions, and unannounced quizzes",
@@ -575,124 +575,6 @@
           "t": "The data investigation and capstone",
           "b": "are your own statistical studies: pose a question, design the collection, analyze honestly, and present the conclusion with its limitations stated."
         }
-      ],
-      "learningObjectives": [
-        "Explore and analyze data",
-        "Sample and experiment",
-        "Anticipate patterns using probability and simulation",
-        "Make statistical inferences",
-        "Use statistical tools",
-        "Apply statistical concepts to real-world scenarios",
-        "Communicate statistical findings",
-        "Think critically about data",
-        "Choose appropriate statistical methods"
-      ]
-    },
-    {
-      "slug": "ap-statistics-virtual",
-      "title": "AP Statistics (Virtual)",
-      "meets": "8:30–9:30 · Monday asynchronous · Wednesday & Friday live",
-      "ap": true,
-      "virtual": true,
-      "description": [
-        "The virtual section of AP Statistics. The curriculum, pacing, materials, and AP Exam are identical to the in-person section — the delivery is what differs: three contact hours a week, as one asynchronous Monday plus two live sessions on Wednesday and Friday.",
-        "AP Statistics follows the College Board's **Fall 2026 Course and Exam Description**. Students learn to collect, analyze, and draw conclusions from data across four big ideas: exploring data, sampling and experimentation, probability and simulation, and statistical inference. The AP Exam is fully digital, taken in the Bluebook application, on **Tuesday, May 11, 2027 at 12:00 PM**."
-      ],
-      "units": [
-        {
-          "n": "1",
-          "name": "Exploring One-Variable Data and Collecting Data",
-          "lessons": [
-            "Investigative questions and variables",
-            "Graphs for categorical and quantitative data",
-            "Describing and comparing distributions",
-            "Random sampling and experimental design"
-          ]
-        },
-        {
-          "n": "2",
-          "name": "Probability, Random Variables, and Probability Distributions",
-          "lessons": [
-            "Two categorical variables and simulation",
-            "Probability, conditional probability, and independence",
-            "Random variables",
-            "The binomial and normal distributions; the CLT"
-          ]
-        },
-        {
-          "n": "3",
-          "name": "Inference for Categorical Data: Proportions",
-          "lessons": [
-            "Estimators and sampling distributions",
-            "Confidence intervals for a proportion",
-            "Significance tests and p-values; errors",
-            "Two proportions; chi-square tests"
-          ]
-        },
-        {
-          "n": "5",
-          "name": "Regression Analysis (taught before Unit 4)",
-          "lessons": [
-            "Scatterplots, correlation, and regression",
-            "Residuals and least squares"
-          ]
-        },
-        {
-          "n": "4",
-          "name": "Inference for Quantitative Data: Means",
-          "lessons": [
-            "Sampling distributions for means",
-            "Tests for a mean",
-            "Two means: intervals and tests"
-          ]
-        }
-      ],
-      "texts": [
-        "*The Practice of Statistics*, Seventh Edition (Starnes & Tabor)",
-        "Skew The Script — lessons and YouTube channel",
-        "JMP (statistical software)",
-        "R / RStudio",
-        "AP Classroom (Progress Checks and unit reviews)"
-      ],
-      "materials": [
-        "**TI-84 graphing calculator (required — the AP Exam allows it; bring every day)**",
-        "**3-ring binder or notebook for guided notes**",
-        "Laptop with a working camera and microphone",
-        "Reliable internet connection",
-        "Pencil, pen"
-      ],
-      "software": [
-        "Skew the Script (lessons and data sets)",
-        "Desmos",
-        "[AP Classroom](https://myap.collegeboard.org) — join code X229AM"
-      ],
-      "summative": "unit tests, the December data investigation, the AP-style practice exam, and the post-exam capstone project",
-      "formative": "problem sets, FRQ practice, AP Classroom Progress Checks, participation in live sessions, and unannounced quizzes",
-      "assessments": [
-        {
-          "t": "Unit tests are taken in the Friday live session",
-          "b": "of the week they fall in. The in-person section tests on Thursdays; this section has no Thursday meeting, so every unit test moves to that week's live Friday. Dates are on the course page."
-        },
-        {
-          "t": "Monday is asynchronous",
-          "b": "and it still counts. The week's deck, assigned practice, and any recorded walkthroughs are the Monday assignment — the course page lists exactly what to cover. Come to Wednesday's live session with questions from it."
-        },
-        {
-          "t": "Free-response practice",
-          "b": "is continuous. AP Statistics is graded on communication as much as computation — a correct number with no justification earns little credit, so we practice writing the reasoning out from day one."
-        }
-      ],
-      "virtualRoutines": [
-        "**Attendance in live sessions.** Wednesday and Friday sessions begin at 8:30. Join on time, with your camera on unless we have arranged otherwise, in a space where you can talk through problems.",
-        "**Asynchronous Mondays.** There is no live meeting. Work through the week's posted materials independently; the course page is the standing reference and works even when Veracross does not.",
-        "**Communication.** Email is the primary channel. I respond within 24 hours during the school week; if you write on a Friday, expect a reply by Monday.",
-        "**Your workspace.** Join from a quiet space with your laptop charged and your materials ready. Treat the live session as class: no other tabs, games, or messaging while we are working."
-      ],
-      "omitRoutines": [
-        "Food & Drinks",
-        "Restroom",
-        "Electronics",
-        "Class preparation"
       ],
       "learningObjectives": [
         "Explore and analyze data",

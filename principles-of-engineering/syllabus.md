@@ -59,7 +59,7 @@ Week-by-week pacing — including which weeks carry no new content — is on the
 
 ## Required Texts and Links (subject to change and grow)
 
-* PLTW Engineering Online Student Textbook (via Clever)
+* PLTW Engineering Online Student Textbook (via ClassLink)
 * PLTW Engineering Notebook
 * VEX robotics platform and course-issued electronics kits
 
@@ -84,7 +84,7 @@ Week-by-week pacing — including which weeks carry no new content — is on the
 
 *Grades will be calculated using the 4.0 scale as mentioned in the student handbook.*
 
-**Summative Assessments (70%)** — The goal of these assessments is to evaluate mastery of content and skills. In this course, these include (but are not limited to) builds, demos, competitions, design reports, presentations, and the written midterm.
+**Summative Assessments (70%)** — The goal of these assessments is to evaluate mastery of content and skills. In this course, these include (but are not limited to) builds, demos, competitions, design reports, presentations, and the robotic arm pitch.
 
 **Formative Assessments (25%)** — The goal of formative assessments is to gather feedback on student learning. Here students are working toward their mastery of content and skills. In this course, these include (but are not limited to) engineering notebook entries, in-class activities, calculation sets, lab data collection, class discussions, and unannounced quizzes.
 
@@ -96,7 +96,7 @@ Week-by-week pacing — including which weeks carry no new content — is on the
 
 **The engineering notebook** is a graded, ongoing record: sketches, calculations, test data, and design decisions, dated and in ink. It is scored at every milestone and audited at midterm.
 
-**The written midterm** is the one traditional written exam in this course. Everything else is assessed through what you built and how you documented it.
+**The midterm** is an individual robotic arm pitch. Explain your design choices and support them with calculations and notebook evidence.
 
 **Classwork (CW in Veracross)** should be completed during the allotted class time and is **graded for accuracy**. Since these assessments are formative, students will have the chance to resubmit work within an allotted time determined by the teacher.
 

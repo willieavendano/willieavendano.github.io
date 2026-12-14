@@ -48,7 +48,7 @@
           },
           {
             "unit": "2",
-            "topic": "2.10–2.11 — The binomial distribution; the normal distribution begins"
+            "topic": "Q2 reset — finish 2.4 Introduction to Probability; review Mon/Tue; 2.4 quiz Thu Nov 5"
           },
           {
             "unit": "2",
@@ -56,19 +56,19 @@
           },
           {
             "unit": "2",
-            "topic": "Progress Check 2; Unit 2 review"
+            "topic": "Probability models and random variables"
+          },
+          {
+            "unit": "2",
+            "topic": "Normal distributions and the normal curve"
+          },
+          {
+            "unit": "2",
+            "topic": "Unit 2 review and cumulative practice"
           },
           {
             "unit": "1–2",
-            "topic": "FRQ practice (10-point format); data investigation — design and data collection"
-          },
-          {
-            "unit": "1–2",
-            "topic": "Data investigation — analysis and presentations"
-          },
-          {
-            "unit": "—",
-            "topic": "Midterm exam week — cumulative review and midterms (no new content)"
+            "topic": "Midterm week — Unit 2 and cumulative assessment"
           },
           {
             "unit": "3",
@@ -111,10 +111,6 @@
             "topic": "5.4–5.5 — Residuals; least-squares regression; Progress Check 5"
           },
           {
-            "unit": "—",
-            "topic": "TRIP week (no new content)"
-          },
-          {
             "unit": "4",
             "topic": "4.1–4.3 — Sampling distributions for means; confidence intervals; justifying claims"
           },
@@ -129,6 +125,10 @@
           {
             "unit": "4",
             "topic": "4.10 — Carrying out two-mean tests; Progress Check 4; Unit 4 review"
+          },
+          {
+            "unit": "R",
+            "topic": "AP review kickoff — cumulative retrieval of the units furthest back (1–3, 5); Unit 4 test corrections"
           },
           {
             "unit": "R",
@@ -161,16 +161,16 @@
             "label": "**Unit 1 Test** (Thu)"
           },
           {
+            "date": "2026-11-05",
+            "label": "**Section 2.4 Quiz** (Thu)"
+          },
+          {
             "date": "2026-11-10",
             "label": "**Casino Lab** Day 1 (Tue)"
           },
           {
             "date": "2026-11-12",
             "label": "**Casino Lab** Day 2 (Thu)"
-          },
-          {
-            "date": "2026-11-19",
-            "label": "**Unit 2 Test** (Thu)"
           },
           {
             "date": "2027-01-22",
@@ -185,77 +185,11 @@
             "label": "**Unit 5 Test** (Thu)"
           },
           {
-            "date": "2027-04-22",
+            "date": "2027-04-15",
             "label": "**Unit 4 Test** (Thu)"
           },
           {
-            "date": "2027-04-26",
-            "label": "AP review begins"
-          },
-          {
-            "date": "2027-05-11",
-            "label": "**AP Statistics Exam — Tue May 11, 12:00 PM**"
-          },
-          {
-            "date": "2027-06-03",
-            "label": "Last day of school"
-          }
-        ]
-      }
-    },
-    {
-      "slug": "ap-statistics-virtual",
-      "name": "AP Statistics (Virtual)",
-      "scheduleNote": "Off the Cushman bell schedule. Mon is asynchronous; Wed/Fri are live. Holidays and no-academics days cancel the session; early/noon dismissals do not shorten it.",
-      "schedule": {
-        "async": {
-          "weekday": 1,
-          "start": "08:30",
-          "end": "09:30"
-        },
-        "live": [
-          {
-            "weekday": 3,
-            "start": "08:30",
-            "end": "09:30"
-          },
-          {
-            "weekday": 5,
-            "start": "08:30",
-            "end": "09:30"
-          }
-        ]
-      },
-      "plan": {
-        "extends": "ap-statistics",
-        "eventsNote": "Unit tests move from the in-person Thursday to that week's Friday LIVE session (the virtual section has no Thursday meeting). Weeks are inherited from ap-statistics; only these dated events differ.",
-        "events": [
-          {
-            "date": "2026-10-02",
-            "label": "**Unit 1 Test** (Fri, live session)"
-          },
-          {
-            "date": "2026-11-20",
-            "label": "**Unit 2 Test** (Fri, live session)"
-          },
-          {
-            "date": "2027-01-22",
-            "label": "End of Semester 1"
-          },
-          {
-            "date": "2027-02-26",
-            "label": "**Unit 3 Test** (Fri, live session)"
-          },
-          {
-            "date": "2027-03-12",
-            "label": "**Unit 5 Test** (Fri, live session)"
-          },
-          {
-            "date": "2027-04-23",
-            "label": "**Unit 4 Test** (Fri, live session)"
-          },
-          {
-            "date": "2027-04-26",
+            "date": "2027-04-19",
             "label": "AP review begins"
           },
           {
@@ -316,28 +250,28 @@
             "topic": "1.2 Mechanisms — Gear trains and ratios; cams, linkages, and motion transfer (week 2 of 2)"
           },
           {
-            "unit": "1",
-            "topic": "1.3 Agricultural Solutions — Applying mechanical design to an agricultural problem; team build and test (week 1 of 2)"
-          },
-          {
-            "unit": "1",
-            "topic": "1.3 Agricultural Solutions — Applying mechanical design to an agricultural problem; team build and test (week 2 of 2)"
+            "unit": "2",
+            "topic": "Q2 reset — Unit 2 Applications of Robotics; 2.1 Introduction to Robotics (verified myPLTW sequence)"
           },
           {
             "unit": "2",
-            "topic": "2.1 Introduction to Robotics — Robot anatomy; sensors, actuators, and controllers; programming fundamentals"
+            "topic": "Robotics — inputs, outputs and control"
           },
           {
             "unit": "2",
-            "topic": "2.2 Robots in Action — Autonomous behavior; sensor-driven control; a robot that completes a defined task (week 1 of 2)"
+            "topic": "Robotic arm — design brief and research"
           },
           {
             "unit": "2",
-            "topic": "2.2 Robots in Action — Autonomous behavior; sensor-driven control; a robot that completes a defined task (week 2 of 2)"
+            "topic": "Robotic arm — concepts, subsystems and mechanical analysis"
           },
           {
-            "unit": "—",
-            "topic": "MIDTERM WEEK — no new content: cumulative review, engineering notebook portfolio audit, midterm assessment"
+            "unit": "2",
+            "topic": "Robotic arm — control logic, inference and build plan"
+          },
+          {
+            "unit": "2",
+            "topic": "Midterm — robotic arm pitch and notebook review"
           },
           {
             "unit": "2",
@@ -380,8 +314,8 @@
             "topic": "3.3 Kinematics — Projectile and linear motion; kinematic analysis; regression on launch data (week 2 of 2)"
           },
           {
-            "unit": "—",
-            "topic": "TRIP WEEK — no new content"
+            "unit": "4",
+            "topic": "4.3 Transportation — Transportation systems; efficiency, safety, and infrastructure constraints"
           },
           {
             "unit": "3",
@@ -405,11 +339,11 @@
           },
           {
             "unit": "4",
-            "topic": "4.2 Renewable Energy — Energy sources and conversion; efficiency; designing a renewable energy device"
+            "topic": "4.2 Renewable Energy — Energy sources and conversion; efficiency; designing a renewable energy device (week 1 of 2)"
           },
           {
             "unit": "4",
-            "topic": "4.3 Transportation — Transportation systems; efficiency, safety, and infrastructure constraints"
+            "topic": "4.2 Renewable Energy — Energy sources and conversion; efficiency; designing a renewable energy device (week 2 of 2)"
           },
           {
             "unit": "4",
@@ -446,16 +380,12 @@
             "label": "**Gear-train demo**"
           },
           {
-            "date": "2026-11-12",
-            "label": "**Agricultural mechanism build + test**"
-          },
-          {
-            "date": "2026-12-10",
-            "label": "**Autonomous robot challenge**"
+            "date": "2026-12-15",
+            "label": "**Robotic arm pitch** (Tue)"
           },
           {
             "date": "2026-12-17",
-            "label": "**Written midterm & notebook audit**"
+            "label": "Backup pitch and notebook review (Thu)"
           },
           {
             "date": "2027-01-14",
@@ -490,7 +420,7 @@
             "label": "**Truss design + load test to failure**"
           },
           {
-            "date": "2027-05-06",
+            "date": "2027-05-13",
             "label": "**Renewable energy device demo**"
           },
           {
@@ -653,10 +583,6 @@
             "topic": "Momentum — applications and review"
           },
           {
-            "unit": "—",
-            "topic": "TRIP week (no new content)"
-          },
-          {
             "unit": "6",
             "topic": "Rotation — torque and rotational equilibrium (hands-on stations)"
           },
@@ -686,7 +612,11 @@
           },
           {
             "unit": "9",
-            "topic": "Electrostatics and circuits — charge and Coulomb's law; current, voltage, resistance, Ohm's law"
+            "topic": "Electrostatics — charge, charging, and Coulomb's law; electric fields"
+          },
+          {
+            "unit": "9",
+            "topic": "Circuits — current, voltage, resistance; Ohm's law"
           },
           {
             "unit": "9",
@@ -723,15 +653,15 @@
             "label": "**Unit 5 Test** (Thu)"
           },
           {
-            "date": "2027-04-08",
+            "date": "2027-04-01",
             "label": "**Unit 6 Test** (Thu)"
           },
           {
-            "date": "2027-04-29",
+            "date": "2027-04-22",
             "label": "**Unit 8 Test** (Thu)"
           },
           {
-            "date": "2027-05-13",
+            "date": "2027-05-06",
             "label": "**Pendulum Investigation Report due** (Thu) — Unit 7 assessment"
           },
           {
@@ -793,7 +723,7 @@
           },
           {
             "unit": "2",
-            "topic": "Financing a Car — total cost of ownership; comparing scenarios (rate, term, down payment)"
+            "topic": "Financing a Car — HYSA bridge from car research; savings model and sample-project build"
           },
           {
             "unit": "2",
@@ -856,12 +786,12 @@
             "topic": "CORNERSTONE V: Lemonade Stand pitches"
           },
           {
-            "unit": "—",
-            "topic": "TRIP week (no new content)"
+            "unit": "C",
+            "topic": "Capstone launch — Cornerstone V debrief; the Pop-Up Forecast brief, teams, and forecasting questions"
           },
           {
             "unit": "C",
-            "topic": "Capstone: The Pop-Up Forecast — the Design District dataset: cleaning and exploring real data"
+            "topic": "Capstone — the Design District dataset: cleaning and exploring real data"
           },
           {
             "unit": "C",
@@ -918,8 +848,8 @@
             "label": "**Cornerstone II: car-financing presentations** (Mon, first thing)"
           },
           {
-            "date": "2026-12-03",
-            "label": "Cornerstone III checkpoint: baseline budget (Thu)"
+            "date": "2026-12-07",
+            "label": "Cornerstone III checkpoint: baseline budget (Mon)"
           },
           {
             "date": "2026-12-10",
@@ -1004,27 +934,27 @@
           },
           {
             "unit": "1",
-            "topic": "1.4 Product Improvement — Statistical analysis to evaluate design solutions; iterative improvement of an existing product (week 3 of 3)"
+            "topic": "Q2 reset — 1.3.3 Constraining a Sketch; 1.3.2 Making Holes in CAD already completed"
           },
           {
-            "unit": "2",
-            "topic": "2.1 Put It Together — Assembly modeling: joints and mates; exploded views; bills of materials (week 1 of 2)"
+            "unit": "1",
+            "topic": "Parametric CAD and sketch constraints"
           },
           {
-            "unit": "2",
-            "topic": "2.1 Put It Together — Assembly modeling: joints and mates; exploded views; bills of materials (week 2 of 2)"
+            "unit": "1",
+            "topic": "Protective case — brief, dimensions and requirements"
           },
           {
-            "unit": "2",
-            "topic": "2.2 Take It Apart — Reverse engineering a consumer product: visual, functional, and structural analysis (week 1 of 2)"
+            "unit": "1",
+            "topic": "Protective case — CAD, fit and tolerances"
           },
           {
-            "unit": "2",
-            "topic": "2.2 Take It Apart — Reverse engineering a consumer product: visual, functional, and structural analysis (week 2 of 2)"
+            "unit": "1",
+            "topic": "Protective case — prototype, test and revision"
           },
           {
-            "unit": "—",
-            "topic": "MIDTERM WEEK — no new content: cumulative review, engineering notebook portfolio audit, midterm assessment"
+            "unit": "1",
+            "topic": "Midterm — protective case presentation and notebook review"
           },
           {
             "unit": "2",
@@ -1060,15 +990,15 @@
           },
           {
             "unit": "3",
-            "topic": "3.3 Solve a Problem — Open-ended problem definition; ideation, concept selection, and a validated solution proposal (week 1 of 2)"
+            "topic": "3.3 Solve a Problem — Open-ended problem definition; ideation, concept selection, and a validated solution proposal (week 1 of 3)"
           },
           {
             "unit": "3",
-            "topic": "3.3 Solve a Problem — Open-ended problem definition; ideation, concept selection, and a validated solution proposal (week 2 of 2)"
+            "topic": "3.3 Solve a Problem — Open-ended problem definition; ideation, concept selection, and a validated solution proposal (week 2 of 3)"
           },
           {
-            "unit": "—",
-            "topic": "TRIP WEEK — no new content"
+            "unit": "3",
+            "topic": "3.3 Solve a Problem — Open-ended problem definition; ideation, concept selection, and a validated solution proposal (week 3 of 3)"
           },
           {
             "unit": "4",
@@ -1126,19 +1056,15 @@
           },
           {
             "date": "2026-11-06",
-            "label": "**Product-improvement study with supporting statistics**"
+            "label": "CAD checkpoint"
           },
           {
-            "date": "2026-12-02",
-            "label": "**Multi-part assembly + exploded view and BOM**"
-          },
-          {
-            "date": "2026-12-11",
-            "label": "**Reverse-engineering analysis report**"
+            "date": "2026-12-16",
+            "label": "**Protective case presentation** (Wed)"
           },
           {
             "date": "2026-12-18",
-            "label": "**Midterm assessment & notebook audit**"
+            "label": "Notebook review (Fri)"
           },
           {
             "date": "2027-01-15",
@@ -1163,6 +1089,10 @@
           {
             "date": "2027-03-12",
             "label": "**Problem definition + concept selection package**"
+          },
+          {
+            "date": "2027-03-19",
+            "label": "**Validated solution proposal**"
           },
           {
             "date": "2027-04-09",
@@ -1282,11 +1212,11 @@
           },
           {
             "unit": "2",
-            "topic": "2.2 Mechanical Advantage — Mechanical advantage and efficiency; measurement and calculation; gear and pulley systems (week 3 of 3)"
+            "topic": "Gift keychain — lever testing, measurement and revision"
           },
           {
-            "unit": "—",
-            "topic": "MIDTERM WEEK — no new content: cumulative review, engineering notebook portfolio audit, midterm assessment"
+            "unit": "2",
+            "topic": "Midterm — keychain demonstration and written check. Follow the school exam schedule."
           },
           {
             "unit": "2",
@@ -1329,10 +1259,6 @@
             "topic": "3.3 Electromechanical Systems — Circuits, sensors, and actuators; building a system that senses and responds (week 3 of 3)"
           },
           {
-            "unit": "—",
-            "topic": "TRIP WEEK — no new content"
-          },
-          {
             "unit": "4",
             "topic": "4.1 Urban Design — How cities are designed; zoning, land use, and competing needs of stakeholders (week 1 of 2)"
           },
@@ -1358,19 +1284,23 @@
           },
           {
             "unit": "4",
-            "topic": "4.4 A Better Place — Capstone: redesign a piece of the local urban environment; model, justify, and present to a panel (week 1 of 4)"
+            "topic": "4.4 A Better Place — Capstone: redesign a piece of the local urban environment; model, justify, and present to a panel (week 1 of 5)"
           },
           {
             "unit": "4",
-            "topic": "4.4 A Better Place — Capstone: redesign a piece of the local urban environment; model, justify, and present to a panel (week 2 of 4)"
+            "topic": "4.4 A Better Place — Capstone: redesign a piece of the local urban environment; model, justify, and present to a panel (week 2 of 5)"
           },
           {
             "unit": "4",
-            "topic": "4.4 A Better Place — Capstone: redesign a piece of the local urban environment; model, justify, and present to a panel (week 3 of 4)"
+            "topic": "4.4 A Better Place — Capstone: redesign a piece of the local urban environment; model, justify, and present to a panel (week 3 of 5)"
           },
           {
             "unit": "4",
-            "topic": "4.4 A Better Place — Capstone: redesign a piece of the local urban environment; model, justify, and present to a panel (week 4 of 4)"
+            "topic": "4.4 A Better Place — Capstone: redesign a piece of the local urban environment; model, justify, and present to a panel (week 4 of 5)"
+          },
+          {
+            "unit": "4",
+            "topic": "4.4 A Better Place — Capstone: redesign a piece of the local urban environment; model, justify, and present to a panel (week 5 of 5)"
           }
         ],
         "events": [
@@ -1389,14 +1319,6 @@
           {
             "date": "2026-10-28",
             "label": "**Relief center design presentation**"
-          },
-          {
-            "date": "2026-12-11",
-            "label": "**Mechanical advantage lab + build**"
-          },
-          {
-            "date": "2026-12-18",
-            "label": "**Midterm assessment & notebook audit**"
           },
           {
             "date": "2027-01-21",
@@ -1419,11 +1341,11 @@
             "label": "**Electromechanical device demo**"
           },
           {
-            "date": "2027-04-23",
+            "date": "2027-04-16",
             "label": "**Scale model + map analysis**"
           },
           {
-            "date": "2027-05-07",
+            "date": "2027-04-30",
             "label": "**Sustainability audit of a local site**"
           },
           {

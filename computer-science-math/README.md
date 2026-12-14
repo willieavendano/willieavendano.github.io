@@ -24,9 +24,9 @@ Six cornerstone projects, each feeding the next — skills compound across the y
 | L | **The Casino Lab** (demo Thu Jan 14) | Probability and expected value; RAND simulations; the law of large numbers; the house edge | Randomness itself, understood → applied to market returns | Jan 5 – 15 |
 | 4 | **Stocks: Forecasting & Management** (Thu Feb 11) | Time series; moving averages; volatility and risk; Monte Carlo with the casino's tools; managing a simulated portfolio | Randomness and forecasting → simulating a business | Jan 18 – Feb 12 |
 | 5 | **The Lemonade Stand** (Thu Mar 11) | Full business model: simulated demand, pricing, costs, break-even, sensitivity | The complete business-simulation engine → pointed at real data | Feb 16 – Mar 12 |
-| C | **CAPSTONE: The Pop-Up Forecast** (pitches Jun 1–3) | Real Design District data; regression and seasonality; scenario simulation; Solver optimization; the pitch | — the destination | Mar 30 – Jun 3 |
+| C | **CAPSTONE: The Pop-Up Forecast** (pitches Jun 1–3) | Real Design District data; regression and seasonality; scenario simulation; Solver optimization; the pitch | — the destination | Mar 15 – Jun 3 |
 
-Each cornerstone has a rubric, posted in the course Drive folder. An optional **Python power lane** (Python in Excel) opens during the Monte Carlo and capstone weeks for students ready to push past native formulas — Excel stays the shared floor. Note: this class meets **Mon/Tue/Thu** — Monday is a short 40-minute single period, Tue/Thu are full 80-minute blocks. Midterm week (Dec 14–18) and TRIP week (Mar 15–19) carry no new content.
+Each cornerstone has a rubric, posted in the course Drive folder. An optional **Python power lane** (Python in Excel) opens during the Monte Carlo and capstone weeks for students ready to push past native formulas — Excel stays the shared floor. Note: this class meets **Mon/Tue/Thu** — Monday is a short 40-minute single period, Tue/Thu are full 80-minute blocks. Midterm week (Dec 14–18) carries no new content. The capstone launches the week of Mar 15, just before spring break (brief, teams, forecasting questions); the dataset work starts when classes resume Mar 30.
 
 ## Materials
 
@@ -109,7 +109,7 @@ Each cornerstone has a rubric, posted in the course Drive folder. An optional **
 
 - **[Kit brief & rubric](kits/uc.html)**
 - [Pop-Up Forecast tool](tools/popup-forecast.html)
-- [csm-capstone-design-district.csv](resources/csm-capstone-design-district.csv) — dataset staging for the Pop-Up Forecast. **Currently a documented placeholder: header row only.** No raw foot-traffic or sales dataset exists yet — replace with real Design District data before Unit C begins on Mar 30.
+- [csm-capstone-design-district.csv](resources/csm-capstone-design-district.csv) — dataset staging for the Pop-Up Forecast. **Currently a documented placeholder: header row only.** No raw foot-traffic or sales dataset exists yet — replace with real Design District data before the capstone's dataset work begins on Mar 30 (the launch week of Mar 15 does not need it).
 
 ## Orientation
 
@@ -162,11 +162,11 @@ _Last updated: 2026-09-22_
 | 8 | Oct 12 | `Mon 10/12 (40m)` · `Tue 10/13 (80m)` · `Thu 10/15 (80m)` | 1 | CORNERSTONE I: Food & Macro Tracker presentations | **Cornerstone I: Food & Macro Tracker presentations** (Thu) |
 | 9 | Oct 19 | `Mon 10/19 (40m)` · `Tue 10/20 (80m)` · `Thu 10/22 (80m)` | 2 | Financing a Car — compound interest from first principles; percent growth |  |
 | 10 | Oct 26 | `Tue 10/27 (80m)` · `Thu 10/29 (80m)` | 2 | Financing a Car — loans and amortization; payment formulas and tables |  |
-| 11 | Nov 2 | `Mon 11/2 (40m)` · `Tue 11/3 (55m)` · `Thu 11/5 (80m)` | 2 | Financing a Car — total cost of ownership; comparing scenarios (rate, term, down payment) |  |
+| 11 | Nov 2 | `Mon 11/2 (40m)` · `Tue 11/3 (55m)` · `Thu 11/5 (80m)` | 2 | Financing a Car — HYSA bridge from car research; savings model and sample-project build |  |
 | 12 | Nov 9 | `Tue 11/10 (80m)` · `Thu 11/12 (80m)` | 2 | Financing a Car — scenario comparison; credit profiles assigned (your score sets your rates) |  |
 | 13 | Nov 16 | `Mon 11/16 (40m)` · `Tue 11/17 (80m)` · `Thu 11/19 (80m)` | 2 | Financing a Car — credit-profile rates, choose a real Miami car (OTD ≤ $40,000), build the model; Cornerstone III assigned Thu | Cornerstone III assigned (Thu) |
-| 14 | Nov 30 | `Mon 11/30 (40m)` · `Tue 12/1 (72m)` · `Thu 12/3 (80m)` | 3 | CORNERSTONE II presentations (Mon); Personal Budget — take-home pay, a real Miami apartment, the car payment joins the budget | **Cornerstone II: car-financing presentations** (Mon, first thing); Cornerstone III checkpoint: baseline budget (Thu) |
-| 15 | Dec 7 | `Mon 12/7 (40m)` · `Tue 12/8 (80m)` · `Thu 12/10 (80m)` | 3 | Personal Budget — fixed vs variable, savings rate, scenarios, the break and the fix; rehearsal | Cornerstone III checkpoint: scenarios draft (Thu) |
+| 14 | Nov 30 | `Mon 11/30 (40m)` · `Tue 12/1 (72m)` · `Thu 12/3 (80m)` | 3 | CORNERSTONE II presentations (Mon); Personal Budget — take-home pay, a real Miami apartment, the car payment joins the budget | **Cornerstone II: car-financing presentations** (Mon, first thing) |
+| 15 | Dec 7 | `Mon 12/7 (40m)` · `Tue 12/8 (80m)` · `Thu 12/10 (80m)` | 3 | Personal Budget — fixed vs variable, savings rate, scenarios, the break and the fix; rehearsal | Cornerstone III checkpoint: baseline budget (Mon); Cornerstone III checkpoint: scenarios draft (Thu) |
 | 16 | Dec 14 | `Mon 12/14 (40m)` · `Tue 12/15 (80m)` · `Thu 12/17 (80m)` | — | MIDTERM: Cornerstone III personal-budget presentations + live defense (Tue 12/15) | **MIDTERM — Cornerstone III: personal-budget presentations** (Tue) |
 | 17 | Jan 4 | `Tue 1/5 (72m)` · `Thu 1/7 (80m)` | L | The Casino Lab — probability, expected value, and the house edge |  |
 | 18 | Jan 11 | `Mon 1/11 (40m)` · `Tue 1/12 (80m)` · `Thu 1/14 (80m)` | L | The Casino Lab — build a casino-game simulation: RAND, distributions, the law of large numbers | **Casino Lab demo** (Thu) |
@@ -178,8 +178,8 @@ _Last updated: 2026-09-22_
 | 24 | Feb 22 | `Mon 2/22 (40m)` · `Tue 2/23 (80m)` · `Thu 2/25 (80m)` | 5 | The Lemonade Stand — simulating demand: the stock unit's randomness, applied to customers |  |
 | 25 | Mar 1 | `Mon 3/1 (40m)` · `Tue 3/2 (55m)` · `Thu 3/4 (80m)` | 5 | The Lemonade Stand — pricing, costs, and break-even: a business budget |  |
 | 26 | Mar 8 | `Mon 3/8 (40m)` · `Tue 3/9 (80m)` · `Thu 3/11 (80m)` | 5 | CORNERSTONE V: Lemonade Stand pitches | **Cornerstone V: Lemonade Stand pitches** (Thu) |
-| 27 | Mar 15 | `Mon 3/15 (40m)` · `Tue 3/16 (80m)` · `Thu 3/18 (80m)` | — | TRIP week (no new content) |  |
-| 28 | Mar 29 | `Tue 3/30 (80m)` · `Thu 4/1 (80m)` | C | Capstone: The Pop-Up Forecast — the Design District dataset: cleaning and exploring real data |  |
+| 27 | Mar 15 | `Mon 3/15 (40m)` · `Tue 3/16 (80m)` · `Thu 3/18 (80m)` | C | Capstone launch — Cornerstone V debrief; the Pop-Up Forecast brief, teams, and forecasting questions |  |
+| 28 | Mar 29 | `Tue 3/30 (80m)` · `Thu 4/1 (80m)` | C | Capstone — the Design District dataset: cleaning and exploring real data |  |
 | 29 | Apr 5 | `Mon 4/5 (40m)` · `Tue 4/6 (72m)` · `Thu 4/8 (80m)` | C | Capstone — foot-traffic models: trend and seasonality |  |
 | 30 | Apr 12 | `Mon 4/12 (40m)` · `Tue 4/13 (80m)` · `Thu 4/15 (80m)` | C | Capstone — regression; building the revenue forecast |  |
 | 31 | Apr 19 | `Mon 4/19 (40m)` · `Tue 4/20 (80m)` · `Thu 4/22 (80m)` | C | Capstone — simulating scenarios: the lemonade engine on real data |  |

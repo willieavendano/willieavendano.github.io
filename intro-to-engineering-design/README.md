@@ -27,14 +27,13 @@ This course follows the four official **PLTW Introduction to Engineering Design*
 |  | 2.4 Fix It | Redesign of a failed or underperforming assembly; prototype and test the fix | Jan 18 – Jan 29 |
 | **3 · Thoughtful Product Design** | 3.1 Responsible Design | Universal and human-centered design; designing for users unlike yourself; ethics in product development | Feb 1 – Feb 12 |
 |  | 3.2 More Than Parts | Systems thinking; multi-material products; environmental impact analysis across a product life cycle | Feb 15 – Feb 26 |
-|  | 3.3 Solve a Problem | Open-ended problem definition; ideation, concept selection, and a validated solution proposal | Mar 1 – Mar 12 |
-| — | TRIP WEEK | no new content | Mar 15 – Mar 19 |
+|  | 3.3 Solve a Problem | Open-ended problem definition; ideation, concept selection, and a validated solution proposal | Mar 1 – Mar 19 |
 | **4 · Making Things Move** | 4.1 You've Got to Move It | Simple machines and mechanisms; motion transfer; mechanical advantage | Mar 29 – Apr 9 |
 |  | 4.2 May the Force Be With You | Forces in mechanical systems; statics and loading; designing for strength | Apr 12 – Apr 23 |
 |  | 4.3 Automating Motion | Sensors, actuators, and control logic; automating a mechanical system | Apr 26 – May 7 |
 |  | 4.4 Make It Move | Culminating design project: brief, ideation, CAD, prototype, test, and public presentation | May 10 – Jun 3 |
 
-Every unit closes with a build, demo, or presentation, and the engineering notebook is graded throughout. TRIP week (Mar 15–19) and midterm week carry no new content. Full week-by-week pacing is in the Year Calendar below.
+Every unit closes with a build, demo, or presentation, and the engineering notebook is graded throughout. Midterm week carries no new content. 3.3 Solve a Problem runs three weeks and closes Unit 3 with the validated solution proposal on Fri Mar 19, just before spring break, so Unit 4 starts fresh after the break. Full week-by-week pacing is in the Year Calendar below.
 
 ## How This Course Works
 
@@ -53,6 +52,12 @@ Every unit closes with a build, demo, or presentation, and the engineering noteb
 [**Read the syllabus**](syllabus.html) &nbsp;·&nbsp; [**Download PDF**](syllabus.pdf)
 
 Grading, routines, late-work and resubmission policy, and the signature page. **Signed acknowledgement due by midnight, Sunday, August 30, 2026.**
+
+## Q2 opening week — November 2–6
+
+We have completed **1.3.2 Making Holes in CAD**. Q2 starts with **1.3.3 Constraining a Sketch**, verified as the next activity in myPLTW. The former November 6 product-improvement deadline is deferred; a replacement date will follow.
+
+[**Q2 launch activity and submission checklist**](assignments/q2-launch.html) — original classroom bridge; unit/lesson sequence verified in myPLTW; use official activities for their required deliverables.
 
 ## Midterm — Project 1.3.7 Design a Protective Case: Phone Edition
 
@@ -89,7 +94,7 @@ The midterm is PLTW Project 1.3.7, adapted as a **solo project**: each student d
 
 - [Isometric Paper](/engineering-fundamentals/resources/isometric-paper.html) ([PDF](/engineering-fundamentals/resources/isometric-paper.pdf)) — printable ¼-in isometric grid, heavy lines every 1 in at ½ scale
 - [Autodesk Fusion 360 — Education](https://www.autodesk.com/education/edu-software/overview) — free student license
-- [PLTW IED](https://www.pltw.org/our-programs/pltw-engineering/engineering-courses#course-ied) — course framework
+- [PLTW IED](https://www.pltw.org/curriculum/pltw-engineering) — course framework
 - [Fusion 360 self-paced learning](https://help.autodesk.com/view/fusion360/ENU/courses/) — official tutorials
 - [GrabCAD Community](https://grabcad.com/library) — reference models
 - [Autodesk Certified User](https://www.certiport.com/portal/desktopdefault.aspx?page=common/pagelibrary/acu.html) — optional credential path
@@ -115,12 +120,12 @@ _Last updated: 2026-11-17_
 | 8 | Oct 12 | `Mon 10/12 (44m)` · `Wed 10/14 (80m)` · `Fri 10/16 (80m)` | 1 | 1.3 CAD Fundamentals — Fusion 360 sketches, constraints and features; parametric part modeling; technical drawings (week 4 of 4) | **Parametric part models + dimensioned drawing set** |
 | 9 | Oct 19 | `Mon 10/19 (44m)` · `Wed 10/21 (80m)` · `Fri 10/23 (80m)` | 1 | 1.4 Product Improvement — Statistical analysis to evaluate design solutions; iterative improvement of an existing product (week 1 of 3) |  |
 | 10 | Oct 26 | `Mon 10/26 (80m)` · `Wed 10/28 (80m)` | 1 | 1.4 Product Improvement — Statistical analysis to evaluate design solutions; iterative improvement of an existing product (week 2 of 3) |  |
-| 11 | Nov 2 | `Mon 11/2 (44m)` · `Wed 11/4 (80m)` · `Fri 11/6 (80m)` | 1 | 1.4 Product Improvement — Statistical analysis to evaluate design solutions; iterative improvement of an existing product (week 3 of 3) | **Product-improvement study with supporting statistics** |
-| 12 | Nov 9 | `Mon 11/9 (80m)` · `Fri 11/13 (80m)` | 2 | 2.1 Put It Together — Assembly modeling: joints and mates; exploded views; bills of materials (week 1 of 2) |  |
-| 13 | Nov 16 | `Mon 11/16 (44m)` · `Wed 11/18 (80m)` · `Fri 11/20 (55m)` | 2 | 2.1 Put It Together — Assembly modeling: joints and mates; exploded views; bills of materials (week 2 of 2) |  |
-| 14 | Nov 30 | `Mon 11/30 (44m)` · `Wed 12/2 (80m)` · `Fri 12/4 (80m)` | 2 | 2.2 Take It Apart — Reverse engineering a consumer product: visual, functional, and structural analysis (week 1 of 2) | **Multi-part assembly + exploded view and BOM** |
-| 15 | Dec 7 | `Mon 12/7 (44m)` · `Wed 12/9 (80m)` · `Fri 12/11 (55m)` | 2 | 2.2 Take It Apart — Reverse engineering a consumer product: visual, functional, and structural analysis (week 2 of 2) | **Reverse-engineering analysis report** |
-| 16 | Dec 14 | `Mon 12/14 (44m)` · `Wed 12/16 (80m)` · `Fri 12/18 (55m)` | — | MIDTERM WEEK — no new content: cumulative review, engineering notebook portfolio audit, midterm assessment | **Midterm assessment & notebook audit** |
+| 11 | Nov 2 | `Mon 11/2 (44m)` · `Wed 11/4 (80m)` · `Fri 11/6 (80m)` | 1 | Q2 reset — 1.3.3 Constraining a Sketch; 1.3.2 Making Holes in CAD already completed | CAD checkpoint |
+| 12 | Nov 9 | `Mon 11/9 (80m)` · `Fri 11/13 (80m)` | 1 | Parametric CAD and sketch constraints |  |
+| 13 | Nov 16 | `Mon 11/16 (44m)` · `Wed 11/18 (80m)` · `Fri 11/20 (55m)` | 1 | Protective case — brief, dimensions and requirements |  |
+| 14 | Nov 30 | `Mon 11/30 (44m)` · `Wed 12/2 (80m)` · `Fri 12/4 (80m)` | 1 | Protective case — CAD, fit and tolerances |  |
+| 15 | Dec 7 | `Mon 12/7 (44m)` · `Wed 12/9 (80m)` · `Fri 12/11 (55m)` | 1 | Protective case — prototype, test and revision |  |
+| 16 | Dec 14 | `Mon 12/14 (44m)` · `Wed 12/16 (80m)` · `Fri 12/18 (55m)` | 1 | Midterm — protective case presentation and notebook review | **Protective case presentation** (Wed); Notebook review (Fri) |
 | 17 | Jan 4 | `Wed 1/6 (80m)` · `Fri 1/8 (80m)` | 2 | 2.3 A Material World — Material selection and properties; manufacturability and assemblability; sustainability of material choice (week 1 of 2) |  |
 | 18 | Jan 11 | `Mon 1/11 (44m)` · `Wed 1/13 (80m)` · `Fri 1/15 (80m)` | 2 | 2.3 A Material World — Material selection and properties; manufacturability and assemblability; sustainability of material choice (week 2 of 2) | **Material selection study** |
 | 19 | Jan 18 | `Tue 1/19 (44m)` · `Thu 1/21 (80m)` | 2 | 2.4 Fix It — Redesign of a failed or underperforming assembly; prototype and test the fix (week 1 of 2) | End of Semester 1 |
@@ -129,9 +134,9 @@ _Last updated: 2026-11-17_
 | 22 | Feb 8 | `Mon 2/8 (44m)` · `Wed 2/10 (80m)` · `Fri 2/12 (55m)` | 3 | 3.1 Responsible Design — Universal and human-centered design; designing for users unlike yourself; ethics in product development (week 2 of 2) | **Human-centered design analysis** |
 | 23 | Feb 15 | `Wed 2/17 (80m)` · `Fri 2/19 (80m)` | 3 | 3.2 More Than Parts — Systems thinking; multi-material products; environmental impact analysis across a product life cycle (week 1 of 2) |  |
 | 24 | Feb 22 | `Mon 2/22 (44m)` · `Wed 2/24 (80m)` · `Fri 2/26 (80m)` | 3 | 3.2 More Than Parts — Systems thinking; multi-material products; environmental impact analysis across a product life cycle (week 2 of 2) | **Systems + life-cycle impact study** |
-| 25 | Mar 1 | `Mon 3/1 (44m)` · `Wed 3/3 (80m)` · `Fri 3/5 (80m)` | 3 | 3.3 Solve a Problem — Open-ended problem definition; ideation, concept selection, and a validated solution proposal (week 1 of 2) |  |
-| 26 | Mar 8 | `Mon 3/8 (44m)` · `Wed 3/10 (80m)` · `Fri 3/12 (80m)` | 3 | 3.3 Solve a Problem — Open-ended problem definition; ideation, concept selection, and a validated solution proposal (week 2 of 2) | **Problem definition + concept selection package** |
-| 27 | Mar 15 | `Mon 3/15 (44m)` · `Wed 3/17 (80m)` · `Fri 3/19 (80m)` | — | TRIP WEEK — no new content |  |
+| 25 | Mar 1 | `Mon 3/1 (44m)` · `Wed 3/3 (80m)` · `Fri 3/5 (80m)` | 3 | 3.3 Solve a Problem — Open-ended problem definition; ideation, concept selection, and a validated solution proposal (week 1 of 3) |  |
+| 26 | Mar 8 | `Mon 3/8 (44m)` · `Wed 3/10 (80m)` · `Fri 3/12 (80m)` | 3 | 3.3 Solve a Problem — Open-ended problem definition; ideation, concept selection, and a validated solution proposal (week 2 of 3) | **Problem definition + concept selection package** |
+| 27 | Mar 15 | `Mon 3/15 (44m)` · `Wed 3/17 (80m)` · `Fri 3/19 (80m)` | 3 | 3.3 Solve a Problem — Open-ended problem definition; ideation, concept selection, and a validated solution proposal (week 3 of 3) | **Validated solution proposal** |
 | 28 | Mar 29 | `Wed 3/31 (80m)` · `Fri 4/2 (55m)` | 4 | 4.1 You've Got to Move It — Simple machines and mechanisms; motion transfer; mechanical advantage (week 1 of 2) |  |
 | 29 | Apr 5 | `Mon 4/5 (44m)` · `Wed 4/7 (80m)` · `Fri 4/9 (80m)` | 4 | 4.1 You've Got to Move It — Simple machines and mechanisms; motion transfer; mechanical advantage (week 2 of 2) | **Working mechanism demo** |
 | 30 | Apr 12 | `Mon 4/12 (44m)` · `Wed 4/14 (80m)` · `Fri 4/16 (80m)` | 4 | 4.2 May the Force Be With You — Forces in mechanical systems; statics and loading; designing for strength (week 1 of 2) |  |

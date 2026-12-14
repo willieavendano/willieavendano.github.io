@@ -1,0 +1,339 @@
+1
+00:00:00,000 --> 00:00:01,025
+Four equations.
+
+2
+00:00:01,025 --> 00:00:05,806
+Most people meet them as four things to memorize and forget by Friday.
+
+3
+00:00:05,806 --> 00:00:07,513
+Here is something better.
+
+4
+00:00:07,513 --> 00:00:09,152
+They are not four ideas.
+
+5
+00:00:09,152 --> 00:00:10,587
+They are one picture.
+
+6
+00:00:10,587 --> 00:00:14,480
+Once you see it, you can rebuild all four in ten seconds.
+
+7
+00:00:14,867 --> 00:00:16,304
+Here is the picture.
+
+8
+00:00:16,304 --> 00:00:18,100
+Velocity up, time across.
+
+9
+00:00:18,100 --> 00:00:23,632
+Constant acceleration means velocity changes by the same amount every second.
+
+10
+00:00:23,632 --> 00:00:25,931
+So the graph is a straight line.
+
+11
+00:00:25,931 --> 00:00:26,434
+A ramp.
+
+12
+00:00:26,434 --> 00:00:29,667
+It starts at v initial and climbs to v final.
+
+13
+00:00:30,067 --> 00:00:33,323
+The slope of that ramp is the acceleration.
+
+14
+00:00:33,323 --> 00:00:37,639
+Run across for a time t, and velocity rises by a times t.
+
+15
+00:00:37,639 --> 00:00:40,895
+So v final equals v initial plus a times t.
+
+16
+00:00:40,895 --> 00:00:44,227
+Equation one, read straight off the picture.
+
+17
+00:00:44,617 --> 00:00:45,960
+Now the big move.
+
+18
+00:00:45,960 --> 00:00:48,805
+Displacement is velocity times time.
+
+19
+00:00:48,805 --> 00:00:51,333
+Slice the time into thin strips.
+
+20
+00:00:51,333 --> 00:00:56,233
+Each strip is velocity times a tiny time: a tiny displacement.
+
+21
+00:00:56,233 --> 00:01:01,369
+Stack them up: the total displacement is the area under the ramp.
+
+22
+00:01:01,369 --> 00:01:02,791
+Not like the area.
+
+23
+00:01:02,791 --> 00:01:03,977
+It is the area.
+
+24
+00:01:04,367 --> 00:01:07,993
+That area is two shapes you already know.
+
+25
+00:01:07,993 --> 00:01:13,124
+A rectangle, v initial tall and t wide: v initial times t.
+
+26
+00:01:13,124 --> 00:01:19,404
+Plus a triangle on top, base t, height a times t: one half t times a t.
+
+27
+00:01:19,404 --> 00:01:24,977
+Add them: delta x equals v initial t plus one half a t squared.
+
+28
+00:01:24,977 --> 00:01:26,127
+Equation two.
+
+29
+00:01:26,517 --> 00:01:28,561
+Same area, seen another way.
+
+30
+00:01:28,561 --> 00:01:30,824
+The whole shape is a trapezoid.
+
+31
+00:01:30,824 --> 00:01:38,416
+Its area is average height times width, and the average height is halfway between v initial and v final.
+
+32
+00:01:38,416 --> 00:01:42,942
+So delta x equals one half of v initial plus v final, times t.
+
+33
+00:01:42,942 --> 00:01:44,037
+Equation three.
+
+34
+00:01:44,433 --> 00:01:46,690
+Equation four is the odd one.
+
+35
+00:01:46,690 --> 00:01:50,270
+Take one and two and eliminate t with algebra.
+
+36
+00:01:50,270 --> 00:01:55,718
+Out comes v final squared equals v initial squared plus two a delta x.
+
+37
+00:01:55,718 --> 00:01:58,753
+No new picture, just time squeezed out.
+
+38
+00:01:59,150 --> 00:02:00,201
+So why four?
+
+39
+00:02:00,201 --> 00:02:07,470
+Every kinematics problem has five variables: v initial, v final, a, t, and delta x.
+
+40
+00:02:07,470 --> 00:02:10,359
+You know three and want a fourth.
+
+41
+00:02:10,359 --> 00:02:17,278
+That leaves one you neither know nor want, and each equation omits exactly one.
+
+42
+00:02:17,278 --> 00:02:18,942
+One has no delta x.
+
+43
+00:02:18,942 --> 00:02:20,343
+Two, no v final.
+
+44
+00:02:20,343 --> 00:02:21,394
+Three, no a.
+
+45
+00:02:21,394 --> 00:02:22,357
+Four, no t.
+
+46
+00:02:22,357 --> 00:02:26,561
+Pick the equation without your missing variable.
+
+47
+00:02:26,561 --> 00:02:28,750
+That is the E in K D E A.
+
+48
+00:02:29,133 --> 00:02:30,034
+Let's run one.
+
+49
+00:02:30,034 --> 00:02:37,111
+A car starts from rest and accelerates at three point oh meters per second squared for eight point oh seconds.
+
+50
+00:02:37,111 --> 00:02:38,333
+How far does it go?
+
+51
+00:02:38,717 --> 00:02:40,504
+K, what do you know.
+
+52
+00:02:40,504 --> 00:02:42,113
+v initial is zero.
+
+53
+00:02:42,113 --> 00:02:46,223
+a is three point oh meters per second squared.
+
+54
+00:02:46,223 --> 00:02:48,726
+t is eight point oh seconds.
+
+55
+00:02:48,726 --> 00:02:50,781
+D, what don't you know.
+
+56
+00:02:50,781 --> 00:02:52,479
+Delta x, in meters.
+
+57
+00:02:52,479 --> 00:02:54,088
+So what's missing?
+
+58
+00:02:54,088 --> 00:02:54,803
+v final.
+
+59
+00:02:54,803 --> 00:02:57,037
+Not known, not asked for.
+
+60
+00:02:57,433 --> 00:02:57,616
+E.
+
+61
+00:02:57,616 --> 00:03:00,268
+The equation with no v final.
+
+62
+00:03:00,268 --> 00:03:05,113
+Delta x equals v initial t plus one half a t squared.
+
+63
+00:03:05,500 --> 00:03:05,656
+A.
+
+64
+00:03:05,656 --> 00:03:08,705
+Symbols first, then numbers with units.
+
+65
+00:03:08,705 --> 00:03:10,504
+Zero times eight: gone.
+
+66
+00:03:10,504 --> 00:03:16,211
+One half, times three point oh, times eight squared, which is sixty four.
+
+67
+00:03:16,211 --> 00:03:19,651
+One point five times sixty four: ninety six.
+
+68
+00:03:19,651 --> 00:03:22,231
+Delta x equals ninety six meters.
+
+69
+00:03:22,231 --> 00:03:28,251
+And the units: meters per second squared times seconds squared leaves meters.
+
+70
+00:03:28,251 --> 00:03:29,580
+It checks itself.
+
+71
+00:03:29,967 --> 00:03:31,702
+Now look at the picture.
+
+72
+00:03:31,702 --> 00:03:34,883
+v initial is zero, so the rectangle is gone.
+
+73
+00:03:34,883 --> 00:03:41,246
+One triangle is left: base eight point oh seconds, height twenty four meters per second.
+
+74
+00:03:41,246 --> 00:03:44,065
+One half times eight times twenty four.
+
+75
+00:03:44,065 --> 00:03:45,367
+Ninety six meters.
+
+76
+00:03:45,367 --> 00:03:47,247
+It was the area all along.
+
+77
+00:03:47,633 --> 00:03:48,525
+One warning.
+
+78
+00:03:48,525 --> 00:03:51,349
+All of this came from a straight ramp.
+
+79
+00:03:51,349 --> 00:03:58,112
+If acceleration changes, the ramp bends, the triangle is gone, and all four equations fail.
+
+80
+00:03:58,112 --> 00:04:00,118
+Constant acceleration only.
+
+81
+00:04:00,118 --> 00:04:02,273
+Check that first, every time.
+
+82
+00:04:02,667 --> 00:04:04,111
+Straight ramp.
+
+83
+00:04:04,111 --> 00:04:05,246
+Slope is a.
+
+84
+00:04:05,246 --> 00:04:06,897
+Area is delta x.
+
+85
+00:04:06,897 --> 00:04:09,787
+Four equations, one picture.

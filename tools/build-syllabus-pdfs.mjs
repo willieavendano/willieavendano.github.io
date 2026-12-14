@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'calendar', 'syllabi.json'), 'utf8'));
 
-// Optional slug filter: node tools/build-syllabus-pdfs.mjs ap-statistics ap-statistics-virtual
+// Optional slug filter: node tools/build-syllabus-pdfs.mjs ap-statistics physics
 const only = process.argv.slice(2);
 
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';

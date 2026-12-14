@@ -36,12 +36,12 @@ A year-long, algebra-based physics course. Students learn to describe and predic
 | 3 | Circular Motion & Gravitation | Centripetal acceleration; universal gravitation; orbits | Jan 5 – 14 |
 | 4 | Energy | Work, kinetic and potential energy; conservation of energy; power; **conservation lab + lab report III** | Jan 19 – Feb 11 |
 | 5 | Momentum | Impulse; conservation of momentum; collisions; **collision lab + lab report IV** | Feb 16 – Mar 11 |
-| 6 | Rotational Motion | Torque; rotational equilibrium; angular momentum | Mar 30 – Apr 8 |
-| 8 | Waves & Sound | Wave properties; interference; standing waves; the Doppler effect | Apr 12 – 29 |
-| 7 | Simple Harmonic Motion | Springs and pendulums; period and frequency; **student-designed pendulum investigation + lab report V (the unit assessment)** | May 3 – 13 |
-| 9 | Electrostatics & DC Circuits | Charge; Coulomb's law; current, voltage, and resistance; series and parallel circuits | May 17 – Jun 1 |
+| 6 | Rotational Motion | Torque; rotational equilibrium; angular momentum | Mar 15 – Apr 1 |
+| 8 | Waves & Sound | Wave properties; interference; standing waves; the Doppler effect | Apr 5 – 22 |
+| 7 | Simple Harmonic Motion | Springs and pendulums; period and frequency; **student-designed pendulum investigation + lab report V (the unit assessment)** | Apr 26 – May 6 |
+| 9 | Electrostatics & DC Circuits | Charge; Coulomb's law; current, voltage, and resistance; series and parallel circuits | May 10 – Jun 1 |
 
-Unit tests fall on the Thursday closing each unit (Unit 7's assessment is its investigation report instead); Kinematics ran one week long, so Unit 3 now follows midterms (test Jan 14): the midterm covers Units 0–2, and Semester 1 still closes on Units 0–3. Unit 8 (Waves) is taught before Unit 7 so no unit or student project is split by the March trip or spring break. TRIP week (Mar 15–19) and midterm week (Dec 14–18) carry no new content; the trigonometry in Unit 0 stays with right triangles only. Five lab reports anchor the year with fading scaffolds — I fully guided (Kinematics), II with growing independence (Forces), III the first fully independent write-up (Energy), IV independent (Momentum), V independently designed and written (SHM pendulum investigation) — and the year closes on the circuits unit. Full week-by-week pacing is in the Year Calendar at the bottom of this page.
+Unit tests fall on the Thursday closing each unit (Unit 7's assessment is its investigation report instead); Kinematics ran one week long, so Unit 3 now follows midterms (test Jan 14): the midterm covers Units 0–2, and Semester 1 still closes on Units 0–3. Unit 8 (Waves) is taught before Unit 7 so no lab or student project is split by spring break: Rotation's hands-on torque-and-equilibrium week runs just before the break, and the unit closes with its test the Thursday back (Apr 1). Starting Rotation the week of Mar 15 gives the circuits unit four weeks. Midterm week (Dec 14–18) carries no new content; the trigonometry in Unit 0 stays with right triangles only. Five lab reports anchor the year with fading scaffolds — I fully guided (Kinematics), II with growing independence (Forces), III the first fully independent write-up (Energy), IV independent (Momentum), V independently designed and written (SHM pendulum investigation) — and the year closes on the circuits unit. Full week-by-week pacing is in the Year Calendar at the bottom of this page.
 
 ## Materials
 
@@ -270,15 +270,15 @@ _Last updated: 2026-09-29_
 | 24 | Feb 22 | `Mon 2/22 (44m)` · `Tue 2/23 (80m)` · `Thu 2/25 (80m)` | 5 | Momentum — conservation of momentum; collisions |  |
 | 25 | Mar 1 | `Mon 3/1 (44m)` · `Tue 3/2 (55m)` · `Thu 3/4 (80m)` | 5 | Momentum LAB — collision carts (two block days: run + draft); lab report IV (independent) |  |
 | 26 | Mar 8 | `Mon 3/8 (44m)` · `Tue 3/9 (80m)` · `Thu 3/11 (80m)` | 5 | Momentum — applications and review | **Unit 5 Test** (Thu) |
-| 27 | Mar 15 | `Mon 3/15 (44m)` · `Tue 3/16 (80m)` · `Thu 3/18 (80m)` | — | TRIP week (no new content) |  |
-| 28 | Mar 29 | `Tue 3/30 (80m)` · `Thu 4/1 (80m)` | 6 | Rotation — torque and rotational equilibrium (hands-on stations) |  |
-| 29 | Apr 5 | `Mon 4/5 (44m)` · `Tue 4/6 (72m)` · `Thu 4/8 (80m)` | 6 | Rotation — dynamics and angular momentum; review | **Unit 6 Test** (Thu) |
-| 30 | Apr 12 | `Mon 4/12 (44m)` · `Tue 4/13 (80m)` · `Thu 4/15 (80m)` | 8 | Waves — wave properties; superposition and interference |  |
-| 31 | Apr 19 | `Mon 4/19 (44m)` · `Tue 4/20 (80m)` · `Thu 4/22 (80m)` | 8 | Waves — standing waves; sound and resonance |  |
-| 32 | Apr 26 | `Mon 4/26 (44m)` · `Tue 4/27 (80m)` · `Thu 4/29 (80m)` | 8 | Waves — the Doppler effect; unit review | **Unit 8 Test** (Thu) |
-| 33 | May 3 | `Mon 5/3 (44m)` · `Tue 5/4 (72m)` · `Thu 5/6 (80m)` | 7 | Simple harmonic motion — springs and Hooke's law; pendulum investigation design |  |
-| 34 | May 10 | `Mon 5/10 (44m)` · `Tue 5/11 (80m)` · `Thu 5/13 (80m)` | 7 | SHM INVESTIGATION — student-designed pendulum experiment; lab report V (independent design and write-up) | **Pendulum Investigation Report due** (Thu) — Unit 7 assessment |
-| 35 | May 17 | `Mon 5/17 (44m)` · `Tue 5/18 (80m)` · `Thu 5/20 (80m)` | 9 | Electrostatics and circuits — charge and Coulomb's law; current, voltage, resistance, Ohm's law |  |
+| 27 | Mar 15 | `Mon 3/15 (44m)` · `Tue 3/16 (80m)` · `Thu 3/18 (80m)` | 6 | Rotation — torque and rotational equilibrium (hands-on stations) |  |
+| 28 | Mar 29 | `Tue 3/30 (80m)` · `Thu 4/1 (80m)` | 6 | Rotation — dynamics and angular momentum; review | **Unit 6 Test** (Thu) |
+| 29 | Apr 5 | `Mon 4/5 (44m)` · `Tue 4/6 (72m)` · `Thu 4/8 (80m)` | 8 | Waves — wave properties; superposition and interference |  |
+| 30 | Apr 12 | `Mon 4/12 (44m)` · `Tue 4/13 (80m)` · `Thu 4/15 (80m)` | 8 | Waves — standing waves; sound and resonance |  |
+| 31 | Apr 19 | `Mon 4/19 (44m)` · `Tue 4/20 (80m)` · `Thu 4/22 (80m)` | 8 | Waves — the Doppler effect; unit review | **Unit 8 Test** (Thu) |
+| 32 | Apr 26 | `Mon 4/26 (44m)` · `Tue 4/27 (80m)` · `Thu 4/29 (80m)` | 7 | Simple harmonic motion — springs and Hooke's law; pendulum investigation design |  |
+| 33 | May 3 | `Mon 5/3 (44m)` · `Tue 5/4 (72m)` · `Thu 5/6 (80m)` | 7 | SHM INVESTIGATION — student-designed pendulum experiment; lab report V (independent design and write-up) | **Pendulum Investigation Report due** (Thu) — Unit 7 assessment |
+| 34 | May 10 | `Mon 5/10 (44m)` · `Tue 5/11 (80m)` · `Thu 5/13 (80m)` | 9 | Electrostatics — charge, charging, and Coulomb's law; electric fields |  |
+| 35 | May 17 | `Mon 5/17 (44m)` · `Tue 5/18 (80m)` · `Thu 5/20 (80m)` | 9 | Circuits — current, voltage, resistance; Ohm's law |  |
 | 36 | May 24 | `Mon 5/24 (44m)` · `Tue 5/25 (80m)` · `Thu 5/27 (80m)` | 9 | Circuits — series, parallel, and combination circuits; measurement lab |  |
 | 37 | May 31 | `Tue 6/1 (72m)` · `Thu 6/3 (55m)` | 9 | Circuits — applications and unit review; year wrap-up | **Unit 9 Test** (Tue); Last day of school |
 <!-- calendar:end -->

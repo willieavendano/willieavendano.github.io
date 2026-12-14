@@ -1,0 +1,283 @@
+1
+00:00:00,000 --> 00:00:07,744
+Every moving thing, from a roller coaster to a car merging onto I ninety five, leaves behind the same three fingerprints.
+
+2
+00:00:07,744 --> 00:00:08,576
+Three graphs.
+
+3
+00:00:08,576 --> 00:00:09,984
+And here's the secret.
+
+4
+00:00:09,984 --> 00:00:12,224
+They aren't three separate stories.
+
+5
+00:00:12,224 --> 00:00:14,912
+Each one is the slope of the one above it.
+
+6
+00:00:14,912 --> 00:00:16,320
+Let's watch it happen.
+
+7
+00:00:16,717 --> 00:00:17,729
+Meet the cart.
+
+8
+00:00:17,729 --> 00:00:21,054
+Underneath it, three graphs sharing one clock.
+
+9
+00:00:21,054 --> 00:00:22,572
+Position versus time.
+
+10
+00:00:22,572 --> 00:00:24,090
+Velocity versus time.
+
+11
+00:00:24,090 --> 00:00:26,186
+And acceleration versus time.
+
+12
+00:00:26,186 --> 00:00:30,957
+A dot on each graph will trace out exactly what the cart is doing.
+
+13
+00:00:31,350 --> 00:00:31,917
+Run one.
+
+14
+00:00:31,917 --> 00:00:35,388
+The cart rolls at a steady two meters per second.
+
+15
+00:00:35,388 --> 00:00:40,135
+Position climbs in a straight ramp, the same distance every second.
+
+16
+00:00:40,135 --> 00:00:42,331
+Velocity is a flat line at two.
+
+17
+00:00:42,331 --> 00:00:43,536
+And acceleration?
+
+18
+00:00:43,536 --> 00:00:44,669
+Sitting on zero.
+
+19
+00:00:44,669 --> 00:00:48,070
+Nothing is changing, so nothing is accelerating.
+
+20
+00:00:48,467 --> 00:00:50,015
+Now look at that ramp.
+
+21
+00:00:50,015 --> 00:00:52,548
+Go over two seconds, up four meters.
+
+22
+00:00:52,548 --> 00:00:56,207
+Four meters in two seconds is two meters per second.
+
+23
+00:00:56,207 --> 00:00:59,585
+The slope of the position graph is the velocity.
+
+24
+00:00:59,585 --> 00:01:01,133
+That's the whole idea.
+
+25
+00:01:01,133 --> 00:01:03,667
+Everything else is just this, again.
+
+26
+00:01:04,067 --> 00:01:04,621
+Run two.
+
+27
+00:01:04,621 --> 00:01:10,437
+Same cart, but now it starts from rest and speeds up, two meters per second squared.
+
+28
+00:01:10,437 --> 00:01:13,207
+Every second, its velocity grows by two.
+
+29
+00:01:13,207 --> 00:01:14,938
+Watch the top graph bend.
+
+30
+00:01:14,938 --> 00:01:20,547
+It curves upward, because every second the cart covers more ground than the last.
+
+31
+00:01:20,547 --> 00:01:22,486
+Velocity is a straight ramp.
+
+32
+00:01:22,486 --> 00:01:25,187
+Acceleration is a flat line above zero.
+
+33
+00:01:25,583 --> 00:01:27,242
+Freeze it at one second.
+
+34
+00:01:27,242 --> 00:01:30,075
+Lay a tangent line on the position curve.
+
+35
+00:01:30,075 --> 00:01:32,494
+Its slope is two meters per second.
+
+36
+00:01:32,494 --> 00:01:34,360
+Now carry that number down.
+
+37
+00:01:34,360 --> 00:01:36,779
+There it is, on the velocity graph.
+
+38
+00:01:36,779 --> 00:01:38,783
+Same number, one floor lower.
+
+39
+00:01:39,183 --> 00:01:40,848
+Again, at four seconds.
+
+40
+00:01:40,848 --> 00:01:42,875
+The tangent is much steeper.
+
+41
+00:01:42,875 --> 00:01:45,553
+Its slope is eight meters per second.
+
+42
+00:01:45,553 --> 00:01:48,376
+And the velocity point sits way higher.
+
+43
+00:01:48,376 --> 00:01:51,343
+Steeper slope up top, taller point below.
+
+44
+00:01:51,733 --> 00:01:53,704
+One floor down, same trick.
+
+45
+00:01:53,704 --> 00:01:56,331
+Take the slope of the velocity ramp.
+
+46
+00:01:56,331 --> 00:01:59,614
+Up six meters per second, over three seconds.
+
+47
+00:01:59,614 --> 00:02:02,314
+That's two meters per second squared.
+
+48
+00:02:02,314 --> 00:02:06,401
+And that is exactly the height of the acceleration line.
+
+49
+00:02:06,401 --> 00:02:09,320
+So uniform acceleration has a signature.
+
+50
+00:02:09,320 --> 00:02:10,487
+A flat a t line.
+
+51
+00:02:10,487 --> 00:02:11,947
+A straight v t ramp.
+
+52
+00:02:11,947 --> 00:02:13,333
+A curved x t graph.
+
+53
+00:02:13,717 --> 00:02:14,409
+Run three.
+
+54
+00:02:14,409 --> 00:02:16,969
+This is the one that trips people up.
+
+55
+00:02:16,969 --> 00:02:22,574
+The cart starts at eight meters per second, with an acceleration of negative two.
+
+56
+00:02:22,574 --> 00:02:25,826
+Position keeps rising, but flatter and flatter.
+
+57
+00:02:25,826 --> 00:02:27,210
+Velocity ramps down.
+
+58
+00:02:27,210 --> 00:02:30,117
+And the acceleration line sits below zero.
+
+59
+00:02:30,500 --> 00:02:33,922
+So does negative acceleration mean moving backward?
+
+60
+00:02:33,922 --> 00:02:34,124
+No.
+
+61
+00:02:34,124 --> 00:02:35,264
+Look at the cart.
+
+62
+00:02:35,264 --> 00:02:36,741
+It never turns around.
+
+63
+00:02:36,741 --> 00:02:40,834
+Velocity stays positive until the cart stops at four seconds.
+
+64
+00:02:40,834 --> 00:02:44,391
+Acceleration doesn't tell you which way you're going.
+
+65
+00:02:44,391 --> 00:02:47,276
+It tells you how your velocity is changing.
+
+66
+00:02:47,276 --> 00:02:50,900
+When v and a have opposite signs, you're slowing down.
+
+67
+00:02:51,283 --> 00:02:52,764
+So here's the chain.
+
+68
+00:02:52,764 --> 00:02:55,207
+Position, velocity, acceleration.
+
+69
+00:02:55,207 --> 00:02:58,465
+Each graph is the slope of the one above it.
+
+70
+00:02:58,465 --> 00:03:02,093
+Next time you see a curve, don't just look at it.
+
+71
+00:03:02,093 --> 00:03:03,203
+Take its slope.

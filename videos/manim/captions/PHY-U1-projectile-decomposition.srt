@@ -1,0 +1,295 @@
+1
+00:00:00,000 --> 00:00:03,845
+Picture a seawall in Miami, fifteen meters above the water.
+
+2
+00:00:03,845 --> 00:00:05,735
+Two coconuts sit on the edge.
+
+3
+00:00:05,735 --> 00:00:06,452
+I drop one.
+
+4
+00:00:06,452 --> 00:00:11,079
+At the exact same instant, I fire the other one straight out, sideways.
+
+5
+00:00:11,079 --> 00:00:13,360
+Which coconut hits the water first?
+
+6
+00:00:13,750 --> 00:00:14,540
+Watch them.
+
+7
+00:00:14,540 --> 00:00:15,402
+Same height.
+
+8
+00:00:15,402 --> 00:00:16,265
+Same height.
+
+9
+00:00:16,265 --> 00:00:17,127
+Same height.
+
+10
+00:00:17,127 --> 00:00:19,713
+They splash down at the same moment.
+
+11
+00:00:19,713 --> 00:00:25,029
+The one flying sideways still falls exactly like the one that was dropped.
+
+12
+00:00:25,029 --> 00:00:26,394
+Gravity pulls down.
+
+13
+00:00:26,394 --> 00:00:28,262
+It does not pull sideways.
+
+14
+00:00:28,262 --> 00:00:32,070
+Moving sideways neither helps the fall nor fights it.
+
+15
+00:00:32,467 --> 00:00:34,569
+So here is the whole trick.
+
+16
+00:00:34,569 --> 00:00:38,773
+Horizontal motion: no acceleration, constant velocity.
+
+17
+00:00:38,773 --> 00:00:41,498
+Vertical motion: free fall, with g.
+
+18
+00:00:41,498 --> 00:00:46,870
+Two separate motions, happening at the same time, to the same object.
+
+19
+00:00:46,870 --> 00:00:49,907
+The only thing they share is the clock.
+
+20
+00:00:50,300 --> 00:00:54,365
+Now launch one at an angle, and freeze it at a few instants.
+
+21
+00:00:54,365 --> 00:00:57,955
+At every freeze, the velocity splits into two pieces.
+
+22
+00:00:57,955 --> 00:01:02,291
+The horizontal piece, v x, is the same length every single time.
+
+23
+00:01:02,291 --> 00:01:10,082
+The vertical piece, v y, shrinks on the way up, hits zero at the very top, and grows back downward on the way down.
+
+24
+00:01:10,082 --> 00:01:13,740
+That vertical piece is the only thing gravity touches.
+
+25
+00:01:14,133 --> 00:01:15,750
+Look at it as two shadows.
+
+26
+00:01:15,750 --> 00:01:18,798
+The shadow on the ground moves with even spacing.
+
+27
+00:01:18,798 --> 00:01:20,415
+That is constant velocity.
+
+28
+00:01:20,415 --> 00:01:26,884
+The shadow on the wall moves with free fall spacing, bunched up near the top, spreading out as it falls.
+
+29
+00:01:26,884 --> 00:01:31,549
+Put the two shadows back together, instant by instant, and you get the arc.
+
+30
+00:01:31,549 --> 00:01:36,213
+The parabola is nothing more than those two motions glued together by time.
+
+31
+00:01:36,600 --> 00:01:43,444
+Which means every projectile problem starts with a move you already own from Workshop Three.
+
+32
+00:01:43,444 --> 00:01:45,825
+The launch velocity is a vector.
+
+33
+00:01:45,825 --> 00:01:48,131
+Break it into components first.
+
+34
+00:01:48,131 --> 00:01:50,437
+v x is v times cosine of theta.
+
+35
+00:01:50,437 --> 00:01:52,594
+v y is v times sine of theta.
+
+36
+00:01:52,594 --> 00:01:53,859
+Adjacent, cosine.
+
+37
+00:01:53,859 --> 00:01:54,975
+Opposite, sine.
+
+38
+00:01:54,975 --> 00:01:56,760
+Same triangle as always.
+
+39
+00:01:57,150 --> 00:01:58,344
+Let's do a real one.
+
+40
+00:01:58,344 --> 00:02:06,645
+A coconut is launched from a fifteen point oh meter seawall at twelve point oh meters per second, twenty-five degrees above the horizontal.
+
+41
+00:02:06,645 --> 00:02:09,870
+How far from the base of the wall does it splash down?
+
+42
+00:02:10,267 --> 00:02:11,356
+Decompose first.
+
+43
+00:02:11,356 --> 00:02:18,098
+v x is twelve point oh times cosine of twenty-five degrees, about ten point nine meters per second.
+
+44
+00:02:18,098 --> 00:02:25,588
+v initial y is twelve point oh times sine of twenty-five degrees, about five point oh seven meters per second.
+
+45
+00:02:25,588 --> 00:02:29,947
+From this moment on, those two numbers live in separate columns.
+
+46
+00:02:30,333 --> 00:02:32,234
+Vertical column, K D E A.
+
+47
+00:02:32,234 --> 00:02:44,173
+Known: v initial y is five point oh seven, delta y is negative fifteen point oh, because it lands below where it started, and g is negative nine point eight.
+
+48
+00:02:44,173 --> 00:02:45,465
+Don't know: time.
+
+49
+00:02:45,465 --> 00:02:48,203
+Equation: the one with no v final y.
+
+50
+00:02:48,203 --> 00:02:54,818
+Algebra: negative fifteen equals five point oh seven t minus four point nine t squared.
+
+51
+00:02:54,818 --> 00:02:56,263
+That's a quadratic.
+
+52
+00:02:56,263 --> 00:02:58,012
+Take the positive root.
+
+53
+00:02:58,012 --> 00:03:01,053
+t is about two point three four seconds.
+
+54
+00:03:01,450 --> 00:03:05,928
+Now that time crosses the bridge into the horizontal column.
+
+55
+00:03:05,928 --> 00:03:10,406
+Known: v x is ten point nine, and t is two point three four.
+
+56
+00:03:10,406 --> 00:03:13,167
+Equation: delta x equals v x times t.
+
+57
+00:03:13,167 --> 00:03:17,496
+Nothing else, because there is no horizontal acceleration.
+
+58
+00:03:17,496 --> 00:03:20,631
+Ten point nine times two point three four.
+
+59
+00:03:20,631 --> 00:03:23,317
+About twenty-five point five meters.
+
+60
+00:03:23,317 --> 00:03:24,288
+Watch it fly.
+
+61
+00:03:24,288 --> 00:03:24,810
+Splash.
+
+62
+00:03:25,200 --> 00:03:29,079
+Here is the trap, and almost everyone falls in once.
+
+63
+00:03:29,079 --> 00:03:34,674
+Twelve point oh meters per second does not belong in the vertical equation.
+
+64
+00:03:34,674 --> 00:03:35,942
+Neither does v x.
+
+65
+00:03:35,942 --> 00:03:39,374
+And no g ever goes in the horizontal equation.
+
+66
+00:03:39,374 --> 00:03:41,686
+x numbers stay in the x column.
+
+67
+00:03:41,686 --> 00:03:43,999
+y numbers stay in the y column.
+
+68
+00:03:43,999 --> 00:03:44,894
+Two columns.
+
+69
+00:03:44,894 --> 00:03:46,311
+Two K D E A passes.
+
+70
+00:03:46,311 --> 00:03:48,400
+One t crossing between them.
+
+71
+00:03:48,783 --> 00:03:50,448
+Horizontal: constant.
+
+72
+00:03:50,448 --> 00:03:51,875
+Vertical: gravity.
+
+73
+00:03:51,875 --> 00:03:54,570
+Time is the only thing they share.
+
+74
+00:03:54,570 --> 00:03:57,503
+That independence is the whole trick.

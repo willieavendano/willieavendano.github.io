@@ -51,7 +51,7 @@ Week-by-week pacing — including which weeks carry no new content — is on the
 
 ## Required Texts and Links (subject to change and grow)
 
-* PLTW Engineering Essentials Online Student Textbook (via Clever)
+* PLTW Engineering Essentials Online Student Textbook (via ClassLink)
 * PLTW Engineering Notebook
 * Tinkercad (browser-based 3D design and circuits)
 

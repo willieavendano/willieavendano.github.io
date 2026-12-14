@@ -1,0 +1,251 @@
+1
+00:00:00,000 --> 00:00:02,663
+Last week, the equations lived on paper.
+
+2
+00:00:02,663 --> 00:00:05,126
+This week, you make a cart obey them.
+
+3
+00:00:05,126 --> 00:00:08,122
+The cart has no opinion about your equations.
+
+4
+00:00:08,122 --> 00:00:09,054
+It just rolls.
+
+5
+00:00:09,054 --> 00:00:15,445
+You will need a ramp, a stopwatch, and one clever trick that turns a curve into a straight line.
+
+6
+00:00:15,445 --> 00:00:19,040
+Let's walk through it before you ever touch the track.
+
+7
+00:00:19,433 --> 00:00:20,673
+Here is the setup.
+
+8
+00:00:20,673 --> 00:00:23,085
+A track, tilted at a shallow angle.
+
+9
+00:00:23,085 --> 00:00:28,735
+The cart starts from rest, front on the release line, and that line is the origin.
+
+10
+00:00:28,735 --> 00:00:30,526
+Down the ramp is positive.
+
+11
+00:00:30,526 --> 00:00:36,313
+Tape marks sit at zero point two, point four, point six, point eight, and one meter.
+
+12
+00:00:36,700 --> 00:00:37,985
+Now watch the clock.
+
+13
+00:00:37,985 --> 00:00:45,114
+The marks are evenly spaced, but the cart keeps speeding up, so every step takes less time than the one before.
+
+14
+00:00:45,114 --> 00:00:48,517
+The first stretch takes about two thirds of a second.
+
+15
+00:00:48,517 --> 00:00:50,380
+The last takes about a sixth.
+
+16
+00:00:50,767 --> 00:00:54,015
+You time it three times at every mark, and average.
+
+17
+00:00:54,015 --> 00:00:55,480
+That gives you a table.
+
+18
+00:00:55,480 --> 00:00:58,155
+Units go in the header, not in every cell.
+
+19
+00:00:58,155 --> 00:01:00,257
+And keep the decimals consistent.
+
+20
+00:01:00,257 --> 00:01:04,715
+If you measure to the hundredth, a one is written one point zero zero.
+
+21
+00:01:04,715 --> 00:01:07,327
+These averages are the data we will plot.
+
+22
+00:01:07,717 --> 00:01:11,504
+Plot position against time, and the points curve upward.
+
+23
+00:01:11,504 --> 00:01:12,924
+That curve is honest.
+
+24
+00:01:12,924 --> 00:01:15,155
+It says the cart is accelerating.
+
+25
+00:01:15,155 --> 00:01:18,063
+But try reading an acceleration off a bend.
+
+26
+00:01:18,063 --> 00:01:19,957
+Good luck doing that by eye.
+
+27
+00:01:20,400 --> 00:01:21,915
+So here is the move.
+
+28
+00:01:21,915 --> 00:01:27,899
+For a cart released from rest, the prediction is x equals one half a t squared.
+
+29
+00:01:27,899 --> 00:01:31,004
+Position is proportional to time squared.
+
+30
+00:01:31,004 --> 00:01:32,898
+So do not plot against t.
+
+31
+00:01:32,898 --> 00:01:34,640
+Plot against t squared.
+
+32
+00:01:35,033 --> 00:01:36,487
+Same five points.
+
+33
+00:01:36,487 --> 00:01:38,196
+New horizontal axis.
+
+34
+00:01:38,196 --> 00:01:39,650
+Watch them slide.
+
+35
+00:01:39,650 --> 00:01:41,787
+The bend straightens out.
+
+36
+00:01:41,787 --> 00:01:43,753
+Now the points line up.
+
+37
+00:01:44,150 --> 00:01:45,752
+Draw the best-fit line.
+
+38
+00:01:45,752 --> 00:01:48,259
+It does not have to touch every dot.
+
+39
+00:01:48,259 --> 00:01:50,070
+It just has to pass close.
+
+40
+00:01:50,483 --> 00:01:51,934
+Now read the slope.
+
+41
+00:01:51,934 --> 00:01:54,912
+Pick two points on the line, far apart.
+
+42
+00:01:54,912 --> 00:01:57,509
+Rise: zero point six seven meters.
+
+43
+00:01:57,509 --> 00:02:00,258
+Run: one point five seconds squared.
+
+44
+00:02:00,258 --> 00:02:05,603
+Rise over run is about zero point four five meters per second squared.
+
+45
+00:02:06,000 --> 00:02:07,283
+Here is the trap.
+
+46
+00:02:07,283 --> 00:02:09,923
+That slope is not the acceleration.
+
+47
+00:02:09,923 --> 00:02:14,073
+Our equation says x equals one half a, times t squared.
+
+48
+00:02:14,073 --> 00:02:16,110
+So the slope is one half a.
+
+49
+00:02:16,110 --> 00:02:16,864
+Double it.
+
+50
+00:02:16,864 --> 00:02:22,975
+Two times zero point four five is zero point nine zero meters per second squared.
+
+51
+00:02:22,975 --> 00:02:27,200
+Forget the doubling, and you are off by a factor of two.
+
+52
+00:02:27,583 --> 00:02:29,029
+One more honest thing.
+
+53
+00:02:29,029 --> 00:02:31,526
+Your three trials never agree exactly.
+
+54
+00:02:31,526 --> 00:02:35,008
+Half the range of those trials is your plus or minus.
+
+55
+00:02:35,008 --> 00:02:41,184
+And the steepest and shallowest lines that still fit give a plus or minus on the acceleration.
+
+56
+00:02:41,184 --> 00:02:43,024
+About zero point zero seven.
+
+57
+00:02:43,024 --> 00:02:45,061
+That is not a flaw in your lab.
+
+58
+00:02:45,061 --> 00:02:46,703
+It is part of the answer.
+
+59
+00:02:47,100 --> 00:02:49,441
+So bring three things to the track.
+
+60
+00:02:49,441 --> 00:02:52,452
+A prediction, made before you touch anything.
+
+61
+00:02:52,452 --> 00:02:55,261
+A careful table, with units in the header.
+
+62
+00:02:55,261 --> 00:02:59,944
+And two graphs: position against time, and position against t squared.
+
+63
+00:02:59,944 --> 00:03:02,620
+Then go find out whether the cart obeys.

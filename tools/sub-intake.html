@@ -161,7 +161,7 @@
     for (const c of COURSES.courses) {
       const o = document.createElement('option');
       o.value = c.slug;
-      o.textContent = c.name + (c.period ? ` — Period ${c.period}` : ' — virtual');
+      o.textContent = c.name + (c.period ? ` — Period ${c.period}` : ' — custom schedule');
       o.dataset.period = c.period || '';
       o.dataset.name = c.name;
       o.dataset.meets = meetsFor(c.slug);
@@ -201,7 +201,7 @@
     const dayName = WD[localDate(dateStr).getDay()];
     const tag = altered ? ` (altered day: ${mode})` : '';
     if (mode === 'none') out.push(`${dayName}${tag} — no classes. Pick another date.`);
-    else if (period === null) out.push(`${dayName}${tag} — meeting check not available for the virtual section; rely on the Meets line.`);
+    else if (period === null) out.push(`${dayName}${tag} — meeting check not available for this schedule; rely on the Meets line.`);
     else {
       const meets = mode === 'single' ? true : (mode === 'A' ? period <= 4 : period >= 5);
       if (meets) {

@@ -1,5 +1,7 @@
 # Asset Backlog
 
+The November Q2 launch checklist and gradebook audit are kept privately. The sprint dates below are historical.
+
 Sprint 1 built the system (deck framework + Workshop I deck, Manim pipeline +
 vectors scene, recording kit, tracker workbook). This is what's next, keyed to
 the 2026–27 calendar. Owner "C" = Claude produces, "W" = Willie's action.

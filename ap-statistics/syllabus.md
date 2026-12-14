@@ -15,7 +15,7 @@ _Lunch help is drop-in. For a morning slot, email the day before._
 
 AP Statistics follows the College Board's **Fall 2026 Course and Exam Description**. Students learn to collect, analyze, and draw conclusions from data across four big ideas: exploring data, sampling and experimentation, probability and simulation, and statistical inference.
 
-The course is investigative: nearly every topic begins with a question worth answering and real data to answer it with. The AP Exam is fully digital, taken in the Bluebook application, on **Tuesday, May 11, 2027 at 12:00 PM**.
+The course is investigative: nearly every topic begins with a question worth answering and real data to answer it with. The AP Exam is fully digital, taken in the Bluebook application (via ClassLink), on **Tuesday, May 11, 2027 at 12:00 PM**.
 
 ## Learning Objectives
 
@@ -73,7 +73,7 @@ Week-by-week pacing — including which weeks carry no new content — is on the
 * Skew The Script — lessons and YouTube channel
 * JMP (statistical software)
 * R / RStudio
-* AP Classroom (Progress Checks and unit reviews)
+* AP Classroom (Progress Checks and unit reviews, via ClassLink)
 
 ## Course Materials
 
@@ -88,7 +88,7 @@ Week-by-week pacing — including which weeks carry no new content — is on the
 
 * Skew the Script (lessons and data sets)
 * Desmos
-* [AP Classroom](https://myap.collegeboard.org) — join code X229AM
+* [AP Classroom](https://myap.collegeboard.org) — join code X229AM (also via ClassLink)
 
 ## Grades and Evaluations
 

@@ -16,9 +16,8 @@ const SIG = '\\_'.repeat(46);
 
 
 function routinesFor(c) {
-  let routines = S.routines.filter(r => !(c.omitRoutines || []).some(k => r.startsWith(`**${k}`)));
+  const routines = S.routines.slice();
   if (c.makerspace) routines.splice(routines.length - 1, 0, S.makerspaceRoutine);
-  if (c.virtualRoutines) routines = c.virtualRoutines.concat(routines);
   return routines;
 }
 
@@ -99,7 +98,7 @@ function renderHtml(c) {
   p('<div class="syl-contact">');
   p(`<p><span class="lbl">Teacher</span>${esc(S.teacher)}</p>`);
   p(`<p><span class="lbl">Email</span><a href="mailto:${S.email}">${esc(S.email)}</a></p>`);
-  if (!c.virtual) p(`<p><span class="lbl">Room</span>${esc(S.room)}</p>`);
+  p(`<p><span class="lbl">Room</span>${esc(S.room)}</p>`);
   p(`<p><span class="lbl">Class meets</span>${esc(c.meets)}</p>`);
   p(`<p style="grid-column:1/-1"><span class="lbl">Extra help</span>${esc(S.officeHours)} <span class="note">${esc(S.officeHoursNote)}</span></p>`);
   p('</div>');
@@ -198,7 +197,7 @@ function render(c) {
 
   p(`# ${c.title} — Syllabus ${data.year}`, '');
   p(`**${S.teacher}**  `, `[${S.email}](mailto:${S.email})  `);
-  if (!c.virtual) p(`${S.room}  `);
+  p(`${S.room}  `);
   p('');
   p(`**Class meets:** ${c.meets}`, '');
   p(`**Extra help:** ${S.officeHours}  `, `_${S.officeHoursNote}_`, '');
@@ -252,8 +251,6 @@ function render(c) {
   S.consequences.forEach((x, i) => p(`${i + 1}. ${x}`));
   p('');
   p('### Routines', '');
-  // Some shared routines are physical-classroom only and are dropped for the
-  // virtual section (see `omitRoutines`).
   const routines = routinesFor(c);
   routines.forEach((x, i) => p(`${i + 1}. ${x}`, ''));
 

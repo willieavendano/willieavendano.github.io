@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Chalkboard — practice boards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=Caveat:wght@400;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/dist/katex.min.css">
+<style>
+  :root{
+    --chalk:#eef2ee; --chalk-dim:rgba(238,242,238,.72); --chalk-yellow:#f6e7a8;
+    --chalk-pink:#f2b8b0; --chalk-green:#cdeab6;
+    --wall:#171310; --board-a:#35493e; --board-b:#25362c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; background:
+      radial-gradient(900px 500px at 75% -10%, #241d16, transparent 60%), var(--wall);
+    color:var(--chalk); font-family:'Caveat',cursive; padding:2.2rem 1.2rem 4rem;
+  }
+  .wrap{max-width:1020px;margin:0 auto}
+
+  header.top{text-align:center;margin-bottom:1.4rem}
+  h1{font-family:'Fredericka the Great',cursive;font-weight:400;font-size:clamp(2rem,5vw,3.2rem);
+     margin:0 0 .2rem; letter-spacing:.02em; color:var(--chalk);
+     text-shadow:0 0 1px rgba(255,255,255,.55),0 0 10px rgba(255,255,255,.14)}
+  .sub{font-size:1.35rem;color:var(--chalk-dim);margin:0}
+
+  .tabs{display:flex;gap:2.4rem;justify-content:center;margin:.9rem 0 1.1rem}
+  .tab{background:none;border:none;cursor:pointer;font-family:'Caveat',cursive;font-weight:700;
+       font-size:1.55rem;color:var(--chalk-dim);padding:.1rem .2rem;position:relative;transform:rotate(-.6deg)}
+  .tab:nth-child(2){transform:rotate(.7deg)}
+  .tab.active{color:var(--chalk-yellow);text-shadow:0 0 2px rgba(246,231,168,.4)}
+  .tab.active::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-4px;height:4px;
+       background:var(--chalk-yellow);opacity:.85;border-radius:2px;transform:rotate(-1.2deg)}
+  .tab:hover{color:var(--chalk)}
+
+  .frame{padding:13px 13px 0;border-radius:12px;position:relative;
+    background:linear-gradient(180deg,#8a5a2b,#6b421d 62%,#593616);
+    box-shadow:0 22px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.22)}
+  .board{position:relative;border-radius:7px;overflow:hidden;padding:1.5rem 1.9rem 2.4rem;min-height:520px;
+    background:
+      radial-gradient(1100px 460px at 18% -4%, rgba(255,255,255,.055), transparent 62%),
+      radial-gradient(800px 400px at 88% 104%, rgba(255,255,255,.05), transparent 60%),
+      linear-gradient(158deg,var(--board-a),var(--board-b) 58%,#2d4237);
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.28), inset 0 10px 34px rgba(0,0,0,.42), inset 0 -8px 24px rgba(0,0,0,.3)}
+  .board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .smudge{position:absolute;border-radius:50%;filter:blur(14px);pointer-events:none;
+    background:radial-gradient(closest-side,rgba(255,255,255,.09),transparent)}
+  .smudge.s1{width:300px;height:70px;top:12%;left:52%;transform:rotate(-4deg)}
+  .smudge.s2{width:380px;height:80px;top:64%;left:6%;transform:rotate(2deg)}
+
+  .board-meta{position:absolute;top:12px;right:18px;font-family:'Fragment Mono',monospace;
+    font-size:.62rem;letter-spacing:.08em;color:rgba(238,242,238,.4)}
+
+  .prompt{font-size:1.5rem;line-height:1.55;color:var(--chalk);max-width:46rem;
+    text-shadow:0 0 1px rgba(255,255,255,.45)}
+  .prompt .katex{color:var(--chalk)}
+  .hint{font-size:1.05rem;color:rgba(238,242,238,.5);margin-top:.4rem}
+
+  .steps{margin-top:1.2rem;display:flex;flex-direction:column;gap:.55rem}
+  .step{display:flex;gap:1rem;align-items:flex-start;opacity:0;
+    clip-path:inset(0 100% 0 0);transform:translateY(5px)}
+  .step.on{opacity:1;clip-path:inset(0 -3% 0 0);transform:none;
+    transition:clip-path 1.1s cubic-bezier(.6,0,.3,1),opacity .45s ease,transform .45s ease}
+  .step-label{flex:0 0 auto;font-weight:700;font-size:1.2rem;color:var(--chalk-yellow);
+    transform:rotate(-1.4deg);text-shadow:0 0 2px rgba(246,231,168,.35);min-width:5.6rem;padding-top:.15rem}
+  .step-body{font-size:1.25rem;line-height:1.5;overflow-x:auto;max-width:100%}
+  .step-body .katex{color:var(--chalk);text-shadow:0 0 1px rgba(255,255,255,.4)}
+  .chalkrule{height:8px;margin:.15rem 0 .1rem;background-repeat:repeat-x;background-size:140px 8px;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='8'%3E%3Cpath d='M0 5 Q 20 2 40 5 T 80 5 T 120 5 T 160 5' fill='none' stroke='%23eef2ee' stroke-width='1.4'/%3E%3C/svg%3E")}
+
+  .answer-row{display:flex;align-items:baseline;gap:.9rem;margin-top:1.5rem;flex-wrap:wrap}
+  .ans-label{font-size:1.35rem;color:var(--chalk-yellow);transform:rotate(-1deg)}
+  input.ans{background:transparent;border:none;outline:none;color:var(--chalk);
+    font-family:'Fragment Mono',monospace;font-size:1.05rem;width:11rem;padding:.35rem .2rem;
+    border-bottom:2.5px solid rgba(238,242,238,.55);border-radius:2px}
+  input.ans:focus{border-bottom-color:var(--chalk-yellow)}
+  .unit{font-family:'Fragment Mono',monospace;font-size:.85rem;color:rgba(238,242,238,.6)}
+  .verdict{display:flex;align-items:center;gap:.7rem;min-height:2.4rem;margin-top:.6rem}
+  .verdict svg{width:52px;height:36px;display:none}
+  .verdict svg.show{display:block}
+  .verdict svg path{stroke-dasharray:90;stroke-dashoffset:90}
+  .verdict svg.show path{animation:draw .55s ease forwards}
+  .verdict svg.show path:nth-child(2){animation-delay:.28s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .verdict-msg{font-size:1.25rem}
+
+  .tray{display:flex;align-items:center;gap:14px;padding:10px 18px;height:44px;border-radius:0 0 8px 8px;
+    background:linear-gradient(180deg,#7c4f24,#5d3a19);box-shadow:inset 0 3px 6px rgba(0,0,0,.4)}
+  .chalk-stick{width:52px;height:10px;border-radius:5px;background:linear-gradient(180deg,#fbfbf8,#d9d9d2);
+    transform:rotate(-1.5deg);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+  .eraser{width:86px;height:22px;border-radius:3px;transform:rotate(1deg);
+    background:linear-gradient(180deg,#4a3626 44%,#20272b 44%);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+  .tray .mono{margin-left:auto;font-family:'Fragment Mono',monospace;font-size:.6rem;color:rgba(255,255,255,.45);letter-spacing:.06em}
+
+  .controls{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin:1.6rem 0 0}
+  .btn{font-family:'Caveat',cursive;font-weight:700;font-size:1.3rem;color:var(--chalk);
+    background:transparent;cursor:pointer;padding:.35rem 1.25rem;
+    border:2.5px solid rgba(238,242,238,.75);
+    border-radius:255px 18px 225px 18px/18px 225px 18px 255px;
+    transform:rotate(-.5deg);transition:transform .15s ease,color .15s,border-color .15s}
+  .btn:nth-child(2n){transform:rotate(.6deg)}
+  .btn:hover{color:var(--chalk-yellow);border-color:var(--chalk-yellow);transform:rotate(0) scale(1.04)}
+  .btn.primary{color:#1c1712;background:var(--chalk-yellow);border-color:var(--chalk-yellow)}
+  .btn.primary:hover{background:#fff3c4;color:#1c1712}
+  .btn:disabled{opacity:.35;cursor:default;transform:none}
+
+  .footnote{text-align:center;color:rgba(238,242,238,.35);font-family:'Fragment Mono',monospace;
+    font-size:.62rem;margin-top:2.2rem;letter-spacing:.05em}
+
+  .katex{font-size:1.06em}
+  .wrong-msg{color:var(--chalk-pink)}
+  .right-msg{color:var(--chalk-green)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>The Chalkboard</h1>
+    <p class="sub">practice boards, worked the tutor way — work it on paper first, the steps are your check</p>
+    <div class="tabs">
+      <button class="tab active" data-track="phy">Physics</button>
+      <button class="tab" data-track="sta">Statistics</button>
+    </div>
+  </header>
+
+  <div class="frame">
+    <div class="board">
+      <div class="smudge s1"></div><div class="smudge s2"></div>
+      <div class="board-meta" id="board-id"></div>
+      <div class="prompt" id="prompt"></div>
+      <p class="hint" id="hint"></p>
+      <div class="steps" id="steps"></div>
+      <div class="answer-row">
+        <span class="ans-label">Your answer:</span>
+        <input class="ans" id="answer" inputmode="decimal" autocomplete="off" placeholder="…">
+        <span class="unit" id="unit"></span>
+      </div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+    <div class="tray">
+      <div class="chalk-stick"></div><div class="eraser"></div>
+      <span class="mono">step <span id="stepcount">0/0</span></span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn primary" id="btn-new">New board</button>
+    <button class="btn" id="btn-check">Check my answer</button>
+    <button class="btn" id="btn-step">Show next step</button>
+    <button class="btn" id="btn-all">Full solution</button>
+  </div>
+
+  <p class="footnote">prototype · seeded boards are shareable by number · drops into physics/ or ap-statistics/</p>
+</div>
+
+<script defer src="/assets/vendor/katex/dist/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const $ = s => document.querySelector(s);
+  const BASE = { phy: 911, sta: 353 };
+  const state = { track: 'phy', counters: { phy: 1, sta: 1 }, prob: null, shown: 0, attempts: 0 };
+
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  const ri = (r,a,b)=>a+Math.floor(r()*(b-a+1));
+  const rf = (r,a,b,d)=>{const p=Math.pow(10,d);return Math.round((a+r()*(b-a))*p)/p};
+  const fmt = (x,d)=>Number(x.toFixed(d)).toString();
+
+  function erf(x){const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+0.3275911*x);
+    const y=1-(((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x));
+    return s*y}
+  const Phi = z => 0.5*(1+erf(z/Math.SQRT2));
+
+  function genPhy(seed){
+    const r = mulberry32(seed);
+    if (r() < 0.5){
+      const a = rf(r,2.0,6.0,1), t = rf(r,3.0,8.0,1), x = 0.5*a*t*t;
+      return { id:'PHY', prompt:
+        `A cart starts from rest and rolls with constant acceleration $a=${fmt(a,1)}\\,\\mathrm{m/s^2}$ for $t=${fmt(t,1)}\\,\\mathrm{s}$. How far does it travel?`,
+        hint:'start from the Known row — what is $v_0$?', unit:'m',
+        steps:[
+          {label:'Known', body:`$v_0=0\\quad a=${fmt(a,1)}\\,\\mathrm{m/s^2}\\quad t=${fmt(t,1)}\\,\\mathrm{s}\\qquad\\text{find }x$`},
+          {label:'Equation', body:`$x = v_0 t + \\tfrac{1}{2}at^2$`},
+          {label:'Work', body:`$x = 0 + \\tfrac{1}{2}(${fmt(a,1)})(${fmt(t,1)})^2 = \\tfrac{1}{2}(${fmt(a,1)})(${fmt(t*t,1)}) = ${fmt(x,2)}$`},
+          {label:'Answer', body:`$x \\approx ${fmt(x,2)}\\ \\mathrm{m}$ — 2 sig figs since inputs carry 2`}],
+        answer:{ value:x, tol:0.02 } };
+    }
+    const v0 = ri(r,15,30), a = ri(r,3,8), x = v0*v0/(2*a);
+    return { id:'PHY', prompt:
+      `A car moving at $v_0=${v0}\\,\\mathrm{m/s}$ brakes uniformly at $a=${a}\\,\\mathrm{m/s^2}$ (opposing the motion). What is its stopping distance?`,
+      hint:'vf = 0. Which kinematic equation has no $t$ in it?', unit:'m',
+      steps:[
+        {label:'Known', body:`$v_0=${v0}\\,\\mathrm{m/s}\\quad v_f=0\\quad a=${a}\\,\\mathrm{m/s^2}\\qquad\\text{find }x$`},
+        {label:'Equation', body:`$v_f^2 = v_0^2 + 2ax \\;\\Rightarrow\\; x = \\dfrac{v_0^2}{2a}$`},
+        {label:'Work', body:`$x = \\dfrac{(${v0})^2}{2(${a})} = \\dfrac{${v0*v0}}{${2*a}} = ${fmt(x,2)}$`},
+        {label:'Answer', body:`$x \\approx ${fmt(x,1)}\\ \\mathrm{m}$`}],
+      answer:{ value:x, tol:0.02 } };
+  }
+
+  function genSta(seed){
+    const r = mulberry32(seed);
+    if (r() < 0.5){
+      const mu = ri(r,50,90), sd = ri(r,4,14), n = [16,25,36,49,64][ri(r,0,4)];
+      const z = rf(r,0.8,2.0,2), k = Math.round((mu + z*sd/Math.sqrt(n))*10)/10, p = 1-Phi(z);
+      return { id:'STA', prompt:
+        `Quiz scores have $\\mu=${mu}$ and $\\sigma=${sd}$. For a random sample of $n=${n}$ students, estimate $P(\\bar{x} > ${fmt(k,1)})$.`,
+        hint:'what does the CLT say about the spread of $\\bar{x}$?', unit:'probability',
+        steps:[
+          {label:'Model', body:`$\\bar{x} \\sim \\mathcal{N}\\!\\left(\\mu=\\mu_{\\bar{x}}=${mu},\\ \\sigma_{\\bar{x}}=\\dfrac{\\sigma}{\\sqrt{n}}\\right)$`},
+          {label:'SE', body:`$\\sigma_{\\bar{x}} = \\dfrac{${sd}}{\\sqrt{${n}}} = \\dfrac{${sd}}{${fmt(Math.sqrt(n),2)}} = ${fmt(sd/Math.sqrt(n),3)}$`},
+          {label:'z', body:`$z = \\dfrac{\\bar{x}-\\mu_{\\bar{x}}}{\\sigma_{\\bar{x}}} = \\dfrac{${fmt(k,1)}-${mu}}{${fmt(sd/Math.sqrt(n),3)}} = ${fmt(z,2)}$`},
+          {label:'Answer', body:`$P(\\bar{x} > ${fmt(k,1)}) = 1-\\Phi(${fmt(z,2)}) = ${fmt(p,3)}$`}],
+        answer:{ value:p, tol:0.02 } };
+    }
+    const mu = ri(r,50,90), sd = ri(r,5,15), z = rf(r,0.5,2.5,2), x = Math.round((mu+z*sd)*10)/10, p = Phi(z);
+    return { id:'STA', prompt:
+      `A variable is $\\mathcal{N}(\\mu=${mu},\\ \\sigma=${sd})$. Find $P(X < ${fmt(x,1)})$ for a single randomly chosen value.`,
+      hint:'standardize first, then read $\\Phi$.', unit:'probability',
+      steps:[
+        {label:'Model', body:`$X \\sim \\mathcal{N}(${mu}, ${sd})$ — standardize: $\\displaystyle z=\\dfrac{x-\\mu}{\\sigma}$`},
+        {label:'z', body:`$z = \\dfrac{${fmt(x,1)}-${mu}}{${sd}} = ${fmt(z,2)}$`},
+        {label:'Table', body:`$\\Phi(${fmt(z,2)}) = ${fmt(p,3)}$`},
+        {label:'Answer', body:`$P(X < ${fmt(x,1)}) = ${fmt(p,3)}$`}],
+      answer:{ value:p, tol:0.02 } };
+  }
+
+  const gens = { phy: genPhy, sta: genSta };
+
+  function typeset(el){ window.renderMathInElement && renderMathInElement(el, {delimiters:[
+    {left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false}); }
+
+  function newBoard(){
+    const c = state.counters[state.track];
+    const seed = BASE[state.track] + c*97;
+    state.prob = gens[state.track](seed);
+    state.shown = 0; state.attempts = 0;
+    $('#board-id').textContent = 'BOARD ' + state.prob.id + '-' + String(c).padStart(2,'0') + ' · SEED ' + seed;
+    $('#prompt').innerHTML = state.prob.prompt;
+    $('#hint').innerHTML = state.prob.hint;
+    $('#steps').innerHTML = '';
+    $('#verdict').innerHTML = '';
+    $('#answer').value = ''; $('#answer').disabled = false;
+    $('#unit').textContent = state.prob.answer.unitLabel || state.prob.unit;
+    $('#stepcount').textContent = '0/' + state.prob.steps.length;
+    $('#btn-step').disabled = false; $('#btn-all').disabled = false;
+    typeset($('#prompt')); typeset($('#hint'));
+  }
+
+  function addStep(i){
+    const s = state.prob.steps[i];
+    const div = document.createElement('div');
+    div.className = 'step';
+    div.innerHTML = '<div class="step-label">' + s.label + '</div><div class="step-body">' + s.body + '</div><div class="chalkrule"></div>';
+    $('#steps').appendChild(div);
+    typeset(div);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>div.classList.add('on')));
+    state.shown = i+1;
+    $('#stepcount').textContent = state.shown + '/' + state.prob.steps.length;
+    if (state.shown >= state.prob.steps.length){ $('#btn-step').disabled = true; $('#btn-all').disabled = true; }
+  }
+
+  function checkAnswer(){
+    if (!state.prob || state.answered) return;
+    const v = parseFloat($('#answer').value);
+    const box = $('#verdict');
+    if (isNaN(v)){ box.innerHTML = '<span class="verdict-msg">write something first — even a guess</span>'; return; }
+    state.attempts++;
+    const { value, tol } = state.prob.answer;
+    const ok = Math.abs(v - value) <= (state.track==='phy' ? tol*Math.abs(value) : tol);
+    if (ok){
+      state.answered = true;
+      const msgs = ['Clean work — box it.', 'That\u2019s it. Copy this one as an exemplar.', 'Nailed it \u2014 onto a harder board.'];
+      box.innerHTML = '<svg class="show" viewBox="0 0 52 36"><path d="M6 19 L19 29 L46 5" fill="none" stroke="#cdeab6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        + '<span class="verdict-msg right-msg">' + msgs[Math.floor(Math.random()*msgs.length)] + '</span>';
+      $('#answer').disabled = true;
+    } else {
+      const again = state.attempts >= 2 ? 'one more pass — round only at the end.' : 'check your setup, then compare with the next step.';
+      box.innerHTML = '<svg class="show" viewBox="0 0 52 36"><path d="M10 6 L42 30" fill="none" stroke="#f2b8b0" stroke-width="4.5" stroke-linecap="round"/><path d="M42 6 L10 30" fill="none" stroke="#f2b8b0" stroke-width="4.5" stroke-linecap="round"/></svg>'
+        + '<span class="verdict-msg wrong-msg">Not yet — ' + again + '</span>';
+      if (state.shown < state.prob.steps.length) addStep(state.shown);
+    }
+  }
+
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    state.track = t.dataset.track;
+    newBoard();
+  }));
+  $('#btn-new').addEventListener('click', () => { state.counters[state.track]++; newBoard(); });
+  $('#btn-step').addEventListener('click', () => { if (state.shown < state.prob.steps.length) addStep(state.shown); });
+  $('#btn-all').addEventListener('click', () => {
+    let d = 0;
+    for (let i = state.shown; i < state.prob.steps.length; i++){
+      setTimeout(() => addStep(i), d); d += 700;
+    }
+  });
+  $('#btn-check').addEventListener('click', checkAnswer);
+  $('#answer').addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswer(); });
+
+  function boot(){
+    if (!window.renderMathInElement){ setTimeout(boot, 120); return; }
+    const params = new URLSearchParams(location.search);
+    if (params.get('track') === 'sta'){
+      state.track = 'sta';
+      document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.track === 'sta'));
+    }
+    newBoard();
+    if (params.has('demo')){
+      for (let i = 0; i < state.prob.steps.length; i++) addStep(i);
+      $('#answer').value = state.prob.id === 'STA' ? fmt(state.prob.answer.value,3) : fmt(state.prob.answer.value,2);
+      checkAnswer();
+    }
+  }
+  boot();
+});
+</script>
+</body>
+</html>

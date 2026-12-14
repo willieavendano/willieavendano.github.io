@@ -224,13 +224,13 @@
           "Sketches, calculations, test data, and decisions, dated and in ink. Graded at every milestone."
         ],
         [
-          "One written exam all year",
-          "The midterm. Everything else is judged on what you built and how you documented it."
+          "Individual midterm pitch",
+          "Present your robotic arm design and defend it with calculations and notebook evidence."
         ]
       ],
       "dates": [
         [
-          "Midterm exam",
+          "Midterm pitch",
           "Week of Dec 14"
         ],
         [
@@ -362,7 +362,7 @@
         ],
         [
           "Final investigation due",
-          "Thu Apr 22"
+          "Thu May 6"
         ]
       ],
       "meme": {
@@ -591,114 +591,6 @@
         "top": "I found a pattern, it must mean something",
         "bottom": "p > 0.05, and it was probably the humidity",
         "caption": "Welcome to AP Stats — where South Florida gives you plenty of noisy data to practice on."
-      }
-    },
-    {
-      "slug": "ap-statistics-virtual",
-      "title": "AP Statistics (Virtual)",
-      "eyebrow": "AP · Mathematics · Virtual",
-      "period": "8:30–9:30",
-      "meets": "Mon asynchronous · Wed & Fri live",
-      "pitch": "Same course, same exam, delivered remotely.",
-      "blurb": "The virtual section of AP Statistics. Curriculum, pacing, materials, and the AP Exam are identical to the in-person section — three contact hours a week as one asynchronous Monday plus two live sessions.",
-      "hasMakerspace": false,
-      "software": [
-        {
-          "name": "TI-84",
-          "file": "assets/img/orientation/logos/ti.png"
-        },
-        {
-          "name": "Desmos",
-          "file": "assets/img/orientation/logos/desmos.png"
-        },
-        {
-          "name": "Skew the Script",
-          "file": "assets/img/orientation/logos/skew-the-script.png"
-        },
-        {
-          "name": "AP Classroom",
-          "file": "assets/img/orientation/logos/college-board.png"
-        }
-      ],
-      "materials": [
-        "Pencil or pen"
-      ],
-      "dailyBring": [
-        {
-          "t": "TI-84 graphing calculator",
-          "d": "Every day · every test · the AP exam"
-        },
-        {
-          "t": "3-ring binder or notebook",
-          "d": "Guided notes live here"
-        }
-      ],
-      "units": [
-        [
-          "1",
-          "Exploring One-Variable Data and Collecting Data"
-        ],
-        [
-          "2",
-          "Probability, Random Variables, and Probability Distributions"
-        ],
-        [
-          "3",
-          "Inference for Categorical Data: Proportions"
-        ],
-        [
-          "5",
-          "Regression Analysis"
-        ],
-        [
-          "4",
-          "Inference for Quantitative Data: Means"
-        ]
-      ],
-      "assessments": [
-        [
-          "Unit tests in the Friday live session",
-          "The in-person section tests Thursdays; this section has no Thursday meeting, so every test moves to that week's live Friday."
-        ],
-        [
-          "Monday is asynchronous and it counts",
-          "The week's deck and assigned practice are the Monday assignment. Come to Wednesday with questions from it."
-        ],
-        [
-          "Free-response writing, constantly",
-          "A correct number with no justification earns almost nothing on the AP Exam."
-        ]
-      ],
-      "dates": [
-        [
-          "Unit 1 test",
-          "Fri Oct 2 (live session)"
-        ],
-        [
-          "Semester 1 ends",
-          "Fri Jan 22"
-        ],
-        [
-          "AP Statistics Exam",
-          "Tue May 11, 12:00 PM"
-        ]
-      ],
-      "isAP": true,
-      "isVirtual": true,
-      "meme": {
-        "top": "Camera off, 'my mic isn't working', typing furiously",
-        "bottom": "It's a class of one. I can see you.",
-        "caption": "Virtual does not mean invisible. Live sessions are class; asynchronous Mondays are still work."
-      },
-      "memeImage": {
-        "file": "correlation-not-causation.gif",
-        "alt": "Correlation is not causation",
-        "caption": "Everyone can recite it. Almost nobody applies it to a claim they already believe. That gap is where this course lives."
-      },
-      "meme2": {
-        "top": "I found a pattern, it must mean something",
-        "bottom": "p > 0.05, and it was probably the humidity",
-        "caption": "Welcome to AP Stats — where South Florida gives you plenty of noisy data to practice on, camera on or not."
       }
     },
     {

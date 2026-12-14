@@ -24,3 +24,12 @@ videos/manim/captions/*.draft.srt
 videos/tutorials/out/
 videos/tutorials/narration_cache/
 videos/manim/.render.lock
+
+# Local gradebook records and scratch exports
+/docs/q2-2026/
+/work/
+/output/
+
+# Local video production includes teacher answers and machine settings
+/videos/manim/stats/
+/videos/manim/captions/STAT-*.srt

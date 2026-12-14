@@ -1,130 +1,154 @@
 # Manim pipeline
 
-How Willie renders course-explainer videos with [Manim Community Edition](https://www.manim.community/)
-on his Mac, and how a finished render gets from a `.mp4` on disk to an embedded video on a
-course page. Pairs with `docs/recording-kit.md`, which covers the two live-recorded formats
-(tablet screencasts and phone demos) — this doc covers the third format: fully-animated,
-code-generated scenes.
+How the narrated concept videos for Physics get made: a Python scene file in this folder
+is rendered with [Manim Community Edition](https://www.manim.community/), voiced with
+ElevenLabs, and comes out the other end as an upload-ready `.mp4` plus a caption file.
+There is no editing step — picture, narration, loudness and captions are all produced by
+one command. Pairs with `docs/recording-kit.md`, which covers the two live-recorded
+formats (tablet walkthroughs and phone demos).
 
-## 1. One-time setup
+## 1. Where it runs
 
-**Install Manim.** Preferred path — [`uv`](https://docs.astral.sh/uv/) as an isolated tool
-install, so Manim's dependencies never touch your regular Python environment:
+Rendering happens on the Mac Mini (`lunalabmini`), which holds everything the pipeline
+needs: Manim (`uv tool install manim`), ffmpeg, the three site fonts in `~/Library/Fonts`,
+and the ElevenLabs API key (in `~/.hermes/.env`). The machine you edit on only needs `ssh`
+and `rsync`. `render.sh` copies this folder to `~/render/phy-videos/` on the Mini, renders
+there, and pulls the results back — the API key never leaves the Mini.
 
-```
-uv tool install manim
-```
-
-If `uv` isn't installed, get it with `brew install uv`, or fall back to plain pip:
-
-```
-pip3 install --user manim
-```
-
-**Install ffmpeg**, if you don't already have it (Manim shells out to it to encode video):
-
-```
-brew install ffmpeg
-```
-
-Check both landed:
-
-```
-manim --version
-ffmpeg -version
-```
-
-**If `manim tool install` fails building `pycairo`** with an error mentioning
-`Pkg-config for machine host machine not found`, you're missing `pkg-config` (a build
-dependency of `pycairo`, one of Manim's rendering backends) even if `cairo` itself is
-already installed via Homebrew. Fix:
-
-```
-brew install pkg-config
-```
-
-...then retry `uv tool install manim`. This was the one snag hit setting up this pipeline;
-`cairo` was already present but `pkg-config` wasn't, so `pycairo`'s build system couldn't
-find it.
-
-**No LaTeX required.** Scenes in this folder use Manim's `Text` (Pango-rendered) for every
-label, never `MathTex`/`Tex` — see the comment block at the top of `phy_u0_vectors.py` for
-why. That means you do **not** need MacTeX/BasicTeX to render anything here. If a future
-scene needs real typeset math, that's a deliberate, documented trade-off to make at the
-time — don't install a LaTeX distribution "just in case."
+To set up a different render machine: `brew install ffmpeg cairo pango pkgconf uv`,
+`uv tool install manim`, install Familjen Grotesk, Atkinson Hyperlegible Next and Fragment
+Mono, and export `ELEVENLABS_API_KEY`. No LaTeX — see `eq()` below.
 
 ## 2. Rendering
 
-From this directory (`videos/manim/`):
+From this directory:
 
 ```
-manim -pqh phy_u0_vectors.py VectorComponents
+./render.sh phy_u1_free_fall.py FreeFall            # draft: 720p15, silent, ~1 min, free
+./render.sh phy_u1_free_fall.py FreeFall say        # draft with the macOS robot voice
+./render.sh phy_u1_free_fall.py FreeFall final      # 1080p60 + ElevenLabs narration
 ```
 
-- `-p` opens the finished file in your default player when done.
-- `-qh` = quality **h**igh — 1080p at 60fps. This is the export quality for anything going
-  to YouTube.
-- `VectorComponents` is the Scene class name inside the file — one `.py` file can hold
-  several scenes; name the one you want on the command line.
+Results land in `out/<SceneClass>/`:
 
-**Fast draft preview** while you're iterating on a scene (much quicker to render, visibly
-blockier, fine for checking blocking/timing/typos — never for the final export):
+- the `.mp4` — in `final` mode it is named by video code (`PHY-U1-free-fall.mp4`),
+  loudness-normalized to −16 LUFS, with `PHY-U1-free-fall.srt` captions beside it;
+- `sheet_NN.jpg` contact sheets — 3×3 tiles, one frame every 3 s — for checking layout
+  without scrubbing through video.
+
+`out/`, `media/` and `narration_cache/` are build output and are gitignored.
+
+**Iterate in `draft`.** Draft mode estimates each line's length from its word count and
+spends no ElevenLabs credits. Run `final` once the blocking and script are settled. Voice
+clips are cached by content hash, so re-running `final` on an unchanged script is free;
+editing one line re-voices that line and its two neighbors.
+
+## 3. The narrator
+
+`cushman.py` holds the voice settings. The current narrator is a stock ElevenLabs voice
+("Brian") standing in until Willie's own voice clone exists in the account. To switch
+every video to the clone, create `voice.env` in this folder:
 
 ```
-manim -pql phy_u0_vectors.py VectorComponents
+ELEVEN_VOICE_ID=<voice id from the ElevenLabs voice library>
 ```
 
-`-ql` = quality **l**ow — 480p15. Drop the `-p` too (`manim -ql ...`) if you don't want a
-player window popping open every time, e.g. when rendering in a loop while tweaking code.
+and re-run `final` for each scene. Audition clips of the stock candidates are in
+`out/voice-auditions/`.
 
-**Output location:** Manim writes into `media/` next to the scene file, mirroring the
-quality flag:
+## 4. House style
 
+The target is a blend of three teachers:
+
+- **3Blue1Brown** — one idea per video, and the *picture* makes the argument. An equation
+  appears as a description of something already on screen, never as a starting point.
+- **The Organic Chemistry Tutor** — a concrete worked example with real numbers, every
+  step shown, slowing down exactly where students slip.
+- **Neil deGrasse Tyson** — open with wonder and stakes, talk *to* the viewer, short
+  sentences, a little humor, and a reason this matters beyond the test.
+
+Shape of a video (2½–4 minutes, roughly 400–600 spoken words):
+
+1. **Hook** (≤15 s) — a question or image worth caring about. Miami flavor welcome.
+2. **The one idea**, built visually.
+3. **Worked example** in KDEA, using the same numbers as that week's slide deck so the
+   video and the classroom agree.
+4. **The trap** — the mistake most students make, named and defused.
+5. **One-line recap**, then `self.end_card()`.
+
+On screen: labels, numbers and key phrases only — never the narration transcript (the
+`.srt` carries that). Something should move or change at least every ~5 seconds.
+
+## 5. Writing a scene
+
+Start from an existing `phy_u1_*.py`. The essentials, all from `cushman.py`:
+
+```python
+from cushman import *
+
+class FreeFall(NarratedScene):
+    VIDEO_CODE = "PHY-U1-free-fall"
+    TITLE = "Free Fall"
+    SUBTITLE = "Physics · Unit 1 · Kinematics"
+    SCRIPT = {                       # ordered: beat name -> the words spoken
+        "hook": "Drop a hammer and a feather on the Moon...",
+        "g": "Near Earth's surface, that number is nine point eight...",
+    }
+
+    def construct(self):
+        with self.narrate("hook") as b:          # audio starts here
+            self.play(FadeIn(moon), run_time=b.span(0.3))   # ends 30% into the line
+            b.until(0.7)                                    # hold for the punchline
+            self.play(Indicate(hammer))
+        # leaving the block waits out the rest of the line, then a short breath
+        with self.narrate("g") as b:
+            ...
+        self.end_card()
 ```
-videos/manim/media/videos/phy_u0_vectors/1080p60/VectorComponents.mp4   # from -qh
-videos/manim/media/videos/phy_u0_vectors/480p15/VectorComponents.mp4    # from -ql
-```
 
-`media/` is generated output (partial movie files, cached frames, the final `.mp4`) — treat
-it like a build directory, not a source directory.
+- **`SCRIPT` is spoken text.** Write "nine point eight meters per second squared" and
+  "v final", not "9.8 m/s²" and "v_f" — symbols go on screen, words go to the voice.
+- **Never hardcode a line's length.** Pace with `b.span()`, `b.until()`, `b.remaining`;
+  real audio differs from the draft estimate.
+- **Equations without LaTeX:** `eq("v_f^2 = v_i^2 + 2aΔx")` gives real sub/superscripts
+  in the site's mono face. Text helpers: `mono()`, `body()`, `display()`.
+- **Geometry is computed, not eyeballed** — derive every position from the physics
+  constants at the top of the file so the picture can't disagree with the numbers.
+- **Stay in frame:** keep a 0.4-unit margin; `keep_in_frame()` fixes computed labels.
 
-## 3. Upload (YouTube)
+## 6. Palette
 
-Once you have the final `-qh` render, hand it to Willie's account for upload — follow the
-**Upload workflow (YouTube)** section of `docs/recording-kit.md` exactly (title format,
-description template, Unlisted-by-default visibility). Use the naming-convention slug as
-both the export filename and the video's identity everywhere else.
+| Constant | Hex | Use |
+|----------|-----|-----|
+| `PAPER` | `#F7F7F4` | Scene background |
+| `PAPER_DEEP` | `#EFEFEA` | Subtle panels |
+| `INK` | `#141412` | Primary text, strokes |
+| `INK_SOFT` | `#6E6E68` | Secondary text, reference axes |
+| `LINE` | `#E3E3DE` | Hairline rules, grid |
+| `BLUE` | `#0E406A` | The hero element, title-card band |
+| `PALE_BLUE` | `#BDD4E7` | Soft fills |
+| `C_POS` | `#0E406A` | Position / displacement |
+| `C_VEL` | `#0B7A66` | Velocity |
+| `C_ACC` | `#C8501A` | Acceleration, gravity |
+| `C_HILITE` | `#B8860B` | A momentary "look here" |
 
-This video's code: **`PHY-U0-vectors-components`**.
+The three series colors mean the same thing in every video, and are always paired with a
+text label.
 
-- Suggested export filename: `PHY-U0-vectors-components.mp4` (copy/rename the `-qh` output
-  before uploading — the raw Manim output filename is just the Scene class name).
-- Title: `Physics Unit 0 — Vectors & Components`
-- After upload, copy the video ID from the share URL and drop it into the embed snippet in
-  `docs/recording-kit.md` § **Embed snippet (course READMEs)**, then paste the filled-in
-  `<iframe>` into `physics/README.md` under **Materials → Unit 0**, replacing the
-  HTML-comment placeholder left there for exactly this purpose.
+## 7. Upload (YouTube)
 
-## 4. This folder's scenes
+Follow **Upload workflow (YouTube)** in `docs/recording-kit.md` (title format, description
+template, Unlisted by default). Upload `out/<Scene>/<VIDEO_CODE>.mp4`, add the `.srt` under
+Subtitles, then paste the video id into the embed snippet in the course README's Materials
+section.
 
-| File | Scene class | Video code | Status |
+## 8. Scenes
+
+| File | Scene class | Video code | Serves |
 |------|-------------|------------|--------|
-| `phy_u0_vectors.py` | `VectorComponents` | `PHY-U0-vectors-components` | Scene complete; render/upload pending |
-
-`phy_u0_vectors.py` is also the **template** for every future scene in this pipeline — it's
-commented generously on purpose. Read the module docstring and the per-method comments
-before starting a new scene; the palette constants, the no-LaTeX rule, and the
-`keep_in_frame()` helper are all meant to be reused, not re-derived.
-
-## 5. Palette reference
-
-Every scene should render on the site's light palette, not Manim's default dark theme —
-these constants live at the top of each scene file and mirror `assets/css/site.css`:
-
-| Constant | Hex | CSS token | Use |
-|----------|-----|-----------|-----|
-| `PAPER` | `#F7F7F4` | `--paper` | Scene background |
-| `PAPER_DEEP` | `#EFEFEA` | `--paper-deep` | Subtle panels |
-| `INK` | `#141412` | `--ink` | Primary text, strokes |
-| `INK_SOFT` | `#6E6E68` | `--ink-soft` | Secondary/caption text |
-| `BLUE` | `#0E406A` | `--blue` | Accent — the "hero" element, title card band |
+| `phy_u0_vectors.py` | `VectorComponents` | `PHY-U0-vectors-components` | Unit 0 · Triangles & Vectors |
+| `phy_u1_motion_graphs.py` | `MotionGraphs` | `PHY-U1-motion-graphs` | Unit 1 · Uniform Acceleration |
+| `phy_u1_kinematic_equations.py` | `KinematicEquations` | `PHY-U1-kinematic-equations` | Unit 1 · Uniform Acceleration |
+| `phy_u1_cart_lab.py` | `CartLabPreview` | `PHY-U1-cart-lab-preview` | Unit 1 · Cart Lab |
+| `phy_u1_free_fall.py` | `FreeFall` | `PHY-U1-free-fall` | Unit 1 · Free Fall |
+| `phy_u1_projectile.py` | `ProjectileMotion` | `PHY-U1-projectile-decomposition` | Unit 1 · Projectiles |

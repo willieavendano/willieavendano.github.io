@@ -268,7 +268,10 @@ test('resolvePlan inherits weeks via extends, keeps own events', () => {
 
 test('every configured course resolves and lands on 37 weeks', () => {
   const courses = require('../calendar/courses.json').courses;
-  assert.strictEqual(courses.length, 7);
+  assert.deepStrictEqual(courses.map(c => c.slug).sort(), [
+    'ap-statistics', 'computer-science-math', 'engineering-fundamentals',
+    'intro-to-engineering-design', 'physics', 'principles-of-engineering',
+  ]);
   for (const c of courses) {
     const weeks = lib.buildWeeksForCourse(DAYS, c);
     const { rows, warnings } = lib.applyPlan(weeks, lib.resolvePlan(c, courses));
