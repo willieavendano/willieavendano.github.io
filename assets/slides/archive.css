@@ -1,0 +1,14 @@
+.reveal .slides .lesson {padding:28px 32px; box-sizing:border-box}
+.reveal .lesson .eyebrow {font-size:18px; margin:0 0 16px; letter-spacing:.08em}
+.reveal .lesson h2 {font-size:54px; margin-bottom:24px; line-height:1.1}
+.reveal .lesson .pair {display:grid; grid-template-columns: 1fr 1fr; gap:38px; align-items:center; padding:12px 0 25px; border-top:2px solid var(--pale-blue)}
+.reveal .lesson img {display:block; width:100%; margin:0; background:white; border:1px solid #d8e1e6; border-radius:14px}
+.reveal .lesson .steps p {font-size:31px; line-height:1.32; margin:0; padding:18px 4px}
+.reveal .lesson .steps p+p {border-top:1px solid #bccdd7}
+.reveal .lesson .steps strong {font-size:35px}
+.reveal .lesson .ask {margin:0; padding:14px 22px; line-height:1.25; color:#004d47; background:#d7f4ea; border-left:6px solid #00796b; font-size:28px}
+.reveal .lesson pre {font:24px/1.5 var(--mono); color:var(--blue); background:#e6eff7; padding:18px; margin:12px 0; white-space:pre-wrap}
+.reveal .lesson .steps code {font-size:27px; color:var(--navy)}
+.reveal .lesson .steps .big {font:36px/1.35 Georgia,serif; color:var(--blue)}
+.reveal .lesson ol {margin-top:20px}
+.reveal .lesson ol li {margin-bottom:20px; line-height:1.35}

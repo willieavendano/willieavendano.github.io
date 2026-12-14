@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem Set 1 · AP Computer Science Principles</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>.prob pre{padding:7px;background:white;font:9.5pt/1.3 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.prob{font-size:10.4pt}.prob code{overflow-wrap:anywhere}.work-lines span{height:23px}.sheet .syl-head h1{font-size:24pt}@media print {
+ .sheet .syl-head{padding-bottom:6px;margin-bottom:9px}
+ .sheet .ps-name-row{margin-bottom:10px}
+ .sheet .callout{margin:0 0 10px;padding:8px 11px}
+ .prob{line-height:1.32;padding:9px 12px;margin-bottom:9px}
+ .prob pre{margin:5px 0;line-height:1.21}
+ .prob .p-head{margin-bottom:4px}
+ .prob .work-lines span{height:20px}
+ .page-break ~ .prob .work-lines span{height:24px}
+}</style></head>
+<body class="syllabus">
+<div class="syl-actions"><a class="primary" href="boundary.pdf" download>Download PDF</a><a href="../">← AP Computer Science Principles</a></div>
+<main class="sheet">
+<header class="syl-head"><p class="syl-eyebrow">AP Computer Science Principles · Big Idea 3 · Algorithms and programming</p><h1>Design a revealing test</h1><p class="syl-year">Problem Set 1 · Independent practice</p></header>
+<div class="ps-name-row"><div class="field"><span class="lab">Name</span><span class="rule"></span></div><div class="field short"><span class="lab">Date</span><span class="rule"></span></div></div>
+<div class="callout">The library opens a second desk on days with at least the specified number of visits. Each list entry is a nonnegative whole number. Predict on paper before using the tracer. These are independent practice questions.</div>
+<section class="prob">
+<div class="p-head"><span class="p-n">1</span><span class="p-title">Follow the original procedure</span></div>
+<div>The library sets limit to 25. Trace visits [24, 25, 28, 25]. Record busy after each step. Compare the returned value with the number of days that should qualify.<pre>PROCEDURE busyDays(visits, limit) {
+  busy ← 0
+  FOR EACH v IN visits {
+    IF (v &gt; limit) { busy ← busy + 1 }
+  }
+  RETURN busy
+}</pre></div>
+<div class="work-lines"><span></span><span></span><span></span><span></span></div></section>
+<section class="prob">
+<div class="p-head"><span class="p-n">2</span><span class="p-title">Choose the smallest test</span></div>
+<div>Write a one-entry list that detects the error and a two-entry list that hides it. Predict the original and intended counts for both. Explain why testing only values far from 25 gives weak evidence.</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span></div></section>
+<section class="prob">
+<div class="p-head"><span class="p-n">3</span><span class="p-title">Repair and check</span></div>
+<div>Change one comparison. Give three separate one-entry tests just below, at and just above a new limit of 40. State the expected return values. What should an empty list return?</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span></div></section>
+<div class="page-break"></div><h2>AP Computer Science Principles · Apply the idea</h2>
+<section class="prob">
+<div class="p-head"><span class="p-n">4</span><span class="p-title">Use the parameter</span></div>
+<div>Run the repaired procedure on [20, 25, 30] with limits 25 and 30. A teammate accidentally writes v ≥ 25 inside the procedure. Which call reveals the problem? Include both outputs and explain why.</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span><span></span></div></section>
+<section class="prob">
+<div class="p-head"><span class="p-n">5</span><span class="p-title">Explain the abstraction</span></div>
+<div>Suppose a list contains 180 school days instead of four. Explain how a list and a loop let the same procedure handle the change. Describe what code you would have to maintain if every day had a separate variable and comparison.</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span><span></span></div></section>
+<section class="prob">
+<div class="p-head"><span class="p-n">6</span><span class="p-title">Design a different procedure</span></div>
+<div>Write pseudocode for <code>firstBusy(visits, limit)</code>. Return the position of the first qualifying day, or 0 if none qualify. Use one-based positions. Trace [17, 20, 22] at limit 20 and give a test that checks the no-match case.</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></section>
+</main></body></html>

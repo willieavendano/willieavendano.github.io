@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distance and displacement · AP Physics C: Mechanics</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="/assets/slides/deck.css">
+<link rel="stylesheet" href="/assets/slides/archive.css">
+</head>
+<body><div class="reveal"><div class="slides">
+<section class="cover"><p class="eyebrow">AP Physics C: Mechanics</p><h1>Distance and displacement</h1><p class="kicker-line">Unit 1 · Kinematics</p><div class="rule"></div><p class="meta-line">Willie Avendano · The Cushman School</p></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Two measurements</p>
+<h2>Did the cart travel fifteen meters?</h2>
+<div class="pair"><img src="distance/01.png" alt="v(t) = 8 − 2t • Start at x = 0 m • Follow the first 5 s">
+<div class="steps"><p><strong>Follow the first 5 s</strong></p><p>At 5 s, the cart ends 15 m to the right of its start. The path includes a short trip back.</p></div></div>
+<p class="ask">Would an odometer show 15 m? Explain your prediction before integrating.</p>
+<aside class="notes">A cart leaves the starting line, rolls to the right, and then comes back a little. Five seconds later, it&#x27;s fifteen meters from the start. Would the wheel counter also show fifteen meters? Let&#x27;s find out using one velocity graph.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · A zero is a candidate</p>
+<h2>Locate the turn</h2>
+<div class="pair"><img src="distance/02.png" alt="8 − 2t = 0 • t = 4 s • Check both sides">
+<div class="steps"><p><strong>Check both sides</strong></p><p>v(3) = +2 m/s and v(5) = −2 m/s. The velocity crosses zero at t = 4 s.</p></div></div>
+<p class="ask">Would a graph that only touches zero prove a reversal?</p>
+<aside class="notes">Take right as positive. In meters per second, velocity is eight minus twice the time in seconds. Set that equal to zero. You get four seconds. Just before four, velocity is positive. Just after four, it&#x27;s negative. That sign change is how we know the cart turned around.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Slope gives acceleration</p>
+<h2>Read the slope</h2>
+<div class="pair"><img src="distance/03.png" alt="a(t) = dv/dt • Δv = −10 m/s in 5 s • a = −2 m/s²">
+<div class="steps"><p><strong>a = −2 m/s²</strong></p><p>a = (−2 − 8) / (5 − 0) = −2 m/s². The derivative of 8 − 2t gives the same result.</p></div></div>
+<p class="ask">At the turn the velocity is zero. What is the acceleration there?</p>
+<aside class="notes">The slope of this graph gives acceleration. Differentiate eight minus two t. The constant disappears, and the derivative of negative two t is negative two. You can check that with the graph. Velocity drops ten meters per second in five seconds. The acceleration stays negative, even as the cart changes direction.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Integrate with a starting value</p>
+<h2>Recover the position</h2>
+<div class="pair"><img src="distance/04.png" alt="x(t) − x(0) = ∫₀ᵗ v(u) du • x(t) = 8t − t² • x(4) = 16 m">
+<div class="steps"><p><strong>x(4) = 16 m</strong></p><p>x(t) = x(0) + 8t − t². Here x(0) = 0, so x(4) = 32 − 16 = 16 m.</p></div></div>
+<p class="ask">Differentiate your position function. Does it recover the entire velocity graph?</p>
+<aside class="notes">Now reverse the process. Integrate velocity to recover the change in position. The integral of eight is eight t. The integral of negative two t is negative t squared. Our starting position is zero. At four seconds, thirty two minus sixteen puts us sixteen meters to the right.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Displacement</p>
+<h2>Keep the sign of each area</h2>
+<div class="pair"><img src="distance/05.png" alt="0 to 4 s gives +16 m • 4 to 5 s gives −1 m • Δx = 16 − 1 = 15 m">
+<div class="steps"><p><strong>Δx = 16 − 1 = 15 m</strong></p><p>The first triangle contributes ½(4 s)(8 m/s). The last contributes −½(1 s)(2 m/s).</p></div></div>
+<p class="ask">Check independently using x(5) − x(0). Why does the second triangle subtract?</p>
+<aside class="notes">The first triangle has a base of four seconds and a height of eight meters per second. Half their product is sixteen meters. The small triangle below zero contributes negative one meter. Add those signed areas. That&#x27;s fifteen meters of displacement, exactly what the position formula gives at five seconds.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Distance</p>
+<h2>What would the wheel count?</h2>
+<div class="pair"><img src="distance/06.png" alt="Distance = ∫₀⁵ abs(v) dt • 16 m out, 1 m back • Distance = 17 m">
+<div class="steps"><p><strong>∫₀⁵ |v(t)| dt = 17 m</strong></p><p>Split at 4 s. Add the magnitudes of both integrals. Taking the magnitude of their sum would hide the return leg.</p></div></div>
+<p class="ask">Where would you split the calculation if there were two reversals?</p>
+<aside class="notes">The wheel counts every meter. Integrate the absolute value of velocity by splitting at the turn. The trip out contributes sixteen meters. Coming back adds one more meter to the distance. Seventeen meters traveled, but only fifteen meters of displacement. Taking the absolute value after adding would lose the return trip.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · Your turn</p>
+<h2>Let the cart roll longer</h2>
+<div class="pair"><img src="distance/07.png" alt="v(t) = 8 − 2t • Stop the clock at 6 s • How far in total?">
+<div class="steps"><p><strong>v(t) = 8 − 2t · Stop the clock at 6 s</strong></p><p>Keep v(t) = 8 − 2t. Run the clock for 6 s instead of 5 s.</p></div></div>
+<p class="ask">Sketch the new triangle. Predict displacement and total distance before advancing.</p>
+<aside class="notes">Keep the same motion going until six seconds. Predict both the displacement and the total distance. Sketch the new triangle below the axis, then commit to two numbers.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Physics C: Mechanics · The return leg grows</p>
+<h2>Check the last two seconds</h2>
+<div class="pair"><img src="distance/08.png" alt="½ × 2 s × 4 m/s = 4 m • Δx = 16 − 4 = 12 m • Distance = 20 m">
+<div class="steps"><p><strong>Distance = 20 m</strong></p><p>At 6 s, v = −4 m/s. The return area has magnitude ½(2 s)(4 m/s) = 4 m.</p></div></div>
+<p class="ask">Check that the distance is at least the magnitude of the displacement.</p>
+<aside class="notes">At six seconds the velocity is negative four meters per second. The return triangle now has a base of two seconds and a height of four meters per second. That&#x27;s four meters back. Subtract four from sixteen for twelve meters of displacement. Add four to sixteen for twenty meters traveled.</aside></section>
+<section class="lesson"><p class="eyebrow">AP Physics C: Mechanics · Transfer</p><h2>Try it on a new case</h2><ol><li>Replace the starting coordinate with −3 m and keep the original velocity function.</li><li>Find the final coordinate at 5 s. Explain whether the distance or displacement changes.</li><li>Use the cart model to find two times with the same position but opposite velocity.</li></ol><p class="ask"><a href="../assignments/distance.html">Start Problem Set 1</a> · <a href="../">Return to the course</a></p></section>
+</div></div><script src="/assets/vendor/reveal.js/dist/reveal.js"></script>
+<script src="/assets/vendor/reveal.js/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({hash:true, slideNumber:true, controls:true, progress:true, center:false, width:1280, height:720, margin:0.08,plugins:[RevealNotes]});</script></body></html>

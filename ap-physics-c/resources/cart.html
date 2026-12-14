@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Follow the returning cart · AP Physics C: Mechanics</title>
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/archive-lab.css"></head>
+<body class="syllabus"><main class="sheet lab">
+<header class="syl-head"><a href="../">← AP Physics C: Mechanics</a><h1>Follow the returning cart</h1><p>Unit 1 · Kinematics</p></header>
+<p>The cart starts at the origin. Its velocity in m/s is <strong>v(t) = 8 − 2t</strong>. Move the clock past 4 s. Watch the dot change direction while the distance keeps increasing.</p>
+<label>Elapsed time <span id="clock"></span><input type="range" step="0.1" min="0" max="8" value="5" id="time"></label>
+<svg viewBox="0 0 600 380" role="img" aria-label="Velocity graph with signed areas and a moving cart on a position scale">
+<g font-size="18" fill="#0e406a"><text x="12" y="23">v (m/s)</text><text x="30" y="50">8</text><text x="19" y="255">−8</text><text x="35" y="150">0</text>
+<text x="290" y="173">4</text><text x="531" y="173">8</text><text x="550" y="135">t (s)</text>
+<path d="M60 25V266 M60 145H565 M60 45L540 245" fill="none" stroke="#0e406a" stroke-width="3"/>
+<path id="plus" fill="#008675" opacity=".32"/><path id="minus" fill="#c64333" opacity=".42"/>
+<path id="cursor" stroke="#16466d" stroke-dasharray="6 5" stroke-width="2"/><circle id="velocity" r="7" fill="#0e406a"/>
+<text x="60" y="298">Position (m)</text><path d="M60 330H540" stroke="#0e406a" stroke-width="3"/>
+<text x="55" y="359">0</text><text x="288" y="359">8</text><text x="529" y="359">16</text><circle id="cart" cy="330" r="11" fill="#007569"/></g></svg>
+<output id="reading" aria-live="polite"></output>
+<h2>Check a prediction</h2><p>Find two times with the same position and opposite velocities. How can the cart have zero displacement after 8 seconds? Use the two triangular areas to defend your answer.</p>
+<footer><a href="../slides/distance.html">Illustrated slides</a> · <a href="../assignments/distance.html">Problem Set 1</a></footer>
+</main><script>
+'use strict';
+const el = id => document.getElementById(id);
+function update() {
+  const t = el('time').valueAsNumber, v = 8 - 2*t, x = 8*t - t*t;
+  const positive = Math.min(t,4), a = 60 + 60*positive, u = 60 + 60*t, y = 45 + 25*t;
+  el('clock').textContent = t.toFixed(1) + ' s';
+  el('plus').setAttribute('d', 'M60 145V45L'+a+' '+(45+25*positive)+'V145Z');
+  el('minus').setAttribute('d', t>4 ? 'M300 145L'+u+' '+y+'V145Z' : '');
+  el('cursor').setAttribute('d','M'+u+' 145V'+y);
+  el('velocity').setAttribute('cx',u);
+  el('velocity').setAttribute('cy',y);
+  el('cart').setAttribute('cx',60 + 30*x);
+  const distance = t <= 4 ? x : 32 - x;
+  el('reading').textContent = 'Velocity = '+v.toFixed(1)+' m/s. Displacement = '+x.toFixed(2)+' m. Distance = '+distance.toFixed(2)+' m.';
+}
+el('time').addEventListener('input', update);
+update();
+</script></body></html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where did Friday go? · AP Computer Science A</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="/assets/slides/deck.css">
+<link rel="stylesheet" href="/assets/slides/archive.css">
+</head>
+<body><div class="reveal"><div class="slides">
+<section class="cover"><p class="eyebrow">AP Computer Science A</p><h1>Where did Friday go?</h1><p class="kicker-line">Units 2 and 4 · Iteration and data collections</p><div class="rule"></div><p class="meta-line">Willie Avendano · The Cushman School</p></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · The specification</p>
+<h2>Where did Friday go?</h2>
+<div class="pair"><img src="bounds/01.png" alt="Target = 10 cups • Count days above target • Predict the count">
+<div class="steps"><p><strong>Predict the count</strong></p><p>Count the days with sales strictly above 10. Tuesday and Friday qualify. Our method reports one.</p></div></div>
+<p class="ask">Which two entries are most useful for checking the comparison and the loop boundary?</p>
+<aside class="notes">Our lemonade stand sold eight, twelve, ten, nine, and fourteen cups. Count the days we sold strictly more than ten cups. Tuesday and Friday both qualify. But our Java method reports just one day. Let&#x27;s find the first place where the program and our prediction disagree.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Size and last index</p>
+<h2>Separate size from index</h2>
+<div class="pair"><img src="bounds/02.png" alt="sales.size() = 5 • First index = 0 • Last index = 4">
+<div class="steps"><p><strong>Last index = 4</strong></p><p>There are five entries. Indices start at zero. Friday is sales.get(4).</p></div></div>
+<p class="ask">What happens if you try sales.get(sales.size())?</p>
+<aside class="notes">This is an array list of integers. Size tells us how many entries we have. The index tells us where one entry lives. Start counting positions at zero. Friday&#x27;s fourteen cups are at index four, even though Friday is the fifth entry.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Substitute a number</p>
+<h2>Trace the faulty guard</h2>
+<div class="pair"><img src="bounds/03.png" alt="i starts at 0 • i &lt; sales.size() − 1 • i &lt; 4">
+<div class="steps"><p><strong>i &lt; 4</strong></p><pre>for (int i = 0;
+     i &lt; sales.size() - 1;
+     i++) {
+    // read sales.get(i)
+}</pre></div></div>
+<p class="ask">Write every index that enters the loop. Circle the first valid index it skips.</p>
+<aside class="notes">The loop starts at zero, adds one each time, and continues while i is less than the size minus one. Substitute five for the size. The guard becomes i less than four. Which indices will reach the body? Write them down before tracing the sales.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Trace the running count</p>
+<h2>Find the first missed value</h2>
+<div class="pair"><img src="bounds/04.png" alt="Indices visited • 0, 1, 2, 3 • Counts • 0, 1, 1, 1 • Index 4 never runs">
+<div class="steps"><p><strong>Index 4 never runs</strong></p><p>The method sees 8, 12, 10 and 9. Only 12 exceeds 10. The guard fails before reading 14.</p></div></div>
+<p class="ask">Could changing the comparison to ≥ make this test appear to pass for the wrong reason?</p>
+<aside class="notes">Eight leaves the count at zero. Twelve raises it to one. Ten equals the target, so it doesn&#x27;t count. Nine changes nothing. Now i is four. Four is less than four is false. The loop exits before it ever reads Friday. The comparison inside the loop was fine.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Fix the guard</p>
+<h2>Repair one comparison</h2>
+<div class="pair"><img src="bounds/05.png" alt="i &lt; sales.size() • sales.get(i) &gt; target • Count = 2">
+<div class="steps"><p><strong>Count = 2</strong></p><pre>for (int i = 0;
+     i &lt; sales.size(); i++) {
+  if (sales.get(i) &gt; target) {
+    count++;
+  }
+}</pre></div></div>
+<p class="ask">State separately why index 4 is visited and why index 5 is safe.</p>
+<aside class="notes">Remove the subtraction from the loop guard. Now four is less than five, so we read fourteen and add one. When i becomes five, the guard fails. The loop stops before an invalid access. Keep the strict greater than sign inside the loop. That expresses our sales rule.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Your turn</p>
+<h2>Trace before you run</h2>
+<div class="pair"><img src="bounds/06.png" alt="Target = 10 • Sales = [10, 11] • Which result changes?">
+<div class="steps"><p><strong>Target = 10 · Sales = [10, 11]</strong></p><p>Trace both loops with sales [10, 11] and target 10. Start count at zero each time.</p></div></div>
+<p class="ask">Write both return values and a smaller list that would still expose the bug.</p>
+<aside class="notes">Try a new list containing ten and eleven, with the same target of ten. What does the original loop return? What does the repaired loop return? Trace both versions before you run either one.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · Choose a small test</p>
+<h2>Test the edges</h2>
+<div class="pair"><img src="bounds/07.png" alt="[10, 11] → 0 vs. 1 • [11] → 0 vs. 1 • [ ] → 0 for both">
+<div class="steps"><p><strong>[ ] → 0 for both</strong></p><p>A final qualifying entry exposes the skipped read. Empty input is useful but cannot distinguish these versions.</p></div></div>
+<p class="ask">Why does [11, 10] give the correct output even in the faulty version?</p>
+<aside class="notes">The original reads only ten and returns zero. The repair also reads eleven, so it returns one. A single eleven is an even smaller test that catches the bug. An empty list should return zero in both versions. Passing that one test alone would have missed the problem.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science A · A fresh bound for every row</p>
+<h2>Walk a grid by row</h2>
+<div class="pair"><img src="bounds/08.png" alt="row &lt; week.length • col &lt; week[row].length • Count each cell once">
+<div class="steps"><p><strong>Count each cell once</strong></p><pre>for (int r = 0;
+     r &lt; week.length; r++) {
+  for (int c = 0;
+       c &lt; week[r].length; c++) {
+    // use week[r][c]
+  }
+}</pre></div></div>
+<p class="ask">If the second row is empty, which guard prevents an invalid access?</p>
+<aside class="notes">Suppose each row now represents a stand. In a two dimensional Java array, use length for the number of rows. For each row, use that row&#x27;s length for the columns. Reset the column index to zero each time. Point to the last cell in each row and explain why your loop reaches it.</aside></section>
+<section class="lesson"><p class="eyebrow">AP Computer Science A · Transfer</p><h2>Try it on a new case</h2><ol><li>Read the Java starter before running it. Locate the faulty guard.</li><li>Predict which tests will fail. Make a one-line repair and rerun the same tests.</li><li>Add a case with an empty row. Explain why each row needs its own limit.</li></ol><p class="ask"><a href="../assignments/bounds.html">Start Problem Set 1</a> · <a href="../">Return to the course</a></p></section>
+</div></div><script src="/assets/vendor/reveal.js/dist/reveal.js"></script>
+<script src="/assets/vendor/reveal.js/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({hash:true, slideNumber:true, controls:true, progress:true, center:false, width:1280, height:720, margin:0.08,plugins:[RevealNotes]});</script></body></html>

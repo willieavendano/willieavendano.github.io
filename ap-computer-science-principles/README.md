@@ -2,28 +2,40 @@
 
 **Tag:** AP · Computer Science &nbsp;|&nbsp; **Teacher:** Willie Avendano &nbsp;|&nbsp; [wavendano@cushmanschool.org](mailto:wavendano@cushmanschool.org)
 
-> **Note:** This course was previously taught. Materials are archived here for reference.
+> Previously taught at Cushman · Independent study archive · 2026–27 reference
 
----
+## Which input exposes the bug?
 
-## Overview
+**Big Idea 3 · Algorithms and programming** · Allow 30–40 minutes.
 
-Broad introduction to computer science concepts including algorithms, the internet, data, and societal impacts. Emphasizes creative problem-solving and the Explore and Create performance tasks required for the AP exam.
+A staffing procedure works on the first test but misses a busy day. Design a test that reveals the error, trace the count and explain why the repair works.
 
-## Big Ideas
+1. [Open the illustrated slides](slides/boundary.html) · [Slides PDF](slides/boundary.pdf)
+2. [Work through Problem Set 1](assignments/boundary.html) · [Printable PDF](assignments/boundary.pdf)
+3. [Read the narrated walkthrough](resources/boundary.html) to check your reasoning.
 
-1. Creative Development
-2. Data
-3. Algorithms and Programming
-4. Computer Systems and Networks
-5. Impact of Computing
+Use the [interactive procedure tracer](resources/tracer.html) after predicting the outputs on paper. Compare a strict rule with an inclusive rule on your own data.
 
-## Resources
+## 2026–27 course map
 
-- [College Board AP CSP](https://apstudents.collegeboard.org/courses/ap-computer-science-principles)
-- [Code.org AP CSP](https://code.org/educate/csp)
-- [Scratch](https://scratch.mit.edu/) — introductory creative programming
+| Big idea | Topic | Multiple-choice weight |
+|---|---|---|
+| 1 | Creative development | 10–13% |
+| 2 | Data | 17–22% |
+| 3 | Algorithms and programming | 30–35% |
+| 4 | Computer systems and networks | 11–15% |
+| 5 | Impact of computing | 21–26% |
 
----
+**May 2027 exam.** The 70 multiple-choice questions take 120 minutes and count for 70%. The other 30% combines the Create performance task with two written-response questions containing four prompts. Nine in-class hours are provided to prepare the program, video and Personalized Project Reference. The written responses take 60 minutes on exam day.
 
-_Last updated: 2026-05-19_
+### Looking ahead to 2027–28
+
+The [College Board redesign preview](https://apcentral.collegeboard.org/courses/ap-computer-science-principles/redesign) describes four core units, an optional fifth and an AI Create Project for the following school year. The final course description is expected in spring 2027. Use the five big ideas above for May 2027 preparation.
+
+## Official references and practice
+
+- [College Board course framework](https://apcentral.collegeboard.org/courses/ap-computer-science-principles) · [Course and Exam Description, effective fall 2023](https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf)
+- [Exam format and sample questions](https://apcentral.collegeboard.org/courses/ap-computer-science-principles/exam)
+- [Code.org CS Principles](https://code.org/educate/csp) · [Scratch](https://scratch.mit.edu/)
+
+_Last reviewed December 14, 2026_

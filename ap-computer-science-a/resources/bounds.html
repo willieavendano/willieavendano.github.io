@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where did Friday go? · Walkthrough</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/archive-lab.css">
+</head>
+<body class="syllabus"><main class="sheet lab">
+<header class="syl-head"><a href="../">← AP Computer Science A</a><h1>Where did Friday go?</h1><p>Illustrated transcript · Units 2 and 4 · Iteration and data collections</p></header><section><h2>0:00 · Where did Friday go?</h2>
+<img src="../slides/bounds/01.png" style="width:100%;max-width:26rem" alt="Target = 10 cups • Count days above target • Predict the count">
+<p>Our lemonade stand sold eight, twelve, ten, nine, and fourteen cups. Count the days we sold strictly more than ten cups. Tuesday and Friday both qualify. But our Java method reports just one day. Let&#x27;s find the first place where the program and our prediction disagree.</p></section><section><h2>0:18 · Separate size from index</h2>
+<img src="../slides/bounds/02.png" style="width:100%;max-width:26rem" alt="sales.size() = 5 • First index = 0 • Last index = 4">
+<p>This is an array list of integers. Size tells us how many entries we have. The index tells us where one entry lives. Start counting positions at zero. Friday&#x27;s fourteen cups are at index four, even though Friday is the fifth entry.</p></section><section><h2>0:34 · Trace the faulty guard</h2>
+<img src="../slides/bounds/03.png" style="width:100%;max-width:26rem" alt="i starts at 0 • i &lt; sales.size() − 1 • i &lt; 4">
+<p>The loop starts at zero, adds one each time, and continues while i is less than the size minus one. Substitute five for the size. The guard becomes i less than four. Which indices will reach the body? Write them down before tracing the sales.</p></section><section><h2>0:51 · Find the first missed value</h2>
+<img src="../slides/bounds/04.png" style="width:100%;max-width:26rem" alt="Indices visited • 0, 1, 2, 3 • Counts • 0, 1, 1, 1 • Index 4 never runs">
+<p>Eight leaves the count at zero. Twelve raises it to one. Ten equals the target, so it doesn&#x27;t count. Nine changes nothing. Now i is four. Four is less than four is false. The loop exits before it ever reads Friday. The comparison inside the loop was fine.</p></section><section><h2>1:10 · Repair one comparison</h2>
+<img src="../slides/bounds/05.png" style="width:100%;max-width:26rem" alt="i &lt; sales.size() • sales.get(i) &gt; target • Count = 2">
+<p>Remove the subtraction from the loop guard. Now four is less than five, so we read fourteen and add one. When i becomes five, the guard fails. The loop stops before an invalid access. Keep the strict greater than sign inside the loop. That expresses our sales rule.</p></section><section><h2>1:28 · Trace before you run</h2>
+<img src="../slides/bounds/06.png" style="width:100%;max-width:26rem" alt="Target = 10 • Sales = [10, 11] • Which result changes?">
+<p>Try a new list containing ten and eleven, with the same target of ten. What does the original loop return? What does the repaired loop return? Trace both versions before you run either one.</p></section><section><h2>1:44 · Test the edges</h2>
+<img src="../slides/bounds/07.png" style="width:100%;max-width:26rem" alt="[10, 11] → 0 vs. 1 • [11] → 0 vs. 1 • [ ] → 0 for both">
+<p>The original reads only ten and returns zero. The repair also reads eleven, so it returns one. A single eleven is an even smaller test that catches the bug. An empty list should return zero in both versions. Passing that one test alone would have missed the problem.</p></section><section><h2>2:03 · Walk a grid by row</h2>
+<img src="../slides/bounds/08.png" style="width:100%;max-width:26rem" alt="row &lt; week.length • col &lt; week[row].length • Count each cell once">
+<p>Suppose each row now represents a stand. In a two dimensional Java array, use length for the number of rows. For each row, use that row&#x27;s length for the columns. Reset the column index to zero each time. Point to the last cell in each row and explain why your loop reaches it.</p></section><footer><a href="../assignments/bounds.html">Open Problem Set 1</a></footer></main></body></html>

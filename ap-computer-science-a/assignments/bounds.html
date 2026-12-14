@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem Set 1 · AP Computer Science A</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/handout.css">
+<style>.prob pre{padding:7px;background:white;font:9.5pt/1.3 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.prob{font-size:10.4pt}.prob code{overflow-wrap:anywhere}.work-lines span{height:23px}.sheet .syl-head h1{font-size:24pt}@media print {
+ .sheet .syl-head{padding-bottom:6px;margin-bottom:9px}
+ .sheet .ps-name-row{margin-bottom:10px}
+ .sheet .callout{margin:0 0 10px;padding:8px 11px}
+ .prob{line-height:1.32;padding:9px 12px;margin-bottom:9px}
+ .prob pre{margin:5px 0;line-height:1.21}
+ .prob .p-head{margin-bottom:4px}
+ .prob .work-lines span{height:20px}
+ .page-break ~ .prob .work-lines span{height:24px}
+}</style></head>
+<body class="syllabus">
+<div class="syl-actions"><a class="primary" href="bounds.pdf" download>Download PDF</a><a href="../">← AP Computer Science A</a></div>
+<main class="sheet">
+<header class="syl-head"><p class="syl-eyebrow">AP Computer Science A · Units 2 and 4 · Iteration and data collections</p><h1>Loop bounds and data collections</h1><p class="syl-year">Problem Set 1 · Independent practice</p></header>
+<div class="ps-name-row"><div class="field"><span class="lab">Name</span><span class="rule"></span></div><div class="field short"><span class="lab">Date</span><span class="rule"></span></div></div>
+<div class="callout">Predict before compiling. Use non-null lists of integers and non-null rows. A sale qualifies only when it strictly exceeds the target. Use SalesAudit.java for problems 4–6.</div>
+<section class="prob">
+<div class="p-head"><span class="p-n">1</span><span class="p-title">Trace a different week</span></div>
+<div>For <b>sales = [12, 7, 10, 14]</b> and <b>target = 10</b>, trace the code below. Record i, the entry and the running count after each visit. What does the method return? Which index is first skipped?<pre>int count = 0;
+for (int i = 0; i &lt; sales.size() - 1; i++) {
+    if (sales.get(i) &gt; target) count++;
+}
+return count;</pre></div>
+<div class="work-lines"><span></span><span></span><span></span><span></span></div></section>
+<section class="prob">
+<div class="p-head"><span class="p-n">2</span><span class="p-title">Repair the loop</span></div>
+<div>Replace just the guard. Explain why your loop reads the last entry once, and why it never reads beyond the list. What goes wrong if you use i ≤ sales.size()?</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span></div></section>
+<section class="prob">
+<div class="p-head"><span class="p-n">3</span><span class="p-title">Find a misleading pass</span></div>
+<div>Give a two-entry list where the faulty and repaired methods agree and a one-entry list where they disagree. For both, show the two outputs at target 10. Explain what controls the difference.</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span></div></section>
+<div class="page-break"></div><h2>AP Computer Science A · Apply the idea</h2>
+<section class="prob">
+<div class="p-head"><span class="p-n">4</span><span class="p-title">Write a second implementation</span></div>
+<div>Write <code>public static int countAboveEach(ArrayList&lt;Integer&gt; sales, int target)</code> using an enhanced for loop. Do not change the list. Check your method on an empty list and on [5, 10, 11, 11] at target 10.</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span><span></span><span></span></div></section>
+<section class="prob">
+<div class="p-head"><span class="p-n">5</span><span class="p-title">Visit rows of different lengths</span></div>
+<div>Complete <code>countGrid(int[][] week, int target)</code>. Count each qualifying cell once. Use each row’s own length. Trace <code>{{7, 12}, {}, {13, 10, 15}}</code> at target 10, including the count after each row. Run <code>java SalesAudit grid</code> after compiling.</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></section>
+<section class="prob">
+<div class="p-head"><span class="p-n">6</span><span class="p-title">Test a tempting shortcut</span></div>
+<div>A teammate uses week[0].length for every row. Give a grid that produces an exception and another that silently undercounts. Explain which index causes each problem.</div>
+<div class="work-lines"><span></span><span></span><span></span><span></span></div></section>
+</main></body></html>

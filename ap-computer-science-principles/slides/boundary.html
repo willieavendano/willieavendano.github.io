@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which input exposes the bug? · AP Computer Science Principles</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="/assets/slides/deck.css">
+<link rel="stylesheet" href="/assets/slides/archive.css">
+</head>
+<body><div class="reveal"><div class="slides">
+<section class="cover"><p class="eyebrow">AP Computer Science Principles</p><h1>Which input exposes the bug?</h1><p class="kicker-line">Big Idea 3 · Algorithms and programming</p><div class="rule"></div><p class="meta-line">Willie Avendano · The Cushman School</p></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · Define the rule</p>
+<h2>Which input exposes the bug?</h2>
+<div class="pair"><img src="boundary/01.png" alt="A busy day means 10 or more • Input • cups sold per day • Output • number of busy days">
+<div class="steps"><p><strong>Output • number of busy days</strong></p><p>The club needs another volunteer whenever sales reach at least 10 cups. Return the number of qualifying days.</p></div></div>
+<p class="ask">Which word in the specification decides what happens at exactly 10?</p>
+<aside class="notes">Imagine a school club that needs extra help on busy days. A day is busy when the stand sells ten or more cups. We want a procedure that counts busy days. Before looking at the code, decide what should happen on a day with exactly ten sales.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · Read the procedure</p>
+<h2>Trace one item at a time</h2>
+<div class="pair"><img src="boundary/02.png" alt="busy ← 0 • FOR EACH cups IN sales • IF cups &gt; limit">
+<div class="steps"><p><strong>IF cups &gt; limit</strong></p><p>The procedure starts busy at zero, visits each item once and increments when cups &gt; limit. It returns the count after the loop.</p></div></div>
+<p class="ask">Identify the input list, parameter, decision and returned value. Where is the possible mistake?</p>
+<aside class="notes">The procedure takes a list of sales and a limit. Start the count at zero. For each value, the code adds one if the value is greater than the limit. After the loop, it returns the count. Let&#x27;s see whether those steps match what the club asked for.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · An uninformative pass</p>
+<h2>A passing test can hide a bug</h2>
+<div class="pair"><img src="boundary/03.png" alt="sales = [9, 11] • limit = 10 • Expected 1 • got 1">
+<div class="steps"><p><strong>Expected 1 • got 1</strong></p><p>At limit 10, the list [9, 11] gives one busy day. Both &gt; and ≥ accept 11 and reject 9.</p></div></div>
+<p class="ask">Which relationship between an input and the limit is still untested?</p>
+<aside class="notes">Try nine and eleven. Nine is below ten. Eleven is above ten. We expect one busy day, and the code returns one. Good news, but we have not tested where the rule changes. A test can pass even when the procedure is wrong.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · Your turn</p>
+<h2>Pick a revealing test</h2>
+<div class="pair"><img src="boundary/04.png" alt="A = [8, 12] • B = [10]    C = [11] • Which test fails?">
+<div class="steps"><p><strong>A = [8, 12] · B = [10]    C = [11]</strong></p><p>Choose one list that would make the faulty procedure and the stated rule disagree. Keep the limit at 10.</p></div></div>
+<p class="ask">Give the expected output, the observed output and the reason for their difference.</p>
+<aside class="notes">The limit is still ten. Choose one test that will expose the error. Would you use eight and twelve, a single ten, or a single eleven? Say what you expect, and what the original code will actually return.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · Equality is decisive</p>
+<h2>Compare the boundary values</h2>
+<div class="pair"><img src="boundary/05.png" alt="10 &gt; 10 is false • 10 ≥ 10 is true • Use cups ≥ limit">
+<div class="steps"><p><strong>Use cups ≥ limit</strong></p><p>The single input 10 is enough. The old comparison skips it. The corrected comparison increments busy.</p></div></div>
+<p class="ask">Which two cases should still behave as before after this edit?</p>
+<aside class="notes">Choose the single ten. The club expects one busy day. The old code returns zero, because ten is not greater than ten. Change the comparison to greater than or equal to. Now the exact boundary counts. The other two tests pass with either comparison.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · Trace each update</p>
+<h2>Explain what changed</h2>
+<div class="pair"><img src="boundary/06.png" alt="List • [9, 10, 11] • Old counts • 0, 0, 1 • New counts • 0, 1, 2">
+<div class="steps"><p><strong>New counts • 0, 1, 2</strong></p><p>The first difference appears at the second item. The two traces stay one apart when both count 11.</p></div></div>
+<p class="ask">How much would the totals differ if the list included three entries equal to the limit?</p>
+<aside class="notes">Trace nine, ten, and eleven in order. Before the repair, our running counts are zero, zero, one. After the repair, they are zero, one, two. The first difference appears at ten. That is stronger evidence than simply saying the program works now.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · A parameter changes behavior</p>
+<h2>Change the rule without rewriting</h2>
+<div class="pair"><img src="boundary/07.png" alt="busyDays([9, 10, 11], 10) • busyDays([9, 10, 11], 11) • Same steps, new limit">
+<div class="steps"><p><strong>Same steps, new limit</strong></p><p>Reuse [9, 10, 11]. At limit 10 the result is 2. At limit 11 the result is 1.</p></div></div>
+<p class="ask">Which call exposes a procedure that always compares against 10?</p>
+<aside class="notes">The limit is a parameter. Pass ten and you get two busy days. Pass eleven with the same list and you get one. A parameter lets us reuse the procedure for a different staffing policy. If the code secretly compared every value with ten, this second call would catch it.</aside></section>
+<section class="lesson">
+<p class="eyebrow">AP Computer Science Principles · Build a test family</p>
+<h2>Design your own test</h2>
+<div class="pair"><img src="boundary/08.png" alt="New limit = 20 • Try 19, 20 and 21 separately • Expect 0, 1 and 1">
+<div class="steps"><p><strong>Expect 0, 1 and 1</strong></p><p>Use separate calls just below, exactly at and just above the threshold. One combined result could mask two errors.</p></div></div>
+<p class="ask">What additional test would reveal a count that starts at 1?</p>
+<aside class="notes">For a new limit of twenty, use three separate calls. Try a single nineteen, a single twenty, then a single twenty one. Expect zero, one, and one. Write your predictions before you run the procedure. Then name the specific mistake each failed test would reveal.</aside></section>
+<section class="lesson"><p class="eyebrow">AP Computer Science Principles · Transfer</p><h2>Try it on a new case</h2><ol><li>Choose your own staffing threshold and write three tests with expected results.</li><li>Run each through the procedure tracer. Find the first update that differs.</li><li>Explain how using a list and a parameter lets the same procedure handle a new club.</li></ol><p class="ask"><a href="../assignments/boundary.html">Start Problem Set 1</a> · <a href="../">Return to the course</a></p></section>
+</div></div><script src="/assets/vendor/reveal.js/dist/reveal.js"></script>
+<script src="/assets/vendor/reveal.js/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({hash:true, slideNumber:true, controls:true, progress:true, center:false, width:1280, height:720, margin:0.08,plugins:[RevealNotes]});</script></body></html>

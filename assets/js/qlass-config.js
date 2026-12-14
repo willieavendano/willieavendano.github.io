@@ -12,7 +12,7 @@ window.QLASS = {
     'principles-of-engineering':      { name: 'Principles of Engineering',      tag: 'PLTW · Engineering',     classUrl: null },
     'computer-science-math':          { name: 'Computer Science Math',          tag: 'Computer Science',       classUrl: null },
     'ap-research':                    { name: 'AP Research',                    tag: 'AP Capstone',            classUrl: null },
-    'ap-physics-c':                   { name: 'AP Physics C',                   tag: 'AP · Science',           classUrl: null },
+    'ap-physics-c':                   { name: 'AP Physics C: Mechanics',        tag: 'AP · Science',           classUrl: null },
     'ap-computer-science-principles': { name: 'AP Computer Science Principles', tag: 'AP · Computer Science',  classUrl: null },
     'ap-computer-science-a':          { name: 'AP Computer Science A',          tag: 'AP · Computer Science',  classUrl: null }
   }

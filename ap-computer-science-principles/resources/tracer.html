@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace the staffing rule · AP Computer Science Principles</title>
+<link rel="stylesheet" href="/assets/css/syllabus.css">
+<link rel="stylesheet" href="/assets/css/archive-lab.css"></head>
+<body class="syllabus"><main class="sheet lab">
+<header class="syl-head"><a href="../">← AP Computer Science Principles</a><h1>Trace the staffing rule</h1><p>Big Idea 3 · Algorithms and programming</p></header>
+<p>A day counts as busy when sales reach or exceed the limit. Predict the result of each rule before you run the trace.</p>
+<pre>busy ← 0
+FOR EACH cups IN sales
+{
+  IF (cups ≥ limit)
+  {
+    busy ← busy + 1
+  }
+}
+RETURN busy</pre>
+<form id="trace"><label>Daily sales, separated by commas<input id="sales" value="9, 10, 11" aria-describedby="hint"></label>
+<label>Limit<input type="number" required min="0" max="9999" id="limit" value="10"></label>
+<button>Run trace</button></form>
+<p id="hint">Use up to 30 whole numbers from 0 to 9999. Leave sales blank to test an empty list.</p>
+<output id="summary" aria-live="polite"></output>
+<table><thead><tr><th>Day</th><th>Cups</th><th>Count (&gt;)</th><th>Count (≥)</th></tr></thead><tbody id="steps"></tbody></table>
+<h2>Try another policy</h2><p>Change only the limit to 11. Where do the running counts first differ? Find a list where the two rules agree, then change just one entry to expose the bug.</p>
+<footer><a href="../slides/boundary.html">Illustrated slides</a> · <a href="../assignments/boundary.html">Problem Set 1</a></footer>
+</main><script>
+'use strict';
+const el = id => document.getElementById(id);
+function run(event) {
+  event?.preventDefault();
+  const raw = el('sales').value.trim();
+  const values = raw ? raw.split(',').map(v => v.trim()) : [];
+  const limit = el('limit').valueAsNumber;
+  const table = el('steps');
+  table.replaceChildren();
+  if (values.length > 30 || values.some(v => !/^\d{1,4}$/.test(v))) {
+    el('summary').textContent = 'Check your list. Enter whole numbers separated by commas.';
+    return;
+  }
+  let old = 0, revised = 0;
+  values.map(Number).forEach((cups, i) => {
+    if (cups > limit) old++;
+    if (cups >= limit) revised++;
+    const row = table.insertRow();
+    if (cups === limit) row.className = 'changed';
+    for (const value of [i + 1, cups, old, revised]) row.insertCell().textContent = value;
+  });
+  el('summary').textContent = 'Strict count = ' + old + '. Inclusive count = ' + revised + '. Days exactly at the limit = ' + (revised - old) + '.';
+}
+el('trace').addEventListener('submit', run);
+run();
+</script></body></html>
