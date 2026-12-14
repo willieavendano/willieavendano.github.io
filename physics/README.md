@@ -53,23 +53,41 @@ Unit tests fall on the Thursday closing each unit (Unit 7's assessment is its in
   - [Problem Set 2 — The Protocol](/physics/assignments/ps2-the-protocol.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/ps2-the-protocol.pdf)
 - [Workshop III — Triangles & Vectors (slides)](/physics/slides/u0-w3-triangles-vectors.html)
   - [Problem Set 3 — Triangles & Vectors](/physics/assignments/ps3-triangles-vectors.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/ps3-triangles-vectors.pdf)
+  - <details>
+      <summary style="cursor:pointer">Watch <strong>Vectors &amp; Components</strong> (2:06)</summary>
+      <iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/DErwwpR5Tok"
+        title="Vectors &amp; Components" style="display:block;aspect-ratio:16/9;width:100%;height:auto;border:0;margin:0.5rem 0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <a href="https://youtu.be/DErwwpR5Tok">Watch on YouTube</a>
+    </details>
 - [Study Guide — The Physicist's Toolkit](/physics/assignments/sg-u0-toolbox.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/sg-u0-toolbox.pdf) — Skills Check review: Sections 1–3 in class Thu 9/10, Section 4 for homework; due at the check Mon 9/14
 - [How to Build a Cheat Sheet](/physics/resources/cheat-sheet-guide.html) &nbsp;·&nbsp; [Download PDF](/physics/resources/cheat-sheet-guide.pdf) — the 4×6 card rules, the build ritual, Unit 0 checklist, and an example card
-- Video: _Vectors & Components_ (PHY-U0-vectors-components — rendering/upload pending)
-  <!-- after upload: <iframe width="560" height="315" src="https://www.youtube.com/embed/YOUTUBE_ID"
-    title="PHY-U0-vectors-components" style="aspect-ratio:16/9;width:100%;height:auto;max-width:800px;"
-    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;
-    picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen></iframe> -->
 
 ### Unit 1 — Kinematics
 
 - [Week 1 — Motion & Graphs (slides)](/physics/slides/u1-w1-motion-and-graphs.html)
   - [Problem Set 4 — Motion & Graphs](/physics/assignments/ps4-motion-and-graphs.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/ps4-motion-and-graphs.pdf)
+  - <details>
+      <summary style="cursor:pointer">Watch <strong>Motion Graphs</strong> (3:09)</summary>
+      <iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/aaw7_4FkaPM"
+        title="Motion Graphs" style="display:block;aspect-ratio:16/9;width:100%;height:auto;border:0;margin:0.5rem 0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <a href="https://youtu.be/aaw7_4FkaPM">Watch on YouTube</a>
+    </details>
 - [Week 2 — Uniform Acceleration (slides)](/physics/slides/u1-w2-uniform-acceleration.html)
   - [Problem Set 5 — Uniform Acceleration](/physics/assignments/ps5-uniform-acceleration.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/ps5-uniform-acceleration.pdf)
   - [Problem Set 5 — Version 2 (Honors)](/physics/assignments/ps5-uniform-acceleration-v2.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/ps5-uniform-acceleration-v2.pdf) — same skills, harder numbers
   - [Proportionality &amp; Linearization (practice)](/physics/assignments/u1-w2-proportionality.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/u1-w2-proportionality.pdf) — decide which plots are straight lines *before* the cart lab
+  - <details>
+      <summary style="cursor:pointer">Watch <strong>Four Kinematic Equations from One Graph</strong> (4:16)</summary>
+      <iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/D1TTJG1be_8"
+        title="Four Kinematic Equations from One Graph" style="display:block;aspect-ratio:16/9;width:100%;height:auto;border:0;margin:0.5rem 0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <a href="https://youtu.be/D1TTJG1be_8">Watch on YouTube</a>
+    </details>
 - [Week 3 — The Cart Lab &amp; Lab Report I (slides)](/physics/slides/u1-w3-cart-lab-and-report.html)
   - [Mini Quiz — Kinematics Readiness](/physics/assignments/u1-w2-mini-quiz.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/u1-w2-mini-quiz.pdf) — 20-min pre-lab quiz, three PS5-style problems, in class Tue 10/6
   - [Mini Quiz — Version 2 (Honors)](/physics/assignments/u1-w2-mini-quiz-v2.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/u1-w2-mini-quiz-v2.pdf) — same three problem types, harder numbers
@@ -77,8 +95,32 @@ Unit tests fall on the Thursday closing each unit (Unit 7's assessment is its in
   - [Cart Lab — Day 1: Run &amp; Record](/physics/assignments/u1-w3-cart-lab-day1.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/u1-w3-cart-lab-day1.pdf) — Thu 10/8: build the ramp, prediction, data table, x–t plot
   - [Cart Lab — Day 2: Analyze &amp; Draft](/physics/assignments/u1-w3-cart-lab-day2.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/u1-w3-cart-lab-day2.pdf) — Tue 10/13: x vs t², slope → a, uncertainty, peer review
   - [Lab Report I — Step-by-Step Exemplar](/physics/assignments/u1-lab-report-exemplar.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/u1-lab-report-exemplar.pdf) — the seven sections, each with a checklist and a worked example from sample cart-lab data
+  - <details>
+      <summary style="cursor:pointer">Watch <strong>Cart Lab — From a Curved Graph to Acceleration</strong> (3:09)</summary>
+      <iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/NQA5q1tJhn0"
+        title="Cart Lab — From a Curved Graph to Acceleration" style="display:block;aspect-ratio:16/9;width:100%;height:auto;border:0;margin:0.5rem 0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <a href="https://youtu.be/NQA5q1tJhn0">Watch on YouTube</a>
+    </details>
 - [Week 4 — Free Fall &amp; Projectiles (slides)](/physics/slides/u1-w4-free-fall-and-projectiles.html)
   - [Problem Set 6 — Free Fall & Projectiles](/physics/assignments/ps6-free-fall-projectiles.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/ps6-free-fall-projectiles.pdf)
+  - <details>
+      <summary style="cursor:pointer">Watch <strong>Free Fall — Acceleration at the Top</strong> (4:25)</summary>
+      <iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/4B6v0ySwOd0"
+        title="Free Fall — Acceleration at the Top" style="display:block;aspect-ratio:16/9;width:100%;height:auto;border:0;margin:0.5rem 0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <a href="https://youtu.be/4B6v0ySwOd0">Watch on YouTube</a>
+    </details>
+  - <details>
+      <summary style="cursor:pointer">Watch <strong>Projectile Motion — Two Components, One Clock</strong> (4:03)</summary>
+      <iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/iUkBSFmUMuk"
+        title="Projectile Motion — Two Components, One Clock" style="display:block;aspect-ratio:16/9;width:100%;height:auto;border:0;margin:0.5rem 0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <a href="https://youtu.be/iUkBSFmUMuk">Watch on YouTube</a>
+    </details>
 - [Week 5 — Projectile Practice &amp; Unit Review (slides)](/physics/slides/u1-w5-projectile-practice-and-review.html)
 
 ### Unit 2 — Forces & Newton's Laws
