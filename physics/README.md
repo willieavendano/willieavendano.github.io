@@ -93,6 +93,12 @@ Unit tests fall on the Thursday closing each unit (Unit 7's assessment is its in
 - [Midterm Review — Units 0–2: The Big Items (slides)](/physics/slides/u2-w5-midterm-review.html) — Dec 7–10 review week; the midterm (Dec 14–18) covers Units 0–2
   - [Midterm Study Guide — Units 0–2](/physics/assignments/sg-midterm-u0-u2.html) &nbsp;·&nbsp; [Download PDF](/physics/assignments/sg-midterm-u0-u2.pdf) — 15 practice problems across Units 0–2 (Honors boxes marked **H**), a two-week plan over Thanksgiving break, final answers; **due at the start of class Mon 12/7**
   - [Midterm Cheat-Sheet Guide — Three Units, One Card](/physics/resources/midterm-cheat-sheet-guide.html) &nbsp;·&nbsp; [Download PDF](/physics/resources/midterm-cheat-sheet-guide.pdf) — the midterm cheat sheet is **one side of half an 8.5″ × 11″ sheet (5.5″ × 8.5″), handwritten**: build ritual, space budget, true-size planning template, what earns a spot, sheet test
+  - Video: _Midterm Review — Zoom session, Sun 12/13_ (44 min) &nbsp;·&nbsp; [Watch on YouTube](https://youtu.be/mz8Q5uao1l0)
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/mz8Q5uao1l0"
+    title="PHY-U2-midterm-review-zoom" style="aspect-ratio:16/9;width:100%;height:auto;max-width:800px;"
+    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;
+    picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen></iframe>
 
 ### Unit 3 — Circular Motion & Gravitation
 
