@@ -21,7 +21,7 @@ Everything runs offline in a simulator first. The tests need only Python 3.9 or 
 ```bash
 cd joey/code  # from the folder where you extracted the kit
 python3 -m joey sim                      # the whole pipeline, offline; saves nothing
-python3 -m unittest discover -s tests    # 44 tests, under a second
+python3 -m unittest discover -s tests    # core tests plus optional vision tests
 python3 -m joey --help                   # every command
 ```
 
@@ -200,3 +200,7 @@ The `sense` command never imports the servo code, and a test checks this, so the
 | `joey/cli.py` | The commands: `sim`, `check`, `calibrate`, `score`, `sense`, `teach`, `play`, `stop` |
 | `tests/` | Offline tests for all of the above |
 | `data/` | Your calibration, raw placements, hold-out trials, poses, and logs (made on first run) |
+
+## Optional camera lab
+
+Open [the March–April computer vision guide](vision.md) after your sensor baseline. The camera program runs separately with actuator power off.

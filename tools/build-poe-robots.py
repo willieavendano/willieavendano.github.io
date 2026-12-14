@@ -167,7 +167,7 @@ for id in ["joey", "gustavo"]:
         else "2 driven wheels · 2 servos · 1 paper ball"
     )
     intro = (
-        "Use the Pi 3 to learn distance bands from real bricks. A single length identifies standard 2×2, 2×4 and 2×6 bricks when they are seated correctly. Use a different sensor or camera for mixed shapes."
+        "Use the Pi 3 to learn distance bands from real bricks. A single length identifies standard 2×2, 2×4 and 2×6 bricks when they are seated correctly. Test this first, then try the optional overhead camera lab."
         if J
         else "Use the Pi 3 to learn two colors from camera frames, one for paper and one for the dock. Start with a supervised floor lane. A color model alone cannot tell safe objects from other clutter."
     )
@@ -184,6 +184,19 @@ for id in ["joey", "gustavo"]:
     step = "pickup.step" if J else "gustavo_assembly.step"
     picture = "arm.svg" if J else "rover.svg"
     cost = csvread(folder / "bom.csv")[-1][2]
+    vision_link = '<a href="#vision">Computer vision</a>' if J else ""
+    vision_section = ""
+    if J:
+        vision_section = f'''<section id="vision">
+<div class="kicker">Optional extension · March–April</div>
+<h2>Can a camera sort a rotated brick?</h2>
+<p>Try the same three sizes away from the stop. Use an overhead USB camera and OpenCV to find a bright brick on a white mat, measure its center and estimate its orientation. Compare your results with the distance sensor.</p>
+<figure><a href="code/vision-demo.png"><img src="code/vision-demo.png" alt="Synthetic camera test with a square 2×2, a tilted 2×4, a tilted 2×6 and two separate objects marked reject"></a>
+<figcaption>Output of the practice program on simulated outlines. The two separate shapes on the right trigger a rejection.</figcaption></figure>
+<div class="callout"><b>Camera only · keep actuator power off</b><br>Start after your distance-based arm works. These trials measure recognition. Keep the 30 physical sorts and their 10-second limit as your main demonstration.</div>
+{details("camera-lab", "Set up, train and test the camera", md(folder / "code/vision.md"), "open")}
+<div class="links"><a href="code/vision.py" download>OpenCV script ↓</a><a href="code/requirements-vision.txt" download>Dependencies ↓</a><a href="#schedule">Record evidence ↑</a></div>
+</section>'''
     prints = csvread(folder / "print.csv")[1:]
     n = sum(int(a[1]) for a in prints)
     g = sum(float(a[3]) * int(a[1]) for a in prints)
@@ -203,9 +216,9 @@ for id in ["joey", "gustavo"]:
 <div class="brow"><a href="../../index.html">← Principles of Engineering</a><span>BLOCK 1 / SPRING 2027</span></div>
 <div class="hero"><div><div class="eyebrow">{person}’s robotics project · Pi 3</div>
 <h1>{title}</h1><p>{lead}</p><p class="eyebrow">{spec}</p>
-<div class="links"><a href="kit.zip" download>Download build kit ↓</a><a href="#schedule">Build periods</a></div></div>
+<div class="links"><a href="kit.zip" download>Download build kit ↓</a><a href="#schedule">Build periods</a>{vision_link}</div></div>
 <figure><img src="{picture}" alt="{"Arm with two long links, base rotation and parallel gripper over the cradle" if J else "Side view of the camera, range sensor and keeper above the lifting scoop"}"></figure></div></div></header>
-<nav aria-label="Project sections"><div class="wrap"><a href="#schedule">Tracker</a><a href="#parts">Parts</a><a href="#print">CAD &amp; prints</a><a href="#make">Assembly</a><a href="#wire">Wiring</a><a href="#learn">Code &amp; training</a><a href="#score">Test log</a></div></nav>
+<nav aria-label="Project sections"><div class="wrap"><a href="#schedule">Tracker</a><a href="#parts">Parts</a><a href="#print">CAD &amp; prints</a><a href="#make">Assembly</a><a href="#wire">Wiring</a><a href="#learn">Code &amp; training</a>{vision_link}<a href="#score">Test log</a></div></nav>
 <main><section id="schedule">
 <div class="kicker">01 / January 5 – April 27</div><h2>Build log</h2>
 <div class="focus"><div><h3 id="tally"></h3><progress id="progress" aria-label="Completed periods" max="17" value="0"></progress><p>17 sessions · 15 h 35 min</p></div>
@@ -233,7 +246,7 @@ for id in ["joey", "gustavo"]:
 <section id="wire"><div class="kicker">05 / Electronics</div><h2>Power and signals</h2>{details("pins", "Pin map and first-power checks", md(folder / "wiring.md"), "open")}</section>
 <section id="learn"><div class="kicker">06 / Python lab</div><h2>Train the robot</h2><p>{intro}</p>
 <p>Extract the build kit and open a terminal in <code>{id}/code</code>. Begin with the simulator. Install any dependencies while online.</p><pre><code>{first}</code></pre>
-{details("python", "Open the full programming and training lab", md(folder / "code/README.md"))}</section>
+{details("python", "Open the full programming and training lab", md(folder / "code/README.md"))}</section>{vision_section}
 <section id="score"><div class="kicker">07 / April demonstration</div><h2>Trial by trial</h2><p>{trial}</p><div class="links"><a href="trials.csv" download>Download trial log ↓</a></div>
 {details("protocol", "Test protocol and acceptance criteria", md(folder / "proof.md"), "open")}</section></main>
 <footer><div class="wrap"><a href="../../index.html">← Principles of Engineering</a> · <a href="#schedule">Back to build log ↑</a></div></footer>
@@ -249,7 +262,7 @@ s = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="vi
 <div class="links"><a href="https://www.aliexpress.us/p/shoppingcart/index.html">Open AliExpress cart ↗</a><a href="order.csv" download>Combined BOM ↓</a><a href="sessions.ics" download>Calendar ↓</a></div></div></div></header>
 <main>
 <section><h2>Before ordering</h2>
-<p><b>Ten cart lines · $70.45 + $5.64 shipping = $76.09 estimated.</b> The cart belongs to the browser session used to assemble it. A different profile can show an empty cart. Use the direct item links below to rebuild it. No order has been submitted.</p>
+<p><b>Ten school cart lines · $77.50 + $5.64 shipping = $83.14 estimated.</b> Includes two cameras, one per student. This estimate excludes unrelated items and cart-wide promotions. The cart belongs to the browser session used to assemble it. A different profile can show an empty cart. Use the direct item links below to rebuild it. No order has been submitted.</p>
 <ol><li>Keep the current ship-to destination. Confirm its postal code in checkout. Only US storefront estimates were visible. Check every latest arrival against <b>Monday, January 4</b>. The first lab is January 5. “Fastest” is a best case. The controller board window runs right up to January 4.</li>
 <li>Review the two screw sets after AliExpress verification. Compare their pack counts with the build guides. The listed amounts use the displayed pre-promotion references. Add the separately linked enclosed supply, USB bank and rechargeable kit from US suppliers or verify equivalents on hand. Check the actual bank and battery-holder dimensions before printing.</li>
 <li>Resolve every stock line. Both projects require a teacher-approved power cutoff and protected harness before motion. Cost these if the school cannot supply them. The $100 ceiling applies to each build individually. Confirm shipping, tax, actual variants and promotional repricing before you pay.</li>
@@ -292,9 +305,20 @@ for i, (name, q, j, g, url, state, note) in enumerate(
     s += f'<td data-h="Verified"><input type="checkbox" aria-label="Verified {esc(name)}"></td></tr>'
 s += """</tbody></table><p id="message"></p></main>
 <script>
-const fields = [...document.querySelectorAll('input')], storageKey = 'poe-order-2027-1';
+const fields = [...document.querySelectorAll('input')], storageKey = 'poe-order-2027-2';
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
+  let saved = JSON.parse(localStorage.getItem(storageKey));
+  if (!saved) {
+    // The previous list had only Gustavo's camera. Preserve edited costs and
+    // require a fresh check for the new combined quantity.
+    const old = JSON.parse(localStorage.getItem('poe-order-2027-1'));
+    const camera = fields.findIndex(el=>el.getAttribute('aria-label').startsWith('Joey GC0307'));
+    if (Array.isArray(old) && old.length === fields.length-1 && camera >= 0) {
+      old.splice(camera, 0, fields[camera].value);
+      old[camera+2] = false;
+      saved = old;
+    }
+  }
   if (saved?.length === fields.length) fields.forEach((el,i)=>{if(el.type==='checkbox')el.checked=saved[i]===true;else el.value=saved[i]});
 } catch {}
 function update(){
