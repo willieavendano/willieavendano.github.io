@@ -40,6 +40,24 @@ Two clubs use the same booking system. Repair a method that sells one seat too m
 
 [Download Booking.java](resources/Booking.java) and open a copy in VS Code. In Ghostty, run `javac Booking.java` and then `java Booking` from the folder containing the file. The download includes the repair shown in the video.
 
+<!-- cushman-ap-lessons -->
+
+## Video lessons
+
+<details>
+  <summary style="cursor:pointer">Where did Friday go? (2:24)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/hxOZBSRQ0-Y" title="Where did Friday go?" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/hxOZBSRQ0-Y">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer">Find the mean of valid readings (2:56)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/bn2I4eHOzLw" title="Find the mean of valid readings" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/bn2I4eHOzLw">Watch on YouTube</a>
+</details>
+
+<!-- /cushman-ap-lessons -->
+
 ## 2026–27 course map
 
 | Unit | Topic | Multiple-choice weight |

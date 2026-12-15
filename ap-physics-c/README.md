@@ -36,6 +36,24 @@ Read a force–time graph to predict whether a bumper stops a cart or sends it b
 2. [Work through Problem Set 3](assignments/impulse.html) · [Printable PDF](assignments/impulse.pdf)
 3. [Read the narrated walkthrough](resources/impulse.html) to check your reasoning.
 
+<!-- cushman-ap-lessons -->
+
+## Video lessons
+
+<details>
+  <summary style="cursor:pointer">Distance and displacement (2:26)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/nZJ0qyeyDWI" title="Distance and displacement" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/nZJ0qyeyDWI">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer">Work from a changing force (2:42)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/viGZxwKyhrg" title="Work from a changing force" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/viGZxwKyhrg">Watch on YouTube</a>
+</details>
+
+<!-- /cushman-ap-lessons -->
+
 ## 2026–27 course map
 
 | Unit | Topic | Multiple-choice weight |

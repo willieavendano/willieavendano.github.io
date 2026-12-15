@@ -40,6 +40,24 @@ Encode a row of pixels, reconstruct it in Python and compare bit counts. Find ou
 
 [Download decode.py](resources/decode.py) and open a copy in VS Code. In Ghostty, run `python3 decode.py` from the folder containing the file. Try a new set of records and predict the decoded row before you run it.
 
+<!-- cushman-ap-lessons -->
+
+## Video lessons
+
+<details>
+  <summary style="cursor:pointer">Which input exposes the bug? (2:15)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/qCLcsYz0XY0" title="Which input exposes the bug?" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/qCLcsYz0XY0">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer">How a list preserves order (2:37)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/THDT7WrmFoU" title="How a list preserves order" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/THDT7WrmFoU">Watch on YouTube</a>
+</details>
+
+<!-- /cushman-ap-lessons -->
+
 ## 2026–27 course map
 
 | Big idea | Topic | Multiple-choice weight |
