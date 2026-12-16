@@ -28,6 +28,34 @@ Six cornerstone projects, each feeding the next — skills compound across the y
 
 Each cornerstone has a rubric, posted in the course Drive folder. An optional **Python power lane** (Python in Excel) opens during the Monte Carlo and capstone weeks for students ready to push past native formulas — Excel stays the shared floor. Note: this class meets **Mon/Tue/Thu** — Monday is a short 40-minute single period, Tue/Thu are full 80-minute blocks. Midterm week (Dec 14–18) carries no new content. The capstone launches the week of Mar 15, just before spring break (brief, teams, forecasting questions); the dataset work starts when classes resume Mar 30.
 
+## Save for the Car · Excel video lessons
+
+Open the [Cornerstone II activity](assignments/q2-hysa-car-bridge.html) and follow along in Excel. Use the same workbook for all four parts, from your first savings deposit to the monthly cost of owning the car. English captions are available.
+
+<details>
+  <summary style="cursor:pointer"><strong>Part 1</strong> · Savings inputs and APY (3:56)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/yeAE7aXue6Q" title="CS Math Unit 2 — Save for the Car, Part 1 of 4 | Savings Inputs and APY • Quick Check" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/yeAE7aXue6Q" aria-label="Watch Savings inputs and APY on YouTube">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer"><strong>Part 2</strong> · Savings schedule and chart (5:51)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/fvKqGx8hJcc" title="CS Math Unit 2 — Save for the Car, Part 2 of 4 | Savings Schedule and Chart • Quick Check" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/fvKqGx8hJcc" aria-label="Watch Savings schedule and chart on YouTube">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer"><strong>Part 3</strong> · Loan payments and amortization (7:03)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/R9BpPywSmIA" title="CS Math Unit 2 — Save for the Car, Part 3 of 4 | Loan Payments and Amortization • Quick Check" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/R9BpPywSmIA" aria-label="Watch Loan payments and amortization on YouTube">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer"><strong>Part 4</strong> · Comparing loans and ownership costs (6:20)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/qippCLhfPDg" title="CS Math Unit 2 — Save for the Car, Part 4 of 4 | Comparing Loans and Ownership Costs" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/qippCLhfPDg" aria-label="Watch Comparing loans and ownership costs on YouTube">Watch on YouTube</a>
+</details>
+
 ## Materials
 
 **[→ Cornerstone Kits](kits/)** — every cornerstone has a kit: concept decks, a practice workbook, an interactive tool, the build brief, and the four-level rubric with worked exemplars. Start there.

@@ -49,6 +49,70 @@ Follows the College Board AP Statistics framework effective Fall 2026 (five unit
 
 Unit 5 is taught before Unit 4: regression has no inference prerequisites, so means inference runs as one block from Mar 15. Topics 4.1–4.3 (sampling distributions for means and one-sample confidence intervals) close before spring break, and tests for a mean pick up when classes resume Tue Mar 30. Starting Unit 4 in the week of Mar 15 moves the Unit 4 Test to Thu Apr 15 and gives AP review four weeks (from Apr 19). Midterm week (Dec 14–18) carries no new content. Full week-by-week pacing is in the Year Calendar at the bottom of this page.
 
+## Video lessons
+
+Choose a lesson to review a worked example. Pause at each practice question and write your answer before the explanation. English captions are available.
+
+<details>
+  <summary style="cursor:pointer"><strong>Unit 1</strong> · Study design — What can we conclude? (2:43)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/-dP_NDeQlH4" title="AP Statistics Unit 1 Review — Study Design | What Can We Conclude?" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/-dP_NDeQlH4" aria-label="Watch Study design — What can we conclude? on YouTube">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer"><strong>Unit 1</strong> · Random selection vs. random assignment (3:16)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/rS6P0JYGzpM" title="AP Statistics Unit 1 — Random Selection vs. Random Assignment" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/rS6P0JYGzpM" aria-label="Watch Random selection vs. random assignment on YouTube">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer"><strong>Unit 2</strong> · Conditional probability and independence (2:29)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/MtQaZy7AAkQ" title="AP Statistics Unit 2 Review — Conditional Probability and Independence" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/MtQaZy7AAkQ" aria-label="Watch Conditional probability and independence on YouTube">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer"><strong>Unit 3</strong> · Sampling distributions — What does one dot mean? (2:56)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/nNTD69kC7zM" title="AP Statistics Unit 3 — What Does One Dot Mean? Sampling Distributions" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/nNTD69kC7zM" aria-label="Watch Sampling distributions — What does one dot mean? on YouTube">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer"><strong>Unit 3</strong> · One-proportion z test — Is the defect rate above 4%? (2:53)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/T4oFOScufIc" title="AP Statistics Unit 3 — One-Proportion z Test | Is the Defect Rate Above 4%?" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/T4oFOScufIc" aria-label="Watch One-proportion z test — Is the defect rate above 4%? on YouTube">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer"><strong>Unit 3</strong> · Hypothesis testing — A complete free-response example (5:16)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/MdxIyiZpmtU" title="AP Statistics Unit 3 — Hypothesis Testing | A Complete Free-Response Example" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/MdxIyiZpmtU" aria-label="Watch Hypothesis testing — A complete free-response example on YouTube">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer"><strong>Unit 3</strong> · Two proportions or chi-square? (3:04)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/tzIdkBoqnL4" title="AP Statistics Unit 3 — Two Proportions or Chi-Square?" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/tzIdkBoqnL4" aria-label="Watch Two proportions or chi-square? on YouTube">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer"><strong>Unit 5</strong> · Regression and residuals — How far off was the forecast? (2:40)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/YGziJt6wkdg" title="AP Statistics Unit 5 — Regression and Residuals | How Far Off Was the Forecast?" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/YGziJt6wkdg" aria-label="Watch Regression and residuals — How far off was the forecast? on YouTube">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer"><strong>Unit 4</strong> · Paired differences or independent samples? (2:55)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/SXOb52azhw8" title="AP Statistics Unit 4 — Paired Differences or Independent Samples?" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/SXOb52azhw8" aria-label="Watch Paired differences or independent samples? on YouTube">Watch on YouTube</a>
+</details>
+
+<details>
+  <summary style="cursor:pointer"><strong>AP review</strong> · Which statistical test should I use? (5:56)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/sQ32A6JWJUs" title="AP Statistics — Which Statistical Test Should I Use?" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/sQ32A6JWJUs" aria-label="Watch Which statistical test should I use? on YouTube">Watch on YouTube</a>
+</details>
+
 ## Materials
 
 ### Unit 1 — Exploring One-Variable Data and Collecting Data
