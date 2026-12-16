@@ -15,6 +15,16 @@ Open your project for the build log, parts list, printable CAD, wiring diagrams,
 - [Download the shared Block 1 build calendar](/principles-of-engineering/robots/sessions.ics) · January 5–April 27, 2027
 - [Teacher parts desk and order checklist](/principles-of-engineering/robots/order.html)
 
+## Gear ratios · Lesson 1.2
+
+<details>
+  <summary style="cursor:pointer">Watch <strong>Which Shaft Turns Faster?</strong> (1:34)</summary>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/90-xnwLu3UA" title="Which Shaft Turns Faster? Gear Ratios and Torque" width="560" height="315" style="display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0.6rem 0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <a href="https://youtu.be/90-xnwLu3UA">Watch on YouTube</a>
+</details>
+
+Track the gold marks on the 16-tooth and 32-tooth gears. Pause at **0:57** and predict the speed and direction of the smaller gear when the larger one drives it. Which arrangement would you choose to lift a heavier load with the same motor and drum?
+
 ## Overview
 
 A project-based survey of mechanical, civil, and electrical engineering — the second course in Cushman's **PLTW engineering pathway** ([Engineering Fundamentals](/engineering-fundamentals/) → [Intro to Engineering Design](/intro-to-engineering-design/) → this course). Students work as engineering teams through four build arcs — mechanisms & energy, statics & materials, control systems, and statistics & kinematics — then integrate all four in an open-ended capstone. Assessment is what you built and how you documented it: demos, load tests, competitions, and the engineering notebook.
