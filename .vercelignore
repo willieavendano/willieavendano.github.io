@@ -12,7 +12,3 @@
 /tools/*
 !/tools/sub-intake.html
 !/tools/chalkboard-demo.html
-
-# Teacher-binder screenshots committed by accident
-/binder-light.png
-/shot-light.png
