@@ -110,7 +110,7 @@ look like a course library instead of a camera roll.
   ```
   <one-sentence description of what's covered>
 
-  Course page: https://willieavendano.github.io/<course>/
+  Course page: https://class.avendano.xyz/<course>/
   Part of: Cushman Physics|CS Math — Unit N
   ```
 - **Visibility: Unlisted by default**, every upload, no exceptions. Unlisted videos still

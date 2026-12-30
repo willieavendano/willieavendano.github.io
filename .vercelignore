@@ -1,0 +1,18 @@
+# Repo files that class.avendano.xyz should not serve.
+# Keep the leading slashes: computer-science-math/tools/ is student-facing.
+/.claude
+/.mcp.json
+/.nojekyll
+/skills-lock.json
+/docs
+/tests
+/videos
+
+# Build scripts stay private; these two pages are opened in a browser.
+/tools/*
+!/tools/sub-intake.html
+!/tools/chalkboard-demo.html
+
+# Teacher-binder screenshots committed by accident
+/binder-light.png
+/shot-light.png
