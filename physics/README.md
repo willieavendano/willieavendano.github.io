@@ -6,19 +6,16 @@
 
 ---
 
-## Q2 exam week — November 2–5, 2026
+## Now — January 5–14, 2027
 
-**Physics and Honors Physics: Unit 1 exam Thursday, November 5.** This replaces the October 29 date.
+**Unit 3 begins: Circular Motion & Gravitation.** It is a short unit, with the **Unit 3 Test on Thursday, January 14**.
 
-- **Monday, Nov 2:** [Review sheet (PDF)](assignments/u1-q2-review.pdf) · [HTML](assignments/u1-q2-review.html)
-- **Tuesday, Nov 3 (55 minutes):** [Study guide (PDF, 2 pages)](assignments/u1-q2-study-guide.pdf) · [HTML](assignments/u1-q2-study-guide.html) · [Unit 1 cheat-sheet toolkit (PDF, 1 page)](assignments/u1-cheat-sheet-toolkit.pdf)
-- **Wednesday:** independent preparation; no regular Physics meeting.
-- **Thursday, Nov 5:** Unit 1 test.
-- [Updated review slides](slides/u1-w5-projectile-practice-and-review.html)
+- **Tuesday, Jan 5 (72 min, 1:45 dismissal) and Thursday, Jan 7 (80 min):** centripetal acceleration and universal gravitation. [Week 1 slides](/physics/slides/u3-w1-circular-motion-gravitation.html)
+- **Due Monday, Jan 11 (start of class):** [Problem Set 10](/physics/assignments/ps10-circular-gravitation.html) · [PDF](/physics/assignments/ps10-circular-gravitation.pdf)
+- **Monday, Jan 11 and Tuesday, Jan 12:** orbits, then unit review. [Week 2 slides](/physics/slides/u3-w2-orbits-midterm-review.html)
+- **Thursday, Jan 14:** Unit 3 Test.
 
-**Ball-drop mini-lab is deferred.** No filming, lab work, or submission is required before the exam. It may return as an extra mini-lab after the exam; no date is assigned. Free-fall concepts and written practice remain on the exam.
-
-Both sections use the review and study guide; Honors also completes the marked extensions. Unit 2 begins after the exam; later pacing is provisional.
+**Next:** Unit 4, Energy, starting Tuesday, January 19.
 
 ## Overview
 
@@ -195,6 +192,25 @@ Unit tests fall on the Thursday closing each unit (Unit 7's assessment is its in
 
 Grading, routines, late-work and resubmission policy, and the signature page. **Signed acknowledgement due by midnight, Sunday, August 30, 2026.**
 
+## Earlier this year
+
+<details>
+  <summary style="cursor:pointer">Unit 1 exam week · November 2–5</summary>
+
+**Physics and Honors Physics: Unit 1 exam Thursday, November 5.** This replaces the October 29 date.
+
+- **Monday, Nov 2:** [Review sheet (PDF)](assignments/u1-q2-review.pdf) · [HTML](assignments/u1-q2-review.html)
+- **Tuesday, Nov 3 (55 minutes):** [Study guide (PDF, 2 pages)](assignments/u1-q2-study-guide.pdf) · [HTML](assignments/u1-q2-study-guide.html) · [Unit 1 cheat-sheet toolkit (PDF, 1 page)](assignments/u1-cheat-sheet-toolkit.pdf)
+- **Wednesday:** independent preparation; no regular Physics meeting.
+- **Thursday, Nov 5:** Unit 1 test.
+- [Updated review slides](slides/u1-w5-projectile-practice-and-review.html)
+
+**Ball-drop mini-lab is deferred.** No filming, lab work, or submission is required before the exam. It may return as an extra mini-lab after the exam; no date is assigned. Free-fall concepts and written practice remain on the exam.
+
+Both sections use the review and study guide; Honors also completes the marked extensions. Unit 2 begins after the exam; later pacing is provisional.
+
+</details>
+
 ## Assignments
 
 | # | Title | Due Date | Links |
@@ -235,7 +251,7 @@ Grading, routines, late-work and resubmission policy, and the signature page. **
 
 ---
 
-_Last updated: 2026-09-29_
+_Last updated: 2027-01-01_
 
 <!-- calendar:start -->
 ## Year Calendar (2026–27)

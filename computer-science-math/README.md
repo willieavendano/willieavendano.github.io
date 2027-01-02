@@ -6,6 +6,20 @@
 
 ---
 
+## Now — January 5–14, 2027
+
+**The Casino Lab.** Play three games by hand, rebuild them in Google Sheets, and find out why the house wins. The **demo is Thursday, January 14**.
+
+- **Tuesday, Jan 5 (72 min, 1:45 dismissal):** [Expected Value & the House Edge](slides/ul-k1-expected-value.html), then play and record all three games.
+- **Thursday, Jan 7 (80 min):** import the [starter workbook](resources/casino-lab-starter.xlsx), build Field Dice, and start the card-dealing model.
+- **Monday, Jan 11 (40 min):** build Match Poker.
+- **Tuesday, Jan 12 (80 min):** build Blackjack, finish the Dashboard, and plan your demo.
+- **Thursday, Jan 14 (80 min):** demo; workbook link and write-up due at the end of class.
+
+[**Open the student handout**](assignments/casino-lab.html) · [PDF](assignments/casino-lab.pdf)
+
+**Next:** Cornerstone IV, Stocks, starting Tuesday, January 19.
+
 ## Overview
 
 A **project-based learning (PBL)** math course. Students build working mathematical models — statistics, simulation, forecasting, and optimization — primarily in **Excel**, and every unit is organized around a **cornerstone project**: a model students design and build to demonstrate the skills they've practiced, then present their ideas and findings to the class. The spreadsheet is the lab; the projects are the point. No prior experience required.
@@ -89,13 +103,13 @@ Open the [Cornerstone II activity](assignments/q2-hysa-car-bridge.html) and foll
 - **[Cornerstone II rubric](assignments/cs2-rubric.html)** ([PDF](assignments/cs2-rubric.pdf)) — workbook and presentation, scored 4 / 3 / 2 / 1
 - [Exemplar presentation — a 4.0 car talk](slides/u2-exemplar-presentation.html) · [exemplar workbook (csm-cs2-exemplar.xlsx)](resources/csm-cs2-exemplar.xlsx) — what a 4 looks like, start to finish
 
-**Earlier in the unit · November 2–5:** [Save for the Car — HYSA bridge activity](assignments/q2-hysa-car-bridge.html) · [Working sample project](assignments/q2-hysa-sample.html). Bring your car research Monday. Monday is 40 minutes, Tuesday is 55 minutes this week, and Thursday is 80 minutes.
+**Earlier in the unit · November 2–5:** [Save for the Car — HYSA bridge activity](assignments/q2-hysa-car-bridge.html) · [Working sample project](assignments/q2-hysa-sample.html).
 
 - **[Kit brief & rubric](kits/u2.html)**
 - [Deck I — Interest Works for You First (slides)](/computer-science-math/slides/u2-k1-interest-works-for-you.html) — Mon Nov 2 + Tue Nov 3: car research to inputs, reading a savings disclosure, APY → monthly rate, building and checking the savings schedule
 - [Deck II — The Amortization Machine (slides)](/computer-science-math/slides/u2-k2-amortization-machine.html) — Thu Nov 5: capped down payment, APR vs contract rate, `PMT` and the payment formula, zero-rate edge case, the amortization table and its checks
 - [Deck III — Compare, Own, Defend (slides)](/computer-science-math/slides/u2-k3-compare-own-defend.html) — Thu Nov 5 + Tue Nov 10: 60 vs 72 months, one-change scenarios, ownership costs over the same time span, presentation and peer-audit guidance for Nov 12
-- **Use the [Save for the Car activity](assignments/q2-hysa-car-bridge.html) for current practice** — printable: learning goals, paced outline, research records, cell-by-cell savings and loan starters with checks, deliverables, Ready/Revise audit and formula card. The older `csm-p2-interest-practice.xlsx` is superseded pending repair: its APY conversion, daily horizon, and comparison-cell references are incorrect.
+- [Save for the Car activity](assignments/q2-hysa-car-bridge.html) — the practice activity for this unit, printable: learning goals, paced outline, research records, cell-by-cell savings and loan starters with checks, deliverables, Ready/Revise audit and formula card. The older `csm-p2-interest-practice.xlsx` is superseded pending repair: its APY conversion, daily horizon, and comparison-cell references are incorrect.
 - [csm-u2-exemplars.xlsx](resources/csm-u2-exemplars.xlsx) — **the same $12,000, 7%, 60-month loan built four times**, one tab per rubric level, plus a *What Changed* tab naming the exact move from each level to the next
 - [Car Loan Amortization Calculator](tools/car-loan-calculator.html) — the interactive tool
 - [Python stretch lane](resources/car_loan_amortization.py) — the same schedule, in code
@@ -171,7 +185,7 @@ Grading, routines, late-work and resubmission policy, and the signature page. **
 
 ---
 
-_Last updated: 2026-09-22_
+_Last updated: 2027-01-01_
 
 <!-- calendar:start -->
 ## Year Calendar (2026–27)

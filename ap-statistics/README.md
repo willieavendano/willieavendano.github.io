@@ -6,28 +6,14 @@
 
 ---
 
-## Q2 launch — week of November 2, 2026
+## Now — January 5–14, 2027
 
-**Topic 2.4 review — Introduction to Probability.** Focus on sample spaces, equally likely outcomes, probability bounds, and complements.
+**Unit 3 begins: Inference for Proportions.** We move from describing samples to using them to make claims about a population.
 
-- **Monday, Nov 2 (44 min):** study guide and review questions 1–6.
-- **Tuesday, Nov 3 (55 min):** practice questions 7–10; correct and explain errors.
-- **Wednesday, Nov 4:** independent study; redo two missed questions.
-- **Thursday, Nov 5:** **Topic 2.4 quiz** in class.
+- **Tuesday, Jan 5 (72 min, 1:45 dismissal) and Thursday, Jan 7 (80 min):** 3.1–3.2, estimators and sampling distributions for sample proportions. [Week 1 slides](/ap-statistics/slides/u3-w1-estimators-sampling-distributions.html)
+- **Monday, Jan 11; Tuesday, Jan 12; Thursday, Jan 14:** 3.3–3.4, confidence intervals for a population proportion and justifying claims. [Week 2 slides](/ap-statistics/slides/u3-w2-confidence-intervals-proportion.html)
 
-[**Open the printable Topic 2.4 study guide and review packet**](/ap-statistics/assignments/q2-2-4-probability-review.html)
-
-The [Introduction to Probability deck](/ap-statistics/slides/u2-w2-intro-probability.html) includes later 2.5 material; use its sample-space, basic-rule, and complement sections for this quiz.
-
-## Up next — Casino Lab, week of November 9, 2026
-
-A two-day lab on simulation, independence, and expected value: play three casino games by hand, simulate thousands of rounds in Google Sheets, and compare both to the exact probabilities. No class Monday (B-day) or Wednesday (Veterans Day).
-
-- **Tuesday, Nov 10 (80 min):** independence warm-up; play The Field (dice), Mimic-the-Dealer blackjack, and Five-Card Deal poker with your partner; build the 10,000-roll dice simulation; Exit Ticket 1 (data collection).
-- **Thursday, Nov 12 (80 min):** poker and blackjack simulations (5,000 hands each), the with- vs. without-replacement comparison, and the Dashboard; Exit Ticket 2 (simulation check); write the lab report in class.
-- **Due Monday, Nov 16:** final lab report, with your Sheet shared to Mr. Avendano.
-
-[**Open the Casino Lab handout**](/ap-statistics/assignments/casino-lab.html) &nbsp;·&nbsp; [PDF](/ap-statistics/assignments/casino-lab.pdf) &nbsp;·&nbsp; [**Download the starter workbook (.xlsx)**](/ap-statistics/resources/casino-lab-starter.xlsx). Upload it to Google Drive, open it with Google Sheets, then choose File › Save as Google Sheets.
+**Next:** setting up a test for a proportion and p-values (3.5–3.6), starting Tuesday, January 19.
 
 ## Overview
 
@@ -195,6 +181,37 @@ Retaking a major summative (MCQ or FRQ)? [**Submit a Summative Make-Up / Retake 
 
 The form checks that your a-priori work is complete and that you have staged a one-pager or Gemini Notebook summary of the unit before it will send — then opens a pre-filled email so you can attach the file and request your block.
 
+## Earlier this year
+
+<details>
+  <summary style="cursor:pointer">Casino Lab · November 10–16</summary>
+
+A two-day lab on simulation, independence, and expected value: play three casino games by hand, simulate thousands of rounds in Google Sheets, and compare both to the exact probabilities. No class Monday (B-day) or Wednesday (Veterans Day).
+
+- **Tuesday, Nov 10 (80 min):** independence warm-up; play The Field (dice), Mimic-the-Dealer blackjack, and Five-Card Deal poker with your partner; build the 10,000-roll dice simulation; Exit Ticket 1 (data collection).
+- **Thursday, Nov 12 (80 min):** poker and blackjack simulations (5,000 hands each), the with- vs. without-replacement comparison, and the Dashboard; Exit Ticket 2 (simulation check); write the lab report in class.
+- **Due Monday, Nov 16:** final lab report, with your Sheet shared to Mr. Avendano.
+
+[**Open the Casino Lab handout**](/ap-statistics/assignments/casino-lab.html) &nbsp;·&nbsp; [PDF](/ap-statistics/assignments/casino-lab.pdf) &nbsp;·&nbsp; [**Download the starter workbook (.xlsx)**](/ap-statistics/resources/casino-lab-starter.xlsx). Upload it to Google Drive, open it with Google Sheets, then choose File › Save as Google Sheets.
+
+</details>
+
+<details>
+  <summary style="cursor:pointer">Topic 2.4 review and quiz · November 2–5</summary>
+
+**Topic 2.4 review — Introduction to Probability.** Focus on sample spaces, equally likely outcomes, probability bounds, and complements.
+
+- **Monday, Nov 2 (44 min):** study guide and review questions 1–6.
+- **Tuesday, Nov 3 (55 min):** practice questions 7–10; correct and explain errors.
+- **Wednesday, Nov 4:** independent study; redo two missed questions.
+- **Thursday, Nov 5:** **Topic 2.4 quiz** in class.
+
+[**Open the printable Topic 2.4 study guide and review packet**](/ap-statistics/assignments/q2-2-4-probability-review.html)
+
+The [Introduction to Probability deck](/ap-statistics/slides/u2-w2-intro-probability.html) includes later 2.5 material; use its sample-space, basic-rule, and complement sections for this quiz.
+
+</details>
+
 ## Assignments
 
 | # | Title | Due Date | Links |
@@ -215,7 +232,7 @@ The form checks that your a-priori work is complete and that you have staged a o
 
 ---
 
-_Last updated: 2026-05-19_
+_Last updated: 2027-01-01_
 
 <!-- calendar:start -->
 ## Year Calendar (2026–27)

@@ -6,6 +6,15 @@
 
 ---
 
+## Now — January 6–15, 2027
+
+**Unit 2, Lesson 2.3: A Material World.** How engineers choose a material: its properties, how easily a part can be made and assembled, and its sustainability.
+
+- **Wednesday, Jan 6 and Friday, Jan 8 (80 min each):** week 1 of 2.
+- **Monday, Jan 11 (44 min); Wednesday, Jan 13 and Friday, Jan 15 (80 min each):** week 2 of 2, including the **material selection study**.
+
+**Next:** Lesson 2.4, Fix It, starting Tuesday, January 19.
+
 ## Overview
 
 The design course of Cushman's **PLTW engineering pathway** ([Engineering Fundamentals](/engineering-fundamentals/) → this course → [Principles of Engineering](/principles-of-engineering/)): students learn the engineering design process by living it — sketch, measure, model, dissect, redesign, and finally carry an original product from brief to a school-wide exhibition. **Autodesk Fusion 360** is the modeling environment; the engineering notebook and a deliverable due every week are the spine.
@@ -53,12 +62,6 @@ Every unit closes with a build, demo, or presentation, and the engineering noteb
 
 Grading, routines, late-work and resubmission policy, and the signature page. **Signed acknowledgement due by midnight, Sunday, August 30, 2026.**
 
-## Q2 opening week — November 2–6
-
-We have completed **1.3.2 Making Holes in CAD**. Q2 starts with **1.3.3 Constraining a Sketch**, verified as the next activity in myPLTW. The former November 6 product-improvement deadline is deferred; a replacement date will follow.
-
-[**Q2 launch activity and submission checklist**](assignments/q2-launch.html) — original classroom bridge; unit/lesson sequence verified in myPLTW; use official activities for their required deliverables.
-
 ## Midterm — Project 1.3.7 Design a Protective Case: Phone Edition
 
 The midterm is PLTW Project 1.3.7, adapted as a **solo project**: each student designs a two-component, 3D-printed case for a real phone. **The final presentation is Wednesday, December 16.** Bring the slides (with a fit video), the printed case and the phone it was designed for, and show live that it fits. The design brief and project checklist are the outline for the presentation and the rubric. **Bonus:** design for Mr. Avendano's iPhone Duo.
@@ -77,6 +80,17 @@ The midterm is PLTW Project 1.3.7, adapted as a **solo project**: each student d
 | Midterm rubric | Wed Dec 16 | [Page](assignments/midterm-case-rubric.html) · [PDF](assignments/midterm-case-rubric.pdf) |
 
 **Exemplar:** [**the exemplar presentation**](slides/u1-midterm-exemplar-protective-case.html) shows what a Level-4 midterm presentation looks like, slide by slide, with coach notes tied to the rubric (press **C** to hide them). PDFs: [with coach notes](slides/u1-midterm-exemplar-protective-case.pdf) · [presentation only](slides/u1-midterm-exemplar-protective-case-clean.pdf). It opens with the student's [**completed Design Brief**](assignments/midterm-exemplar-design-brief.html) ([PDF](assignments/midterm-exemplar-design-brief.pdf)): the packet's brief, with the blanks filled and the student's own criteria added. Its model was built natively in Fusion and is printable: [Fusion archive (.f3d)](resources/protective-case-exemplar/protective_case_exemplar.f3d) · [STEP](resources/protective-case-exemplar/protective_case_exemplar.step) · [shell STL](resources/protective-case-exemplar/case_shell.stl) · [cap STL](resources/protective-case-exemplar/case_cap.stl) · [Demo Phone dummy STL](resources/protective-case-exemplar/demo_phone_dummy.stl) · [sliced 3MF (Bambu A1)](resources/protective-case-exemplar/protective_case_exemplar_A1.3mf).
+
+## Earlier this year
+
+<details>
+  <summary style="cursor:pointer">Q2 opening week · November 2–6</summary>
+
+We have completed **1.3.2 Making Holes in CAD**. Q2 starts with **1.3.3 Constraining a Sketch**, verified as the next activity in myPLTW. The former November 6 product-improvement deadline is deferred; a replacement date will follow.
+
+[**Q2 launch activity and submission checklist**](assignments/q2-launch.html) — original classroom bridge; unit/lesson sequence verified in myPLTW; use official activities for their required deliverables.
+
+</details>
 
 ## Assignments
 
@@ -101,7 +115,7 @@ The midterm is PLTW Project 1.3.7, adapted as a **solo project**: each student d
 
 ---
 
-_Last updated: 2026-11-17_
+_Last updated: 2027-01-01_
 
 <!-- calendar:start -->
 ## Year Calendar (2026–27)

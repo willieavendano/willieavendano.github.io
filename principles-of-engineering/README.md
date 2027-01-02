@@ -6,6 +6,17 @@
 
 ---
 
+## Now — January 5–14, 2027
+
+**Robot builds start, alongside Lesson 2.3: Artificial Intelligence.** On robot days, the build session runs from 8:13 to 9:08.
+
+- **Tuesday, Jan 5 (72 min, 1:45 dismissal):** robot kickoff. Open your project below; use the sketch and simulator if parts are still on the way.
+- **Thursday, Jan 7 (80 min):** robot build session.
+- **Tuesday, Jan 12 (80 min):** robot build session.
+- **Lesson 2.3, across both weeks:** machine learning in engineering, training and evaluating a simple model, and AI ethics in design. The **AI-in-engineering case study** is the week of January 11, when we also meet Monday, Jan 11 (41 min) and Thursday, Jan 14 (80 min).
+
+**Next:** Lesson 2.4, An Electronic Ensemble, starting Tuesday, January 19.
+
 ## Spring robotics studio
 
 Open your project for the build log, parts list, printable CAD, wiring diagrams, Python lab and final test sheets.
@@ -76,12 +87,6 @@ Every unit closes with a build, demo, or presentation, and the engineering noteb
 
 Grading, routines, late-work and resubmission policy, and the signature page. **Signed acknowledgement due by midnight, Sunday, August 30, 2026.**
 
-## Q2 opening week — November 2–6
-
-We are starting **Unit 2**. The original year outline below is a baseline; later pacing will be revised after the opening-week checkpoint.
-
-[**Q2 launch activity and submission checklist**](assignments/q2-launch.html) — original classroom bridge; unit/lesson sequence verified in myPLTW; use official activities for their required deliverables.
-
 ## Midterm — Pitch Your Robotic Arm (Raspberry Pi 3)
 
 The midterm is a cumulative **solo research and design proposal** for the robotic arm each student will 3D-print and build for the rest of the year, controlled by their own Raspberry Pi 3, and take home at the end. Each student is their own client. The pitch starts from **at least three open-source arm projects** and answers four questions: what parts the arm needs (a bill of materials), what each part does (a subsystem map), what code it needs (a software plan), and whether it needs to run inference on the Pi, and what kind. It also uses the analysis from Units 0–2: measurable criteria, robot anatomy and a decision matrix, a torque budget with safety factors, a gear or linkage ratio, a precision stack-up, a control block diagram with a power budget, a flowchart, a roadmap, risks and a test plan. **Slides due Monday, December 14, 8:00 a.m. Pitches: Tuesday, December 15** (Thursday, December 17 is the backup day). **Bonus:** "Hello, servo" on your Pi 3.
@@ -98,6 +103,17 @@ The midterm is a cumulative **solo research and design proposal** for the roboti
 - [**Milestone 6: Build Plan**](assignments/midterm-m6-build-plan.html) ([PDF](assignments/midterm-m6-build-plan.pdf)), due Thu Dec 10
 
 **Exemplar:** [**the exemplar pitch**](slides/u2-midterm-exemplar-robotic-arm-pitch.html) ([PDF](slides/u2-midterm-exemplar-robotic-arm-pitch.pdf)) shows a Level-4 pitch for a made-up color-sorting arm, slide by slide, with coach notes tied to the rubric (press **C** to hide them in the browser version).
+
+## Earlier this year
+
+<details>
+  <summary style="cursor:pointer">Q2 opening week · November 2–6</summary>
+
+We are starting **Unit 2**. The original year outline below is a baseline; later pacing will be revised after the opening-week checkpoint.
+
+[**Q2 launch activity and submission checklist**](assignments/q2-launch.html) — original classroom bridge; unit/lesson sequence verified in myPLTW; use official activities for their required deliverables.
+
+</details>
 
 ## Assignments
 
@@ -122,7 +138,7 @@ The midterm is a cumulative **solo research and design proposal** for the roboti
 
 ---
 
-_Last updated: 2026-05-19_
+_Last updated: 2027-01-01_
 
 <!-- calendar:start -->
 ## Year Calendar (2026–27)

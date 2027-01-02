@@ -6,6 +6,15 @@
 
 ---
 
+## Now — January 6–15, 2027
+
+**Lesson 2.3: Mechanical Systems.** We combine mechanisms into one working system, with a focus on how motion is transferred and timed.
+
+- **Wednesday, Jan 6 and Friday, Jan 8 (80 min each):** week 1 of 3.
+- **Monday, Jan 11 (44 min); Wednesday, Jan 13 and Friday, Jan 15 (80 min each):** week 2 of 3.
+
+**Coming up:** the **working mechanical system demo**, the week of January 18 (we meet Tuesday, Jan 19 and Thursday, Jan 21). Unit 3, Power It Up, starts Monday, January 25.
+
 ## Overview
 
 The on-ramp to Cushman's **PLTW engineering pathway** (this course → [Intro to Engineering Design](/intro-to-engineering-design/) → [Principles of Engineering](/principles-of-engineering/)), built on the PLTW Engineering Essentials curriculum. Students learn the design process by building — every unit closes with a physical build, demo, or presentation, climbing a ladder from a spaghetti tower in week three to a team capstone presented to a panel in May. No experience assumed; curiosity required.
@@ -52,12 +61,6 @@ Every unit closes with a build, demo, or presentation, and the engineering noteb
 
 Grading, routines, late-work and resubmission policy, and the signature page. **Signed acknowledgement due by midnight, Sunday, August 30, 2026.**
 
-## Q2 opening week — November 2–6
-
-We are starting **Unit 2: Make It Move**, with a machines investigation.
-
-[**Q2 launch activity and submission checklist**](assignments/q2-launch.html) — original classroom bridge; unit/lesson sequence verified in myPLTW; use official activities for their required deliverables.
-
 ## Midterm — Design a Gift Keychain That Works (Bottle-Opener Edition)
 
 The midterm is a **solo design project**: each student interviews a real person, then designs, models (Tinkercad), 3D-prints, tests and improves a keychain bottle opener as a gift for them. A bottle opener is a second-class lever, so the project is also the Unit 2 evidence: fulcrum, load and effort, IMA from the model, AMA and efficiency from a bench test. Two print rounds (v1 queued Fri Dec 4, v2 Wed Dec 9). **Presentation with a live bottle test, then an individual written check: Thursday, December 17.** **Bonus:** the recipient test.
@@ -79,7 +82,18 @@ The midterm is a **solo design project**: each student interviews a real person,
 
 **Exemplar:** [**the exemplar presentation**](slides/u2-midterm-exemplar-keychain-opener.html) shows what a Level-4 midterm talk looks like, slide by slide, for a made-up client (a grandmother with arthritis), with coach notes tied to the rubric (press **C** to hide them). PDFs: [with coach notes](slides/u2-midterm-exemplar-keychain-opener.pdf) · [presentation only](slides/u2-midterm-exemplar-keychain-opener-clean.pdf). Its model is real and printable: [v1 STL](resources/keychain-opener-exemplar/opener_v1.stl) · [v2 STL](resources/keychain-opener-exemplar/opener_v2.stl) (flat, no supports; about 36 and 52 minutes on an A1).
 
-**This week (Nov 18 & 20):** [**Midterm launch & Tinkercad bootcamp**](assignments/midterm-launch-tinkercad-bootcamp.html) &nbsp;·&nbsp; [PDF](assignments/midterm-launch-tinkercad-bootcamp.pdf). Wednesday: calipers, find the lever in a real opener, interview practice. Friday: first Tinkercad model, a name-tag keychain.
+**Launch week (Nov 18 & 20):** [**Midterm launch & Tinkercad bootcamp**](assignments/midterm-launch-tinkercad-bootcamp.html) &nbsp;·&nbsp; [PDF](assignments/midterm-launch-tinkercad-bootcamp.pdf). Wednesday: calipers, find the lever in a real opener, interview practice. Friday: first Tinkercad model, a name-tag keychain.
+
+## Earlier this year
+
+<details>
+  <summary style="cursor:pointer">Q2 opening week · November 2–6</summary>
+
+We are starting **Unit 2: Make It Move**, with a machines investigation.
+
+[**Q2 launch activity and submission checklist**](assignments/q2-launch.html) — original classroom bridge; unit/lesson sequence verified in myPLTW; use official activities for their required deliverables.
+
+</details>
 
 ## Assignments
 
@@ -104,7 +118,7 @@ The midterm is a **solo design project**: each student interviews a real person,
 
 ---
 
-_Last updated: 2026-11-16_
+_Last updated: 2027-01-01_
 
 <!-- calendar:start -->
 ## Year Calendar (2026–27)
